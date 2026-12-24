@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 8: धातुएँ, अधातुएँ व धातुकर्म (Metals, Non-Metals &amp; Metallurgy) — रसायन विज्ञान</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 72px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+  }
+  header h1 {
+    font-size: 23px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper {
+    width: 100%;
+    max-width: 1180px;
+  }
+  .tab-radio {
+    display: none;
+  }
+  .point-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view,
+  .info-view {
+    display: none;
+  }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 {
+    display: block;
+  }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 {
+    display: block;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .svg-sub {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: #475569;
+  }
+  .svg-label {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: #0f172a;
+  }
+  .svg-note {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #0369a1;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 {
+    font-size: 17px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    font-size: 13px;
+    color: #facc15;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.75;
+  }
+
+  /* Deep Dive Notes Styling */
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 26px 28px;
+  }
+  .notes-section h2 {
+    font-size: 22px;
+    color: #facc15;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 10px;
+  }
+  .notes-section h3 {
+    font-size: 18px;
+    color: #4ade80;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    border-left: 4px solid #4ade80;
+    padding-left: 12px;
+  }
+  .notes-section h4 {
+    font-size: 15.5px;
+    color: #7dd3fc;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  .notes-section p,
+  .notes-section li {
+    font-size: 14.6px;
+    color: #e2e8f0;
+    line-height: 1.85;
+    margin-bottom: 9px;
+  }
+  .notes-section ul,
+  .notes-section ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+  }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 2px 0;
+  }
+
+  .example-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .why-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #a855f7;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .trap-box {
+    margin-top: 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .calc-box {
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #facc15;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .box-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15.5px;
+  }
+  .t-blue { color: #38bdf8; }
+  .t-purple { color: #c084fc; }
+  .t-yellow { color: #facc15; }
+  .t-red { color: #f87171; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid #334155;
+    padding: 11px 13px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.68;
+  }
+  th {
+    background: #0369a1;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: #162033;
+  }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.7;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 8: धातुएँ, अधातुएँ व धातुकर्म (Metals, Non-Metals &amp; Metallurgy)</h1>
+    <p>100% Pure HTML+CSS (Zero JS) — 5 व्याख्यात्मक SVG आरेख + सभी अयस्क, मिश्रधातुएँ, शोधन विधियाँ व 20 प्रश्न</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="mt-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="mt-tab" id="t2" class="tab-radio">
+  <input type="radio" name="mt-tab" id="t3" class="tab-radio">
+  <input type="radio" name="mt-tab" id="t4" class="tab-radio">
+  <input type="radio" name="mt-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. धातु बनाम अधातु व अपवाद</label>
+    <label for="t2" class="tab-label">2. धातुकर्म के 4 चरण (Flowchart)</label>
+    <label for="t3" class="tab-label">3. अयस्क सांद्रण की 4 विधियाँ</label>
+    <label for="t4" class="tab-label">4. निस्तापन, भर्जन व वात्या भट्टी</label>
+    <label for="t5" class="tab-label">5. प्रमुख मिश्रधातुएँ (Alloys Map)</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Metals vs Non-Metals & Exceptions -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. धातु (Metals) बनाम अधातु (Non-Metals) व परीक्षा के प्रमुख अपवाद</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">धातुएँ इलेक्ट्रॉन त्यागकर धनायन (M⁺) बनाती हैं; अधातुएँ इलेक्ट्रॉन ग्रहण कर ऋणायन (X⁻) बनाती हैं</text>
+
+        <!-- धातु बॉक्स -->
+        <rect x="45" y="80" width="490" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="110" text-anchor="middle" class="svg-label">धातुएँ (Metals — आवर्त सारणी के बाएँ)</text>
+        <text x="290" y="138" text-anchor="middle" class="svg-sub">• चमकदार (Lustrous), कठोर, ध्वानिक (Sonorous)</text>
+        <text x="290" y="164" text-anchor="middle" class="svg-sub">• आघातवर्ध्य (चादर बनती है) व तन्य (तार खिंचते हैं)</text>
+        <text x="290" y="190" text-anchor="middle" class="svg-sub">• ऊष्मा व विद्युत की सुचालक (Ag &gt; Cu &gt; Au &gt; Al)</text>
+        <text x="290" y="216" text-anchor="middle" class="svg-sub">• ऑक्साइड: सामान्यतः क्षारीय (Na₂O, MgO, CaO)</text>
+        <rect x="70" y="238" width="440" height="145" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+        <text x="290" y="264" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13.5">धातुओं के 4 बड़े अपवाद (Exceptions):</text>
+        <text x="290" y="290" text-anchor="middle" class="svg-sub">1. द्रव धातु: पारा (Hg) — कमरे के ताप पर द्रव</text>
+        <text x="290" y="314" text-anchor="middle" class="svg-sub">2. मुलायम धातु: Na, K, Li (चाकू से कट जाती हैं)</text>
+        <text x="290" y="338" text-anchor="middle" class="svg-sub">3. कम गलनांक: गैलियम (Ga) व सीज़ियम (Cs) — हथेली पर पिघलें</text>
+        <text x="290" y="362" text-anchor="middle" class="svg-sub">4. ऊष्मा की कुचालक धातु: सीसा (Pb) व पारा (Hg)</text>
+
+        <!-- अधातु बॉक्स -->
+        <rect x="565" y="80" width="490" height="325" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="110" text-anchor="middle" class="svg-label">अधातुएँ (Non-Metals — आवर्त सारणी के दाएँ)</text>
+        <text x="810" y="138" text-anchor="middle" class="svg-sub">• चमकहीन, भंगुर (पीटने पर टूट जाएँ), अध्वानिक</text>
+        <text x="810" y="164" text-anchor="middle" class="svg-sub">• सामान्यतः ठोस या गैस (कुल 11 गैसें)</text>
+        <text x="810" y="190" text-anchor="middle" class="svg-sub">• ऊष्मा व विद्युत की कुचालक (मुक्त e⁻ नहीं)</text>
+        <text x="810" y="216" text-anchor="middle" class="svg-sub">• ऑक्साइड: अम्लीय (CO₂, SO₂) या उदासीन (CO, NO, N₂O)</text>
+        <rect x="590" y="238" width="440" height="145" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        <text x="810" y="264" text-anchor="middle" fill="#a16207" font-weight="800" font-size="13.5">अधातुओं के 4 बड़े अपवाद (Exceptions):</text>
+        <text x="810" y="290" text-anchor="middle" class="svg-sub">1. द्रव अधातु: ब्रोमीन (Br) — एकमात्र द्रव अधातु</text>
+        <text x="810" y="314" text-anchor="middle" class="svg-sub">2. चमकदार अधातु: आयोडीन (I₂) व ग्रेफाइट</text>
+        <text x="810" y="338" text-anchor="middle" class="svg-sub">3. विद्युत की सुचालक अधातु: ग्रेफाइट (कार्बन अपरूप)</text>
+        <text x="810" y="362" text-anchor="middle" class="svg-sub">4. सबसे कठोर प्राकृतिक पदार्थ: हीरा (कार्बन अधातु)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Metallurgy 4 Steps Flowchart -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrMeta" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0369a1"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. धातुकर्म (Metallurgy) के 4 प्रमुख चरण — अयस्क से 99.9% शुद्ध धातु तक</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">सभी अयस्क खनिज होते हैं, लेकिन सभी खनिज अयस्क नहीं होते (क्योंकि हर खनिज से सस्ते में धातु नहीं निकलती)</text>
+
+        <!-- चरण 1 -->
+        <rect x="35" y="88" width="232" height="225" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="151" y="118" text-anchor="middle" class="svg-label">चरण 1: अयस्क का सांद्रण</text>
+        <text x="151" y="138" text-anchor="middle" class="svg-note">(Concentration of Ore)</text>
+        <text x="151" y="172" text-anchor="middle" class="svg-sub">अयस्क से मिट्टी, रेत, पत्थर</text>
+        <text x="151" y="194" text-anchor="middle" class="svg-sub">आदि अशुद्धियाँ (गैंग / Gangue)</text>
+        <text x="151" y="216" text-anchor="middle" class="svg-sub">हटाकर शुद्ध अयस्क प्राप्त करना।</text>
+        <text x="151" y="256" text-anchor="middle" class="svg-note">विधियाँ: फेन प्लवन, चुंबकीय,</text>
+        <text x="151" y="278" text-anchor="middle" class="svg-note">गुरुत्वीय, निक्षालन (Leaching)</text>
+
+        <line x1="269" y1="200" x2="292" y2="200" stroke="#0369a1" stroke-width="3.5" marker-end="url(#arrMeta)"/>
+
+        <!-- चरण 2 -->
+        <rect x="298" y="88" width="232" height="225" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="414" y="118" text-anchor="middle" class="svg-label">चरण 2: ऑक्साइड में बदलना</text>
+        <text x="414" y="138" text-anchor="middle" class="svg-note">(Conversion to Oxide)</text>
+        <text x="414" y="172" text-anchor="middle" class="svg-sub">ऑक्साइड से धातु निकालना</text>
+        <text x="414" y="194" text-anchor="middle" class="svg-sub">आसान होता है।</text>
+        <text x="414" y="230" text-anchor="middle" class="svg-label">• कार्बोनेट → निस्तापन (वायु ✘)</text>
+        <text x="414" y="256" text-anchor="middle" class="svg-label">• सल्फाइड → भर्जन (वायु ✔)</text>
+        <text x="414" y="286" text-anchor="middle" class="svg-note">ZnCO₃ / ZnS → ZnO</text>
+
+        <line x1="532" y1="200" x2="555" y2="200" stroke="#0369a1" stroke-width="3.5" marker-end="url(#arrMeta)"/>
+
+        <!-- चरण 3 -->
+        <rect x="561" y="88" width="232" height="225" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="677" y="118" text-anchor="middle" class="svg-label">चरण 3: धातु का अपचयन</text>
+        <text x="677" y="138" text-anchor="middle" class="svg-note">(Reduction to Metal)</text>
+        <text x="677" y="172" text-anchor="middle" class="svg-sub">• उच्च क्रियाशील (Na, Mg, Al):</text>
+        <text x="677" y="192" text-anchor="middle" class="svg-note">गलित विद्युत अपघटन</text>
+        <text x="677" y="222" text-anchor="middle" class="svg-sub">• मध्यम क्रियाशील (Fe, Zn, Pb):</text>
+        <text x="677" y="242" text-anchor="middle" class="svg-note">कार्बन (कोक) या Al द्वारा प्रगलन</text>
+        <text x="677" y="272" text-anchor="middle" class="svg-sub">• निम्न क्रियाशील (Hg, Cu):</text>
+        <text x="677" y="292" text-anchor="middle" class="svg-note">केवल गर्म करने (स्वतः अपचयन) से</text>
+
+        <line x1="795" y1="200" x2="818" y2="200" stroke="#0369a1" stroke-width="3.5" marker-end="url(#arrMeta)"/>
+
+        <!-- चरण 4 -->
+        <rect x="824" y="88" width="240" height="225" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="944" y="118" text-anchor="middle" class="svg-label">चरण 4: धातु का शोधन</text>
+        <text x="944" y="138" text-anchor="middle" class="svg-note">(Refining — 99.9% शुद्ध)</text>
+        <text x="944" y="172" text-anchor="middle" class="svg-sub">• विद्युत अपघटनी शोधन:</text>
+        <text x="944" y="192" text-anchor="middle" class="svg-note">Cu, Zn, Ag, Au (अशुद्ध = एनोड)</text>
+        <text x="944" y="222" text-anchor="middle" class="svg-sub">• मोंड विधि: निकेल (Ni)</text>
+        <text x="944" y="246" text-anchor="middle" class="svg-sub">• वॉन-आर्केल: Ti व Zr</text>
+        <text x="944" y="270" text-anchor="middle" class="svg-sub">• ज़ोन रिफाइनिंग: Si, Ge (अर्धचालक)</text>
+
+        <!-- निचला सूत्र बॉक्स -->
+        <rect x="35" y="336" width="1029" height="72" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <text x="550" y="366" text-anchor="middle" class="svg-label">धातुमल का सूत्र (Exam Favorite):  अशुद्धि (गैंग / Gangue) + गालक (Flux)  →  धातुमल (Slag)</text>
+        <text x="550" y="390" text-anchor="middle" class="svg-sub">उदाहरण (वात्या भट्टी में): SiO₂ (अम्लीय गैंग) + CaO (क्षारीय गालक) → CaSiO₃ (कैल्शियम सिलिकेट धातुमल — सीमेंट व सड़क बनाने में उपयोगी)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: 4 Concentration Methods -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. अयस्क सांद्रण की 4 प्रमुख विधियाँ (Ore Concentration Methods)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">परीक्षा में सीधे पूछा जाता है: 'सल्फाइड अयस्कों का सांद्रण किस विधि से किया जाता है?' → फेन प्लवन विधि!</text>
+
+        <!-- 1. फेन प्लवन -->
+        <rect x="45" y="82" width="490" height="150" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">1. फेन प्लवन विधि (Froth Flotation — सबसे महत्वपूर्ण!)</text>
+        <text x="290" y="140" text-anchor="middle" class="svg-note">किसके लिए: केवल सल्फाइड अयस्क (ZnS, PbS, CuFeS₂)</text>
+        <text x="290" y="168" text-anchor="middle" class="svg-sub">सिद्धांत: अयस्क के कण चीड़ के तेल (Pine Oil) से भीगकर झाग के साथ ऊपर तैरते हैं,</text>
+        <text x="290" y="192" text-anchor="middle" class="svg-sub">जबकि अशुद्धियाँ (गैंग) पानी से भीगकर नीचे बैठ जाती हैं।</text>
+        <text x="290" y="216" text-anchor="middle" class="svg-note">अवनमक (Depressant): NaCN (ZnS व PbS को अलग करने हेतु)</text>
+
+        <!-- 2. चुंबकीय पृथक्करण -->
+        <rect x="565" y="82" width="490" height="150" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">2. चुंबकीय पृथक्करण (Magnetic Separation)</text>
+        <text x="810" y="140" text-anchor="middle" class="svg-note">किसके लिए: जब अयस्क या गैंग में से कोई एक चुंबकीय हो</text>
+        <text x="810" y="168" text-anchor="middle" class="svg-sub">सिद्धांत: चुंबकीय रोलर पर बेल्ट चलाने से चुंबकीय कण पास गिरते हैं</text>
+        <text x="810" y="192" text-anchor="middle" class="svg-sub">और अचुंबकीय कण दूर गिरते हैं।</text>
+        <text x="810" y="216" text-anchor="middle" class="svg-note">उदाहरण: मैग्नेटाइट (Fe₃O₄), क्रोमाइट, कैसिटेराइट (SnO₂)</text>
+
+        <!-- 3. गुरुत्वीय पृथक्करण -->
+        <rect x="45" y="256" width="490" height="150" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="290" y="286" text-anchor="middle" class="svg-label">3. गुरुत्वीय पृथक्करण / द्रव चालित धुलाई (Gravity)</text>
+        <text x="290" y="314" text-anchor="middle" class="svg-note">किसके लिए: ऑक्साइड व कार्बोनेट अयस्क (हेमेटाइट, टिन स्टोन)</text>
+        <text x="290" y="342" text-anchor="middle" class="svg-sub">सिद्धांत: अयस्क व गैंग के घनत्व (भार) में अंतर पर आधारित।</text>
+        <text x="290" y="366" text-anchor="middle" class="svg-sub">बहते पानी की धारा हल्की अशुद्धियाँ बहा ले जाती है, भारी अयस्क रुक जाता है।</text>
+
+        <!-- 4. निक्षालन -->
+        <rect x="565" y="256" width="490" height="150" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="810" y="286" text-anchor="middle" class="svg-label">4. निक्षालन (Leaching — रासायनिक विधि)</text>
+        <text x="810" y="314" text-anchor="middle" class="svg-note">किसके लिए: बॉक्साइट (Al₂O₃·2H₂O), सोना (Au) व चाँदी (Ag)</text>
+        <text x="810" y="342" text-anchor="middle" class="svg-sub">• बॉक्साइट का बेयर प्रक्रम (NaOH में घोलकर शुद्ध Al₂O₃)</text>
+        <text x="810" y="366" text-anchor="middle" class="svg-sub">• सोना/चाँदी का मैक-आर्थर फॉरेस्ट साइनाइड प्रक्रम (NaCN/KCN में घोलना)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Calcination vs Roasting & Blast Furnace -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. निस्तापन (Calcination) बनाम भर्जन (Roasting) व वात्या भट्टी (लोहा निष्कर्षण)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">ट्रिक: C से Calcination = Carbonate (वायु की अनुपस्थिति) | R से Roasting = सल्फाइड (वायु की उपस्थिति)</text>
+
+        <!-- निस्तापन -->
+        <rect x="45" y="78" width="485" height="155" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="287" y="106" text-anchor="middle" class="svg-label">निस्तापन (Calcination)</text>
+        <text x="287" y="132" text-anchor="middle" class="svg-note">वायु की अनुपस्थिति या सीमित मात्रा में गर्म करना</text>
+        <text x="287" y="158" text-anchor="middle" class="svg-sub">• मुख्यतः कार्बोनेट व हाइड्रेट अयस्कों के लिए</text>
+        <text x="287" y="184" text-anchor="middle" class="svg-label">ZnCO₃ (कैलामाइन) —[Δ]→ ZnO + CO₂ ↑</text>
+        <text x="287" y="210" text-anchor="middle" class="svg-sub">नमी व CO₂ गैस बाहर निकल जाती है</text>
+
+        <!-- भर्जन -->
+        <rect x="45" y="252" width="485" height="155" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="287" y="280" text-anchor="middle" class="svg-label">भर्जन (Roasting)</text>
+        <text x="287" y="306" text-anchor="middle" class="svg-note">वायु (O₂) की अधिकता में गलनांक से नीचे गर्म करना</text>
+        <text x="287" y="332" text-anchor="middle" class="svg-sub">• मुख्यतः सल्फाइड अयस्कों के लिए</text>
+        <text x="287" y="358" text-anchor="middle" class="svg-label">2ZnS (जिंक ब्लेंड) + 3O₂ —[Δ]→ 2ZnO + 2SO₂ ↑</text>
+        <text x="287" y="384" text-anchor="middle" class="svg-sub">सल्फर डाइऑक्साइड (SO₂) गैस बाहर निकलती है</text>
+
+        <!-- वात्या भट्टी (दायाँ) -->
+        <rect x="565" y="78" width="490" height="329" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="810" y="106" text-anchor="middle" class="svg-label">वात्या भट्टी (Blast Furnace — लोहे का निष्कर्षण)</text>
+        <text x="810" y="128" text-anchor="middle" class="svg-note">चार्ज (ऊपर से): हेमेटाइट (Fe₂O₃) + कोक (C) + चूना पत्थर (CaCO₃)</text>
+
+        <!-- भट्टी का आकार -->
+        <polygon points="755,148 865,148 895,315 725,315" fill="#fee2e2" stroke="#991b1b" stroke-width="2.5"/>
+        <text x="810" y="176" text-anchor="middle" class="svg-sub">ऊपरी भाग (500–800 K): CO द्वारा Fe₂O₃ का अपचयन</text>
+        <text x="810" y="218" text-anchor="middle" class="svg-sub">मध्य भाग (1200 K): CaCO₃ → CaO + CO₂</text>
+        <text x="810" y="242" text-anchor="middle" class="svg-note">CaO + SiO₂ → CaSiO₃ (धातुमल)</text>
+        <text x="810" y="294" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="12.5">निचला भाग (2170 K): गलित कच्चा लोहा (Pig Iron)</text>
+
+        <text x="810" y="350" text-anchor="middle" class="svg-label">कच्चा लोहा (Pig Iron): ~4% कार्बन (सबसे अशुद्ध)</text>
+        <text x="810" y="374" text-anchor="middle" class="svg-sub">पिटवाँ लोहा (Wrought Iron): 0.1–0.25% कार्बन (सबसे शुद्ध रूप!)</text>
+        <text x="810" y="396" text-anchor="middle" class="svg-note">वात्या भट्टी में मुख्य अपचायक = कार्बन मोनोऑक्साइड (CO)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Alloys Master Map -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. परीक्षा की 6 सबसे महत्वपूर्ण मिश्रधातुएँ (Alloys Master Visual)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">दो या अधिक धातुओं (या धातु + अधातु) का समांगी मिश्रण मिश्रधातु कहलाता है</text>
+
+        <!-- पीतल -->
+        <rect x="45" y="80" width="320" height="145" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="205" y="108" text-anchor="middle" class="svg-label">1. पीतल (Brass) — ट्रिक: "पिताजी"</text>
+        <text x="205" y="138" text-anchor="middle" class="svg-note">ताँबा (Cu 70%) + जस्ता (Zn 30%)</text>
+        <text x="205" y="168" text-anchor="middle" class="svg-sub">उपयोग: बर्तन, मूर्तियाँ, सजावटी सामान</text>
+        <text x="205" y="196" text-anchor="middle" class="svg-note">पि = पीतल, ता = ताँबा, जी = जिंक</text>
+
+        <!-- काँसा -->
+        <rect x="390" y="80" width="320" height="145" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+        <text x="550" y="108" text-anchor="middle" class="svg-label">2. काँसा (Bronze) — ट्रिक: "काँटा"</text>
+        <text x="550" y="138" text-anchor="middle" class="svg-note">ताँबा (Cu 88%) + टिन (Sn 12%)</text>
+        <text x="550" y="168" text-anchor="middle" class="svg-sub">उपयोग: सिक्के, पदक, घंटी, तोप, मूर्तियाँ</text>
+        <text x="550" y="196" text-anchor="middle" class="svg-note">सिंधु घाटी सभ्यता = काँस्य युगीन सभ्यता</text>
+
+        <!-- जर्मन सिल्वर -->
+        <rect x="735" y="80" width="320" height="145" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="895" y="108" text-anchor="middle" class="svg-label">3. जर्मन सिल्वर (सबसे बड़ा ट्रैप!)</text>
+        <text x="895" y="138" text-anchor="middle" class="svg-note">Cu (60%) + Zn (20%) + Ni (20%)</text>
+        <text x="895" y="168" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="13">इसमें चाँदी (Ag) = 0% होती है!</text>
+        <text x="895" y="196" text-anchor="middle" class="svg-sub">ट्रिक: "नेताजी" (Ni + ताँबा + Zn)</text>
+
+        <!-- सोल्डर -->
+        <rect x="45" y="252" width="320" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="205" y="280" text-anchor="middle" class="svg-label">4. टाँका / सोल्डर (Solder / Fuse)</text>
+        <text x="205" y="310" text-anchor="middle" class="svg-note">सीसा (Pb) + टिन (Sn)</text>
+        <text x="205" y="340" text-anchor="middle" class="svg-sub">विशेषता: गलनांक बहुत कम (Low M.P.)</text>
+        <text x="205" y="368" text-anchor="middle" class="svg-sub">उपयोग: विद्युत तार जोड़ना व फ्यूज तार</text>
+
+        <!-- स्टेनलेस स्टील -->
+        <rect x="390" y="252" width="320" height="145" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="280" text-anchor="middle" class="svg-label">5. स्टेनलेस स्टील (जंगरहित इस्पात)</text>
+        <text x="550" y="310" text-anchor="middle" class="svg-note">Fe + Cr (क्रोमियम) + Ni (निकेल) + C</text>
+        <text x="550" y="340" text-anchor="middle" class="svg-sub">क्रोमियम जंग से बचाता है, निकेल चमक देता है</text>
+        <text x="550" y="368" text-anchor="middle" class="svg-sub">उपयोग: बर्तन, सर्जिकल उपकरण, ब्लेड</text>
+
+        <!-- गन मेटल -->
+        <rect x="735" y="252" width="320" height="145" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="895" y="280" text-anchor="middle" class="svg-label">6. गन मेटल व रोल्ड गोल्ड</text>
+        <text x="895" y="310" text-anchor="middle" class="svg-note">गन मेटल: Cu + Sn + Zn (बंदूक, गियर)</text>
+        <text x="895" y="340" text-anchor="middle" class="svg-note">रोल्ड गोल्ड (कृत्रिम सोना): Cu (90%) + Al (10%)</text>
+        <text x="895" y="368" text-anchor="middle" class="svg-sub">(रोल्ड गोल्ड में भी असली सोना = 0%!)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. धातु बनाम अधातु व अपवाद</h2>
+      <div class="sub-tag">धातुएँ क्षारीय ऑक्साइड बनाती हैं; Al₂O₃ व ZnO उभयधर्मी ऑक्साइड हैं</div>
+      <p><strong>उभयधर्मी ऑक्साइड (Amphoteric Oxides):</strong> वे धातु ऑक्साइड जो अम्ल और क्षार दोनों से अभिक्रिया करके लवण व जल बनाते हैं—जैसे <strong>Al₂O₃, ZnO, PbO, SnO₂</strong>।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. धातुकर्म (Metallurgy) के 4 चरण</h2>
+      <div class="sub-tag">सांद्रण → निस्तापन/भर्जन → अपचयन/प्रगलन → शोधन</div>
+      <p>भूपर्पटी में पाए जाने वाले प्राकृतिक धातु यौगिक <strong>खनिज (Minerals)</strong> कहलाते हैं, और जिन खनिजों से कम खर्च व सरलता से धातु निकाली जा सके, वे <strong>अयस्क (Ores)</strong> कहलाते हैं।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. अयस्क सांद्रण की 4 विधियाँ</h2>
+      <div class="sub-tag">सल्फाइड = फेन प्लवन | बॉक्साइट/Au/Ag = निक्षालन</div>
+      <p>फेन प्लवन विधि में चीड़ का तेल (Pine Oil) झाग बनाने वाला (Frother) और पोटैशियम एथिल ज़ैन्थेट संग्राहक (Collector) का कार्य करता है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. निस्तापन, भर्जन व वात्या भट्टी (Blast Furnace)</h2>
+      <div class="sub-tag">पिटवाँ लोहा (Wrought Iron) लोहे का सबसे शुद्ध रूप है</div>
+      <p>ऐलुमिनियम का निष्कर्षण बॉक्साइट (Al₂O₃·2H₂O) से <strong>हॉल-हेरॉल्ट विधि (Hall-Héroult Process)</strong> द्वारा विद्युत अपघटन से किया जाता है—इसमें गलनांक घटाने के लिए <strong>क्रायोलाइट (Na₃AlF₆)</strong> मिलाते हैं।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. प्रमुख मिश्रधातुएँ (Alloys) व अमलगम</h2>
+      <div class="sub-tag">पारा (Hg) के साथ बनी किसी भी मिश्रधातु को 'अमलगम (Amalgam)' कहते हैं</div>
+      <p><strong>अपवाद:</strong> <strong>लोहा (Fe)</strong> और प्लैटिनम पारे के साथ अमलगम नहीं बनाते—इसीलिए पारे को लोहे के पात्र में सुरक्षित रखा जाता है!</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° MEGA DEEP DIVE NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 8: धातुएँ, अधातुएँ व धातुकर्म — 360° संपूर्ण महा-नोट्स</h2>
+
+  <h3>1. धातुओं की जल, वायु व अम्ल से रासायनिक अभिक्रियाएँ</h3>
+  <ul>
+    <li><strong>ठंडे जल से तीव्र क्रिया:</strong> पोटैशियम (K) व सोडियम (Na) ठंडे जल से इतनी तेज़ क्रिया करते हैं कि निकली H₂ गैस तुरंत आग पकड़ लेती है। कैल्शियम (Ca) भी ठंडे जल से क्रिया करता है और H₂ के बुलबुले चिपकने से <strong>पानी पर तैरने लगता है</strong>।</li>
+    <li><strong>गर्म जल से क्रिया:</strong> मैग्नीशियम (Mg) केवल गर्म जल से क्रिया करता है और तैरने लगता है।</li>
+    <li><strong>केवल भाप (Steam) से क्रिया:</strong> ऐलुमिनियम (Al), लोहा (Fe) और जस्ता (Zn) न ठंडे न गर्म जल से, बल्कि केवल <strong>भाप</strong> से क्रिया करते हैं: <span class="rxn-line">3Fe + 4H₂O (भाप) → Fe₃O₄ + 4H₂ ↑</span></li>
+    <li><strong>जल से कोई क्रिया नहीं:</strong> Pb, Cu, Ag, Au।</li>
+    <li><strong>नाइट्रिक अम्ल (HNO₃) का सबसे बड़ा ट्रैप:</strong> अधिकांश धातुएँ HNO₃ से क्रिया कर H₂ गैस <strong>नहीं</strong> देतीं क्योंकि HNO₃ प्रबल ऑक्सीकारक है जो H₂ को H₂O बना देता है। <strong>अपवाद:</strong> केवल <strong>मैग्नीशियम (Mg) और मैंगनीज़ (Mn)</strong> अति-तनु HNO₃ से क्रिया कर <strong>H₂ गैस</strong> देते हैं!</li>
+  </ul>
+
+  <h3>2. प्रमुख धातुओं के सभी महत्वपूर्ण अयस्क (Ores Master Table — 100% याद रखें)</h3>
+  <table>
+    <thead>
+      <tr><th>धातु (Metal)</th><th>प्रमुख अयस्क (Ores)</th><th>रासायनिक सूत्र</th><th>परीक्षा विशेष तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>लोहा (Fe)</strong></td><td><strong>हेमेटाइट</strong>, मैग्नेटाइट, सिडेराइट, आयरन पाइराइट</td><td>Fe₂O₃, Fe₃O₄, FeCO₃, FeS₂</td><td><strong>आयरन पाइराइट (FeS₂) को 'झूठा सोना (Fool's Gold)'</strong> कहते हैं!</td></tr>
+      <tr><td><strong>ऐलुमिनियम (Al)</strong></td><td><strong>बॉक्साइट</strong>, कोरंडम, क्रायोलाइट, फेल्सपार</td><td>Al₂O₃·2H₂O, Al₂O₃, Na₃AlF₆</td><td>बॉक्साइट मुख्य अयस्क; क्रायोलाइट गलनांक घटाता है।</td></tr>
+      <tr><td><strong>ताँबा (Cu)</strong></td><td><strong>कॉपर पाइराइट</strong>, क्यूप्राइट, मैलाकाइट, कॉपर ग्लांस</td><td>CuFeS₂, Cu₂O, CuCO₃·Cu(OH)₂</td><td>कॉपर पाइराइट से सर्वाधिक ताँबा निकाला जाता है।</td></tr>
+      <tr><td><strong>जस्ता (Zn)</strong></td><td><strong>जिंक ब्लेंड</strong>, कैलामाइन, जिंकाइट</td><td>ZnS, ZnCO₃, ZnO</td><td>ZnO को <strong>'फिलॉस्फर वूल (यशद पुष्प)'</strong> कहते हैं।</td></tr>
+      <tr><td><strong>सीसा (Pb)</strong></td><td><strong>गैलेना (Galena)</strong>, सेरूसाइट</td><td>PbS, PbCO₃</td><td>गैलेना सीसे का मुख्य सल्फाइड अयस्क है।</td></tr>
+      <tr><td><strong>पारा (Hg)</strong></td><td><strong>सिनेबार (Cinnabar)</strong></td><td>HgS</td><td>सिनेबार को सिंदूर जैसा लाल अयस्क भी कहते हैं।</td></tr>
+      <tr><td><strong>चाँदी (Ag)</strong></td><td><strong>अर्जेंटाइट (सिल्वर ग्लांस)</strong>, हॉर्न सिल्वर</td><td>Ag₂S, AgCl</td><td>AgNO₃ (लूनर कॉस्टिक) का उपयोग <strong>मतदान की स्याही</strong> में होता है।</td></tr>
+      <tr><td><strong>सोना (Au)</strong></td><td>कैल्वेराइट, सिल्वेनाइट (प्रायः मुक्त अवस्था)</td><td>AuTe₂</td><td>शुद्ध सोना = <strong>24 कैरेट</strong>; आभूषण = 22 कैरेट (2 भाग Cu/Ag)।</td></tr>
+      <tr><td><strong>यूरेनियम (U)</strong></td><td><strong>पिचब्लेंड (Pitchblende)</strong>, कार्नेटाइट</td><td>U₃O₈</td><td>थोरियम का मुख्य अयस्क: <strong>मोनाजाइट रेत</strong> (केरल में सर्वाधिक)।</td></tr>
+      <tr><td><strong>सोडियम (Na)</strong></td><td>चिली साल्टपीटर, बोरेक्स (सुहागा), रॉक सॉल्ट</td><td>NaNO₃, Na₂B₄O₇·10H₂O, NaCl</td><td>बोरेक्स का उपयोग काँच व साबुन उद्योग में होता है।</td></tr>
+      <tr><td><strong>मैग्नीशियम (Mg)</strong></td><td>डोलोमाइट, कार्नेलाइट, मैग्नेसाइट, एप्सम</td><td>CaCO₃·MgCO₃, MgSO₄·7H₂O</td><td>क्लोरोफिल (पर्णहरित) के केंद्र में Mg धातु होती है।</td></tr>
+      <tr><td><strong>टिन (Sn)</strong></td><td><strong>कैसिटेराइट (टिन स्टोन)</strong></td><td>SnO₂</td><td>चुंबकीय पृथक्करण से सांद्रण होता है।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. धातुओं के शोधन की 4 प्रमुख विधियाँ (Refining Methods)</h3>
+  <table>
+    <thead>
+      <tr><th>शोधन विधि</th><th>सिद्धांत / कार्यप्रणाली</th><th>किन धातुओं के लिए?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>विद्युत अपघटनी शोधन</strong></td><td><strong>अशुद्ध धातु = एनोड (+)</strong>, शुद्ध धातु की पतली पट्टी = <strong>कैथोड (−)</strong>। अशुद्धियाँ नीचे <em>एनोड पंक (Anode Mud)</em> के रूप में बैठती हैं (जिसमें Au, Ag, Pt होते हैं)।</td><td>Cu, Zn, Ag, Au, Ni, Al</td></tr>
+      <tr><td><strong>मोंड प्रक्रम (Mond Process)</strong></td><td>निकेल को कार्बन मोनोऑक्साइड (CO) के साथ गर्म कर वाष्पशील Ni(CO)₄ बनाकर फिर गर्म कर शुद्ध Ni पाते हैं।</td><td><strong>निकेल (Ni)</strong></td></tr>
+      <tr><td><strong>वॉन-आर्केल विधि</strong></td><td>आयोडीन (I₂) के साथ गर्म कर वाष्पशील आयोडाइड बनाकर टंगस्टन तंतु पर अपघटित करते हैं।</td><td><strong>जिरकोनियम (Zr), टाइटेनियम (Ti)</strong></td></tr>
+      <tr><td><strong>ज़ोन रिफाइनिंग (मंडल परिष्करण)</strong></td><td>अशुद्धियाँ ठोस की बजाय गलित (पिघले) भाग में अधिक घुलनशील होती हैं।</td><td>अति-शुद्ध अर्धचालक: <strong>Si, Ge, Ga, B</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4. सभी प्रमुख मिश्रधातुओं की महा-तालिका (Alloys Mega Table)</h3>
+  <table>
+    <thead>
+      <tr><th>मिश्रधातु (Alloy)</th><th>घटक तत्व (Composition)</th><th>प्रमुख उपयोग (Uses)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>पीतल (Brass)</strong></td><td>Cu (70%) + Zn (30%)</td><td>बर्तन, तार, मूर्तियाँ।</td></tr>
+      <tr><td><strong>काँसा (Bronze)</strong></td><td>Cu (88%) + Sn (12%)</td><td>सिक्के, पदक, घंटी, मूर्तियाँ।</td></tr>
+      <tr><td><strong>जर्मन सिल्वर</strong></td><td>Cu (60%) + Zn (20%) + Ni (20%)</td><td>सफ़ेद बर्तन व आभूषण (<strong>चाँदी 0%</strong>)।</td></tr>
+      <tr><td><strong>गन मेटल</strong></td><td>Cu (88%) + Sn (10%) + Zn (2%)</td><td>बंदूक की नाल, गियर, बेयरिंग।</td></tr>
+      <tr><td><strong>रोल्ड गोल्ड (कृत्रिम सोना)</strong></td><td>Cu (90%) + Al (10%)</td><td>सस्ते आभूषण (<strong>सोना 0%</strong>)।</td></tr>
+      <tr><td><strong>टाँका / सोल्डर (Solder)</strong></td><td>Pb (50–67%) + Sn (50–33%)</td><td>विद्युत तार जोड़ना, फ्यूज तार।</td></tr>
+      <tr><td><strong>स्टेनलेस स्टील</strong></td><td>Fe + Cr (15–18%) + Ni (8%) + C</td><td>जंगरहित बर्तन, सर्जिकल उपकरण।</td></tr>
+      <tr><td><strong>ड्यूरेल्यूमिन (Duralumin)</strong></td><td>Al (95%) + Cu + Mg + Mn</td><td>हल्का व मज़बूत → <strong>हवाई जहाज के ढाँचे</strong> व प्रेशर कुकर।</td></tr>
+      <tr><td><strong>मैग्नेलियम (Magnalium)</strong></td><td>Al (95%) + Mg (5%)</td><td>हवाई जहाज के पुर्जे व वैज्ञानिक तुला।</td></tr>
+      <tr><td><strong>नाइक्रोम (Nichrome)</strong></td><td>Ni + Cr + Fe + Mn</td><td>उच्च प्रतिरोध व गलनांक → <strong>विद्युत हीटर व प्रेस की कुंडली</strong>।</td></tr>
+      <tr><td><strong>बेल मेटल (घंटा धातु)</strong></td><td>Cu (80%) + Sn (20%)</td><td>मंदिर के घंटे व घड़ियाल।</td></tr>
+      <tr><td><strong>डच मेटल</strong></td><td>Cu (80%) + Zn (20%)</td><td>सस्ते आभूषण व सजावट।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5. प्रमुख अधातुएँ व उनके अपरूप (Important Non-Metals &amp; Allotropes)</h3>
+  <ul>
+    <li><strong>कार्बन के अपरूप:</strong> <strong>हीरा</strong> (sp³, सबसे कठोर, कुचालक), <strong>ग्रेफाइट</strong> (sp², मुलायम, शुष्क स्नेहक व विद्युत चालक), <strong>फुलरीन (C₆₀ / बकमिन्स्टरफुलरीन)</strong> — फुटबॉल जैसी संरचना (20 षट्कोण + 12 पंचकोण)।</li>
+    <li><strong>फॉस्फोरस (P):</strong> <strong>सफ़ेद फॉस्फोरस (P₄)</strong> अत्यंत विषैला है और हवा में स्वतः जल उठता है (इसलिए ठंडे जल में रखते हैं)। <strong>लाल फॉस्फोरस</strong> कम क्रियाशील है और इसका उपयोग <strong>माचिस की डिब्बी की साइड</strong> पर होता है (माचिस की तीली पर KClO₃ + Sb₂S₃ होता है)।</li>
+    <li><strong>सल्फर (गंधक):</strong> रबर को कठोर व मज़बूत बनाने के लिए उसे सल्फर के साथ गर्म करने की प्रक्रिया <strong>वल्कनीकरण (Vulcanization)</strong> कहलाती है। प्याज़ व लहसुन की तीखी गंध सल्फर यौगिकों के कारण होती है।</li>
+    <li><strong>हैलोजन (वर्ग 17):</strong> क्लोरीन (Cl₂) फूलों का रंग उड़ा देती है (विरंजक गुण)। आयोडीन (I₂) की कमी से घेंघा रोग होता है। <strong>क्विक सिल्वर = पारा</strong>; <strong>स्ट्रैटेजिक मेटल = टाइटेनियम</strong>।</li>
+  </ul>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>जर्मन सिल्वर में चाँदी और रोल्ड गोल्ड में सोना:</strong> दोनों में क्रमशः <strong>चाँदी (Ag) = 0%</strong> और <strong>सोना (Au) = 0%</strong> होता है!</li>
+      <li><strong>झूठा सोना (Fool's Gold):</strong> <strong>आयरन पाइराइट (FeS₂)</strong> को कहते हैं।</li>
+      <li><strong>पारे (Hg) को लोहे के बर्तन में क्यों रखते हैं?</strong> क्योंकि लोहा (Fe) पारे के साथ अमलगम (Amalgam) नहीं बनाता।</li>
+      <li><strong>मोनाजाइट रेत (केरल):</strong> यह यूरेनियम नहीं, बल्कि <strong>थोरियम (Thorium)</strong> का मुख्य अयस्क है।</li>
+      <li><strong>आतिशबाज़ी (पटाखों) के रंग:</strong> <strong>हरा रंग = बेरियम (Ba)</strong> | <strong>गहरा लाल रंग = स्ट्रॉन्शियम (Sr)</strong> | <strong>पीला रंग = सोडियम (Na)</strong> | <strong>नीला रंग = ताँबा (Cu)</strong>।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (20 High-Yield Quiz Questions — टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: 'जर्मन सिल्वर' मिश्रधातु में चाँदी (Ag) का प्रतिशत कितना होता है?</summary><div class="quiz-ans"><strong>0% (शून्य)</strong> — यह Cu + Zn + Ni की मिश्रधातु है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: बॉक्साइट (Al₂O₃·2H₂O) किस धातु का प्रमुख अयस्क है?</summary><div class="quiz-ans"><strong>ऐलुमिनियम (Al)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: सल्फाइड अयस्कों (जैसे ZnS, PbS) का सांद्रण किस विधि द्वारा किया जाता है?</summary><div class="quiz-ans"><strong>फेन प्लवन विधि (Froth Flotation Process)</strong> द्वारा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: किस यौगिक को 'झूठा सोना (Fool's Gold)' कहा जाता है?</summary><div class="quiz-ans"><strong>आयरन पाइराइट (FeS₂)</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: लोहे का सबसे शुद्ध रूप कौन-सा होता है?</summary><div class="quiz-ans"><strong>पिटवाँ लोहा (Wrought Iron)</strong> — इसमें कार्बन केवल 0.1% से 0.25% होता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: सिनेबार (HgS) किस धातु का मुख्य अयस्क है?</summary><div class="quiz-ans"><strong>पारा (Mercury, Hg)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: पीतल (Brass) और काँसा (Bronze) किन धातुओं की मिश्रधातुएँ हैं?</summary><div class="quiz-ans">पीतल: <strong>Cu + Zn</strong> | काँसा: <strong>Cu + Sn</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: विद्युत हीटर की कुंडली (Heating Coil) किस मिश्रधातु की बनाई जाती है?</summary><div class="quiz-ans"><strong>नाइक्रोम (Nichrome — Ni + Cr + Fe + Mn)</strong> की।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: पटाखों में हरा रंग और गहरा लाल रंग क्रमशः किस तत्व के कारण उत्पन्न होता है?</summary><div class="quiz-ans">हरा रंग: <strong>बेरियम (Ba)</strong> | गहरा लाल रंग: <strong>स्ट्रॉन्शियम (Sr)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: केरल की मोनाजाइट रेत किस रेडियोधर्मी तत्व का प्रमुख स्रोत है?</summary><div class="quiz-ans"><strong>थोरियम (Thorium, Th)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: हवाई जहाज के ढाँचे बनाने में किस हल्की मिश्रधातु का उपयोग होता है?</summary><div class="quiz-ans"><strong>ड्यूरेल्यूमिन (Duralumin — Al + Cu + Mg + Mn)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: कौन-सी धातु पारे (Hg) के साथ अमलगम नहीं बनाती?</summary><div class="quiz-ans"><strong>लोहा (Fe)</strong> (तथा प्लैटिनम)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: विद्युत फ्यूज तार या सोल्डर (टाँका) किन दो धातुओं से बनता है?</summary><div class="quiz-ans"><strong>सीसा (Pb) और टिन (Sn)</strong> से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: माचिस की डिब्बी की सतह पर किस अधातु का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>लाल फॉस्फोरस (Red Phosphorus)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: रबर के वल्कनीकरण (Vulcanization) में किस तत्व का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>सल्फर (गंधक, S)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: मतदान के समय उँगली पर लगाई जाने वाली अमिट स्याही में कौन-सा यौगिक होता है?</summary><div class="quiz-ans"><strong>सिल्वर नाइट्रेट (AgNO₃)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: स्टेनलेस स्टील को जंगरोधी बनाने के लिए लोहे में मुख्यतः कौन-सी धातु मिलाई जाती है?</summary><div class="quiz-ans"><strong>क्रोमियम (Cr)</strong> (साथ में निकेल व कार्बन)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: निकेल (Ni) का शोधन किस विशेष विधि से किया जाता है?</summary><div class="quiz-ans"><strong>मोंड प्रक्रम (Mond Process)</strong> द्वारा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: कौन-सी दो धातुएँ अति-तनु HNO₃ से क्रिया करके हाइड्रोजन गैस (H₂) मुक्त करती हैं?</summary><div class="quiz-ans"><strong>मैग्नीशियम (Mg)</strong> और <strong>मैंगनीज़ (Mn)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: 'फिलॉस्फर वूल (यशद पुष्प)' किस यौगिक को कहा जाता है?</summary><div class="quiz-ans"><strong>जिंक ऑक्साइड (ZnO)</strong> को।</div></details>
+</section>
+
+</body>
+</html>
