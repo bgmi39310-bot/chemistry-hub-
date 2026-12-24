@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 4: अम्ल, क्षार व लवण (Acids, Bases &amp; Salts) — रसायन विज्ञान</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 64px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 22px; color: #38bdf8; }
+  header p { font-size: 13.5px; color: #94a3b8; margin-top: 2px; }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 { font-size: 17px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14.5px; color: #e2e8f0; line-height: 1.72; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .notes-section h2 { font-size: 21px; color: #facc15; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .notes-section h3 { font-size: 17.5px; color: #4ade80; margin-top: 28px; margin-bottom: 10px; border-left: 4px solid #4ade80; padding-left: 10px; }
+  .notes-section p, .notes-section li { font-size: 14.5px; color: #e2e8f0; line-height: 1.82; margin-bottom: 8px; }
+  .notes-section ul, .notes-section ol { padding-left: 22px; margin-bottom: 10px; }
+
+  .example-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.78; }
+  .why-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #a855f7; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.78; }
+  .trap-box { margin-top: 16px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #f87171; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.78; }
+  .calc-box { margin-top: 14px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #facc15; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.78; }
+  .box-title { font-weight: 700; display: block; margin-bottom: 6px; font-size: 15px; }
+  .t-blue { color: #38bdf8; } .t-purple { color: #c084fc; } .t-yellow { color: #facc15; } .t-red { color: #f87171; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid #334155; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #162033; }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.68;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 4: अम्ल, क्षार व लवण (Acids, Bases &amp; Salts)</h1>
+    <p>100% Pure HTML+CSS (बिना JS के हर ब्राउज़र में चलेगा) — ऊपर किसी भी टैब पर टैप करें</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="abs-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="abs-tab" id="t2" class="tab-radio">
+  <input type="radio" name="abs-tab" id="t3" class="tab-radio">
+  <input type="radio" name="abs-tab" id="t4" class="tab-radio">
+  <input type="radio" name="abs-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. अम्ल-क्षार के 3 सिद्धांत</label>
+    <label for="t2" class="tab-label">2. pH स्केल व दैनिक मान</label>
+    <label for="t3" class="tab-label">3. सूचक (Indicators) चार्ट</label>
+    <label for="t4" class="tab-label">4. उदासीनीकरण व प्रमुख अभिक्रियाएँ</label>
+    <label for="t5" class="tab-label">5. क्लोरो-क्षार प्रक्रिया व प्रमुख लवण</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: 3 Theories of Acids & Bases -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">1. अम्ल व क्षार के तीन प्रमुख सिद्धांत (Arrhenius, Brønsted-Lowry, Lewis)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">अम्ल स्वाद में खट्टे व नीले लिटमस को लाल करते हैं; क्षार कड़वे व लाल लिटमस को नीला करते हैं</text>
+
+        <!-- आर्हेनियस -->
+        <rect x="45" y="82" width="315" height="315" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="202" y="112" text-anchor="middle" class="svg-label">1. आर्हेनियस सिद्धांत (1884)</text>
+        <text x="202" y="132" text-anchor="middle" class="svg-note">केवल जलीय विलयन (Aqueous) के लिए</text>
+        <rect x="70" y="155" width="265" height="82" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+        <text x="202" y="182" text-anchor="middle" class="svg-label">अम्ल → जल में H⁺ (या H₃O⁺) आयन</text>
+        <text x="202" y="206" text-anchor="middle" class="svg-sub">HCl → H⁺ + Cl⁻  |  H₂SO₄, HNO₃</text>
+        <rect x="70" y="252" width="265" height="82" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="202" y="279" text-anchor="middle" class="svg-label">क्षार → जल में OH⁻ आयन देते हैं</text>
+        <text x="202" y="303" text-anchor="middle" class="svg-sub">NaOH → Na⁺ + OH⁻  |  KOH</text>
+        <text x="202" y="368" text-anchor="middle" class="svg-note">कमी: NH₃ व CO₂ की प्रकृति नहीं बता सका</text>
+
+        <!-- ब्रॉन्स्टेड-लॉरी -->
+        <rect x="392" y="82" width="315" height="315" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="112" text-anchor="middle" class="svg-label">2. ब्रॉन्स्टेड-लॉरी सिद्धांत (1923)</text>
+        <text x="550" y="132" text-anchor="middle" class="svg-note">प्रोटॉन (H⁺) के आदान-प्रदान पर आधारित</text>
+        <rect x="417" y="155" width="265" height="82" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="550" y="182" text-anchor="middle" class="svg-label">अम्ल = प्रोटॉन दाता (H⁺ Donor)</text>
+        <text x="550" y="206" text-anchor="middle" class="svg-sub">जैसे: HCl, H₂O (NH₃ के साथ)</text>
+        <rect x="417" y="252" width="265" height="82" rx="10" fill="#fef9c3" stroke="#ca8a04"/>
+        <text x="550" y="279" text-anchor="middle" class="svg-label">क्षार = प्रोटॉन ग्राही (H⁺ Acceptor)</text>
+        <text x="550" y="303" text-anchor="middle" class="svg-sub">जैसे: NH₃ + H⁺ → NH₄⁺</text>
+        <text x="550" y="368" text-anchor="middle" class="svg-note">H₂O उभयधर्मी (अम्ल व क्षार दोनों) है</text>
+
+        <!-- लुईस -->
+        <rect x="740" y="82" width="315" height="315" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="897" y="112" text-anchor="middle" class="svg-label">3. लुईस सिद्धांत (1923)</text>
+        <text x="897" y="132" text-anchor="middle" class="svg-note">इलेक्ट्रॉन युग्म (Lone Pair) पर आधारित</text>
+        <rect x="765" y="155" width="265" height="82" rx="10" fill="#f3e8ff" stroke="#7e22ce"/>
+        <text x="897" y="182" text-anchor="middle" class="svg-label">लुईस अम्ल = इलेक्ट्रॉन युग्म ग्राही</text>
+        <text x="897" y="206" text-anchor="middle" class="svg-sub">BF₃, AlCl₃, FeCl₃, H⁺ (इलेक्ट्रॉन-न्यून)</text>
+        <rect x="765" y="252" width="265" height="82" rx="10" fill="#e0f2fe" stroke="#0369a1"/>
+        <text x="897" y="279" text-anchor="middle" class="svg-label">लुईस क्षार = इलेक्ट्रॉन युग्म दाता</text>
+        <text x="897" y="303" text-anchor="middle" class="svg-sub">NH₃, H₂O, OH⁻, Cl⁻ (Lone Pair युक्त)</text>
+        <text x="897" y="368" text-anchor="middle" class="svg-note">बिना H⁺ वाले यौगिकों को भी समझाता है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: pH Scale (0 to 14) -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#dc2626"/>
+            <stop offset="20%" stop-color="#f97316"/>
+            <stop offset="40%" stop-color="#eab308"/>
+            <stop offset="50%" stop-color="#22c55e"/>
+            <stop offset="65%" stop-color="#06b6d4"/>
+            <stop offset="82%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">2. pH स्केल (0 से 14) — खोज: सोरेन्सन (S.P.L. Sørensen, 1909)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">pH = −log₁₀[H⁺]  |  pH &lt; 7 अम्लीय  |  pH = 7 उदासीन  |  pH &gt; 7 क्षारीय</text>
+
+        <!-- pH बार -->
+        <rect x="60" y="165" width="980" height="46" rx="10" fill="url(#phGrad)" stroke="#0f172a" stroke-width="2"/>
+        <!-- संख्याएँ 0 से 14 -->
+        <g font-family="Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">
+          <text x="95" y="193">0</text><text x="160" y="193">1</text><text x="225" y="193">2</text>
+          <text x="290" y="193">3</text><text x="355" y="193">4</text><text x="420" y="193">5</text>
+          <text x="485" y="193">6</text><text x="550" y="193">7</text><text x="615" y="193">8</text>
+          <text x="680" y="193">9</text><text x="745" y="193">10</text><text x="810" y="193">11</text>
+          <text x="875" y="193">12</text><text x="940" y="193">13</text><text x="1005" y="193">14</text>
+        </g>
+
+        <!-- ऊपरी लेबल (महत्वपूर्ण मान) -->
+        <line x1="160" y1="165" x2="160" y2="115" stroke="#dc2626" stroke-width="2"/>
+        <text x="160" y="106" text-anchor="middle" class="svg-label">जठर रस (1.2–2)</text>
+
+        <line x1="250" y1="165" x2="250" y2="140" stroke="#ea580c" stroke-width="2"/>
+        <text x="250" y="132" text-anchor="middle" class="svg-note">नींबू (2.2) / सिरका (2.4)</text>
+
+        <line x1="455" y1="165" x2="455" y2="115" stroke="#ca8a04" stroke-width="2"/>
+        <text x="455" y="106" text-anchor="middle" class="svg-label">अम्ल वर्षा (&lt;5.6)</text>
+
+        <line x1="550" y1="165" x2="550" y2="95" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="86" text-anchor="middle" class="svg-label">शुद्ध जल (7.0)</text>
+
+        <line x1="585" y1="165" x2="585" y2="132" stroke="#0891b2" stroke-width="2"/>
+        <text x="635" y="124" text-anchor="middle" class="svg-label">रक्त व आँसू (7.4)</text>
+
+        <line x1="775" y1="165" x2="775" y2="108" stroke="#2563eb" stroke-width="2"/>
+        <text x="775" y="99" text-anchor="middle" class="svg-label">मिल्क ऑफ़ मैग्नीशिया (10.5)</text>
+
+        <line x1="1005" y1="165" x2="1005" y2="115" stroke="#7c3aed" stroke-width="2"/>
+        <text x="985" y="106" text-anchor="middle" class="svg-label">NaOH (14)</text>
+
+        <!-- निचले दिशा तीर -->
+        <rect x="60" y="235" width="470" height="58" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="295" y="260" text-anchor="middle" class="svg-label">← अम्लीय प्रबलता बढ़ती है (H⁺ आयन ↑)</text>
+        <text x="295" y="280" text-anchor="middle" class="svg-sub">pH जितना कम, अम्ल उतना ही प्रबल (0–3 प्रबल अम्ल)</text>
+
+        <rect x="570" y="235" width="470" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="805" y="260" text-anchor="middle" class="svg-label">क्षारीय प्रबलता बढ़ती है (OH⁻ आयन ↑) →</text>
+        <text x="805" y="280" text-anchor="middle" class="svg-sub">pH जितना अधिक, क्षार उतना ही प्रबल (11–14 प्रबल क्षार)</text>
+
+        <!-- बॉटम नोट -->
+        <rect x="60" y="318" width="980" height="76" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+        <text x="550" y="346" text-anchor="middle" class="svg-label">याद रखें: pH में 1 अंक की कमी होने पर H⁺ आयन की सांद्रता 10 गुना बढ़ जाती है!</text>
+        <text x="550" y="370" text-anchor="middle" class="svg-sub">उदाहरण: pH = 2 वाला अम्ल, pH = 4 वाले अम्ल से 10 × 10 = 100 गुना अधिक अम्लीय होता है।</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Indicators Chart -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">3. प्रमुख अम्ल-क्षार सूचक (Indicators) व रंग परिवर्तन</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">लिटमस लाइकेन (थैलोफाइटा समूह के पौधे) से प्राप्त प्राकृतिक बैंगनी रंजक है</text>
+
+        <!-- हेडर -->
+        <rect x="50" y="80" width="1000" height="44" rx="8" fill="#0369a1"/>
+        <text x="180" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">सूचक (Indicator)</text>
+        <text x="440" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">अम्लीय माध्यम (Acid)</text>
+        <text x="690" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">क्षारीय माध्यम (Base)</text>
+        <text x="930" y="107" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">प्रकार</text>
+
+        <!-- पंक्ति 1: लिटमस -->
+        <rect x="50" y="132" width="1000" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="180" y="166" text-anchor="middle" class="svg-label">लिटमस (Litmus)</text>
+        <rect x="360" y="143" width="160" height="36" rx="8" fill="#ef4444"/><text x="440" y="166" text-anchor="middle" fill="#fff" font-weight="700">लाल (Red)</text>
+        <rect x="610" y="143" width="160" height="36" rx="8" fill="#2563eb"/><text x="690" y="166" text-anchor="middle" fill="#fff" font-weight="700">नीला (Blue)</text>
+        <text x="930" y="166" text-anchor="middle" class="svg-sub">प्राकृतिक (लाइकेन)</text>
+
+        <!-- पंक्ति 2: मेथिल ऑरेंज -->
+        <rect x="50" y="198" width="1000" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="180" y="232" text-anchor="middle" class="svg-label">मेथिल ऑरेंज</text>
+        <rect x="360" y="209" width="160" height="36" rx="8" fill="#dc2626"/><text x="440" y="232" text-anchor="middle" fill="#fff" font-weight="700">लाल / गुलाबी</text>
+        <rect x="610" y="209" width="160" height="36" rx="8" fill="#eab308"/><text x="690" y="232" text-anchor="middle" fill="#0f172a" font-weight="700">पीला (Yellow)</text>
+        <text x="930" y="232" text-anchor="middle" class="svg-sub">संश्लेषित (Synthetic)</text>
+
+        <!-- पंक्ति 3: फिनॉल्फ्थेलिन -->
+        <rect x="50" y="264" width="1000" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="180" y="298" text-anchor="middle" class="svg-label">फिनॉल्फ्थेलिन</text>
+        <rect x="360" y="275" width="160" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-dasharray="4 3"/><text x="440" y="298" text-anchor="middle" fill="#334155" font-weight="700">रंगहीन (Colorless)</text>
+        <rect x="610" y="275" width="160" height="36" rx="8" fill="#ec4899"/><text x="690" y="298" text-anchor="middle" fill="#fff" font-weight="700">गुलाबी (Pink)</text>
+        <text x="930" y="298" text-anchor="middle" class="svg-sub">संश्लेषित (Synthetic)</text>
+
+        <!-- पंक्ति 4: हल्दी -->
+        <rect x="50" y="330" width="1000" height="58" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="180" y="364" text-anchor="middle" class="svg-label">हल्दी (Turmeric)</text>
+        <rect x="360" y="341" width="160" height="36" rx="8" fill="#facc15"/><text x="440" y="364" text-anchor="middle" fill="#0f172a" font-weight="700">पीला (कोई बदलाव नहीं)</text>
+        <rect x="610" y="341" width="160" height="36" rx="8" fill="#991b1b"/><text x="690" y="364" text-anchor="middle" fill="#fff" font-weight="700">लाल-भूरा (Reddish Brown)</text>
+        <text x="930" y="364" text-anchor="middle" class="svg-sub">प्राकृतिक (साबुन से दाग लाल)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Neutralization & Reactions -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">4. अम्ल व क्षार की 4 प्रमुख रासायनिक अभिक्रियाएँ</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">धातु के ऑक्साइड क्षारीय होते हैं और अधातु के ऑक्साइड अम्लीय होते हैं</text>
+
+        <!-- अभिक्रिया 1 -->
+        <rect x="45" y="82" width="490" height="145" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">1. उदासीनीकरण (Neutralization Reaction)</text>
+        <text x="290" y="142" text-anchor="middle" class="svg-note">अम्ल + क्षार → लवण + जल + ऊष्मा (ऊष्माक्षेपी)</text>
+        <text x="290" y="170" text-anchor="middle" class="svg-label">HCl + NaOH → NaCl + H₂O</text>
+        <text x="290" y="200" text-anchor="middle" class="svg-sub">उदाहरण: पेट की अम्लता में एंटासिड — Mg(OH)₂ लेना</text>
+
+        <!-- अभिक्रिया 2 -->
+        <rect x="565" y="82" width="490" height="145" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">2. अम्ल + धातु की अभिक्रिया</text>
+        <text x="810" y="142" text-anchor="middle" class="svg-note">अम्ल + सक्रिय धातु → लवण + हाइड्रोजन गैस (H₂ ↑)</text>
+        <text x="810" y="170" text-anchor="middle" class="svg-label">Zn + H₂SO₄ → ZnSO₄ + H₂ ↑</text>
+        <text x="810" y="200" text-anchor="middle" class="svg-sub">पहचान: H₂ गैस जलती मोमबत्ती के पास 'पॉप (Pop)' ध्वनि से जलती है</text>
+
+        <!-- अभिक्रिया 3 -->
+        <rect x="45" y="250" width="490" height="145" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="290" y="280" text-anchor="middle" class="svg-label">3. अम्ल + धातु कार्बोनेट / बाइकार्बोनेट</text>
+        <text x="290" y="310" text-anchor="middle" class="svg-note">अम्ल + कार्बोनेट → लवण + जल + CO₂ ↑</text>
+        <text x="290" y="338" text-anchor="middle" class="svg-label">Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂ ↑</text>
+        <text x="290" y="368" text-anchor="middle" class="svg-sub">पहचान: CO₂ चूने के पानी Ca(OH)₂ को दूधिया (CaCO₃) कर देती है</text>
+
+        <!-- अभिक्रिया 4 -->
+        <rect x="565" y="250" width="490" height="145" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="810" y="280" text-anchor="middle" class="svg-label">4. ऑक्साइडों की अम्लीय/क्षारीय प्रकृति</text>
+        <text x="810" y="310" text-anchor="middle" class="svg-note">धातु ऑक्साइड (क्षारीय): CuO + 2HCl → CuCl₂ + H₂O</text>
+        <text x="810" y="338" text-anchor="middle" class="svg-note">अधातु ऑक्साइड (अम्लीय): CO₂ + Ca(OH)₂ → CaCO₃ + H₂O</text>
+        <text x="810" y="368" text-anchor="middle" class="svg-sub">उभयधर्मी ऑक्साइड (दोनों से क्रिया): Al₂O₃, ZnO, PbO</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Chlor-Alkali & Important Salts -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">5. क्लोरो-क्षार प्रक्रिया (Chlor-Alkali Process) व 4 प्रमुख लवण</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">नमक के जलीय विलयन (Brine: NaCl + H₂O) में विद्युत धारा प्रवाहित करने पर NaOH, Cl₂ व H₂ बनते हैं</text>
+
+        <!-- क्लोरो-क्षार बॉक्स -->
+        <rect x="45" y="80" width="1010" height="115" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="550" y="108" text-anchor="middle" class="svg-label">2NaCl (जलीय / Brine) + 2H₂O  —[विद्युत अपघटन]→  2NaOH + Cl₂ (एनोड पर) + H₂ (कैथोड पर)</text>
+        <rect x="75" y="126" width="290" height="52" rx="8" fill="#dbeafe"/><text x="220" y="157" text-anchor="middle" class="svg-note">एनोड (+) पर: Cl₂ (जल शुद्धिकरण, PVC)</text>
+        <rect x="405" y="126" width="290" height="52" rx="8" fill="#dcfce7"/><text x="550" y="157" text-anchor="middle" class="svg-note">कैथोड (−) पर: H₂ (ईंधन, अमोनिया)</text>
+        <rect x="735" y="126" width="290" height="52" rx="8" fill="#fef9c3"/><text x="880" y="157" text-anchor="middle" class="svg-note">कैथोड के पास: NaOH (साबुन, कागज़)</text>
+
+        <!-- 4 प्रमुख लवण -->
+        <rect x="45" y="218" width="235" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="162" y="246" text-anchor="middle" class="svg-label">विरंजक चूर्ण (Bleaching)</text>
+        <text x="162" y="272" text-anchor="middle" class="svg-note">सूत्र: CaOCl₂</text>
+        <text x="162" y="302" text-anchor="middle" class="svg-sub">बुझे चूने Ca(OH)₂ पर</text>
+        <text x="162" y="324" text-anchor="middle" class="svg-sub">Cl₂ गैस गुज़ारने से बनता है</text>
+        <text x="162" y="356" text-anchor="middle" class="svg-note">उपयोग: पानी कीटाणुरहित करना</text>
+
+        <rect x="303" y="218" width="235" height="180" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="420" y="246" text-anchor="middle" class="svg-label">बेकिंग सोडा (खाने का)</text>
+        <text x="420" y="272" text-anchor="middle" class="svg-note">सूत्र: NaHCO₃</text>
+        <text x="420" y="302" text-anchor="middle" class="svg-sub">सोडियम हाइड्रोजन कार्बोनेट</text>
+        <text x="420" y="324" text-anchor="middle" class="svg-sub">गर्म करने पर CO₂ निकलती है</text>
+        <text x="420" y="356" text-anchor="middle" class="svg-note">उपयोग: केक फुलाना, अग्निशामक</text>
+
+        <rect x="562" y="218" width="235" height="180" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="680" y="246" text-anchor="middle" class="svg-label">धावन सोडा (धोने का)</text>
+        <text x="680" y="272" text-anchor="middle" class="svg-note">सूत्र: Na₂CO₃·10H₂O</text>
+        <text x="680" y="302" text-anchor="middle" class="svg-sub">सोडियम कार्बोनेट डेकाहाइड्रेट</text>
+        <text x="680" y="324" text-anchor="middle" class="svg-sub">10 अणु क्रिस्टलन जल</text>
+        <text x="680" y="356" text-anchor="middle" class="svg-note">उपयोग: जल की स्थायी कठोरता हटाना</text>
+
+        <rect x="820" y="218" width="235" height="180" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+        <text x="937" y="246" text-anchor="middle" class="svg-label">प्लास्टर ऑफ़ पेरिस (POP)</text>
+        <text x="937" y="272" text-anchor="middle" class="svg-note">सूत्र: CaSO₄·½H₂O</text>
+        <text x="937" y="302" text-anchor="middle" class="svg-sub">जिप्सम (CaSO₄·2H₂O) को</text>
+        <text x="937" y="324" text-anchor="middle" class="svg-sub">373 K (100°C) पर गर्म करने से</text>
+        <text x="937" y="356" text-anchor="middle" class="svg-note">उपयोग: टूटी हड्डी जोड़ना, मूर्तियाँ</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. अम्ल व क्षार के 3 सिद्धांत</h2>
+      <div class="sub-tag">आर्हेनियस (H⁺/OH⁻) | ब्रॉन्स्टेड-लॉरी (प्रोटॉन) | लुईस (इलेक्ट्रॉन युग्म)</div>
+      <p>ट्रिक याद रखें: <strong>"अनिल"</strong> — <strong>अ</strong>म्ल <strong>नी</strong>ले लिटमस को <strong>ला</strong>ल कर देता है। क्षार इसका ठीक उल्टा (लाल को नीला) करता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. pH स्केल (0 से 14) व दैनिक जीवन के मान</h2>
+      <div class="sub-tag">pH = 'पोटेन्ज़ ऑफ़ हाइड्रोजन' (हाइड्रोजन की शक्ति)</div>
+      <p>मानव शरीर <strong>7.0 से 7.8 pH</strong> के बीच सही कार्य करता है। मुँह का pH <strong>5.5 से कम</strong> होने पर दाँतों का इनेमल (कैल्शियम फॉस्फेट) क्षरित होने लगता है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. अम्ल-क्षार सूचक (Indicators)</h2>
+      <div class="sub-tag">प्राकृतिक (लिटमस, हल्दी, लाल पत्तागोभी) व संश्लेषित (मेथिल ऑरेंज, फिनॉल्फ्थेलिन)</div>
+      <p><strong>गंधीय सूचक (Olfactory Indicators):</strong> प्याज़, वनीला व लौंग का तेल—इनकी गंध क्षार में बदल/समाप्त हो जाती है, पर अम्ल में बनी रहती है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. उदासीनीकरण व प्रमुख अभिक्रियाएँ</h2>
+      <div class="sub-tag">H₂ (पॉप ध्वनि) व CO₂ (चूने का पानी दूधिया)</div>
+      <p>दही या खट्टे पदार्थों को पीतल व ताँबे के बर्तन में नहीं रखना चाहिए क्योंकि अम्ल धातु से क्रिया करके विषैले लवण बनाते हैं।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. क्लोरो-क्षार प्रक्रिया व प्रमुख औद्योगिक लवण</h2>
+      <div class="sub-tag">NaCl (साधारण नमक) से NaOH, ब्लीचिंग पाउडर, बेकिंग सोडा व धावन सोडा बनते हैं</div>
+      <p>जिप्सम (CaSO₄·2H₂O) को 100°C (373 K) पर गर्म करने से प्लास्टर ऑफ़ पेरिस (CaSO₄·½H₂O) बनता है; पानी मिलाने पर यह फिर कठोर जिप्सम बन जाता है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° DEEP DIVE NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 4: अम्ल, क्षार व लवण — 360° गहन परीक्षा नोट्स</h2>
+
+  <h3>1. प्रबल बनाम दुर्बल अम्ल-क्षार व अम्लराज (Aqua Regia)</h3>
+  <ul>
+    <li><strong>प्रबल अम्ल (Strong Acids — जल में 100% आयनित):</strong> HCl (हाइड्रोक्लोरिक), H₂SO₄ (सल्फ्यूरिक — <strong>रसायनों का राजा / ऑयल ऑफ़ विट्रियोल</strong>), HNO₃ (नाइट्रिक अम्ल)।</li>
+    <li><strong>दुर्बल अम्ल (Weak Acids — आंशिक आयनित):</strong> सभी कार्बनिक अम्ल — CH₃COOH (एसिटिक अम्ल), H₂CO₃ (कार्बोनिक अम्ल), सिट्रिक अम्ल, ऑक्सालिक अम्ल।</li>
+    <li><strong>प्रबल क्षार (Strong Bases):</strong> NaOH (कास्टिक सोडा), KOH (कास्टिक पोटाश), Ba(OH)₂।</li>
+    <li><strong>दुर्बल क्षार (Weak Bases):</strong> NH₄OH (अमोनियम हाइड्रॉक्साइड), Mg(OH)₂ (मिल्क ऑफ़ मैग्नीशिया — एंटासिड)।</li>
+  </ul>
+  <div class="example-box">
+    <span class="box-title t-blue">अम्लराज (Aqua Regia / रॉयल वाटर — SSC का सबसे ज़्यादा पूछा गया प्रश्न):</span>
+    यह ताज़ा बना <strong>सांद्र HCl और सांद्र HNO₃ का 3 : 1 अनुपात</strong> का मिश्रण है। यह इतना प्रबल होता है कि <strong>सोना (Au) और प्लैटिनम (Pt)</strong> जैसी अक्रिय धातुओं को भी घोल देता है।
+  </div>
+
+  <h3>2. प्राकृतिक स्रोतों में पाए जाने वाले प्रमुख अम्ल (100% याद रखें)</h3>
+  <table>
+    <thead>
+      <tr><th>प्राकृतिक स्रोत</th><th>उपस्थित अम्ल</th><th>प्राकृतिक स्रोत</th><th>उपस्थित अम्ल</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>सिरका (Vinegar)</strong></td><td>एसिटिक अम्ल (CH₃COOH)</td><td><strong>इमली व अंगूर</strong></td><td>टार्टरिक अम्ल</td></tr>
+      <tr><td><strong>नींबू व संतरा</strong></td><td>सिट्रिक अम्ल</td><td><strong>टमाटर व पालक</strong></td><td>ऑक्सालिक अम्ल (स्याही के दाग हटाने में)</td></tr>
+      <tr><td><strong>दही / खट्टा दूध</strong></td><td>लैक्टिक अम्ल</td><td><strong>चींटी / मधुमक्खी / नेटल डंक</strong></td><td>फॉर्मिक / मेथेनोइक अम्ल (HCOOH)</td></tr>
+      <tr><td><strong>सेब (Apple)</strong></td><td>मैलिक अम्ल</td><td><strong>सोडा वाटर / कोल्ड ड्रिंक</strong></td><td>कार्बोनिक अम्ल (H₂CO₃)</td></tr>
+      <tr><td><strong>चाय (Tea)</strong></td><td>टैनिक अम्ल</td><td><strong>मक्खन (Rancid Butter)</strong></td><td>ब्यूटायरिक अम्ल</td></tr>
+      <tr><td><strong>गेहूँ (Wheat)</strong></td><td>ग्लूटैमिक अम्ल</td><td><strong>आमाशय (जठर रस)</strong></td><td>हाइड्रोक्लोरिक अम्ल (HCl)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. लवण (Salts) के प्रकार, क्रिस्टलन जल व प्रमुख यौगिक</h3>
+  <p>उदासीनीकरण से बनने वाले लवण हमेशा उदासीन (pH = 7) नहीं होते—उनकी प्रकृति बनाने वाले अम्ल व क्षार की प्रबलता पर निर्भर करती है:</p>
+  <table>
+    <thead>
+      <tr><th>लवण का प्रकार</th><th>कैसे बनता है?</th><th>pH मान</th><th>उदाहरण</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>उदासीन लवण (Neutral)</strong></td><td>प्रबल अम्ल + प्रबल क्षार</td><td>pH = 7</td><td>NaCl, K₂SO₄, NaNO₃</td></tr>
+      <tr><td><strong>अम्लीय लवण (Acidic)</strong></td><td>प्रबल अम्ल + दुर्बल क्षार</td><td>pH &lt; 7</td><td>NH₄Cl, CuSO₄, AlCl₃</td></tr>
+      <tr><td><strong>क्षारीय लवण (Basic)</strong></td><td>दुर्बल अम्ल + प्रबल क्षार</td><td>pH &gt; 7</td><td>Na₂CO₃, NaHCO₃, CH₃COONa</td></tr>
+      <tr><td><strong>द्विक लवण (Double Salt)</strong></td><td>दो सामान्य लवणों का मिश्रण</td><td>जलीय में सभी आयन</td><td><strong>फिटकरी</strong> K₂SO₄·Al₂(SO₄)₃·24H₂O, <strong>मोहर लवण</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="why-box">
+    <span class="box-title t-purple">क्रिस्टलन का जल (Water of Crystallization — सीधे सूत्र पूछे जाते हैं):</span>
+    <ul>
+      <li><strong>नीला थोथा (Blue Vitriol):</strong> CuSO₄·<strong>5H₂O</strong> (गर्म करने पर पानी उड़ने से सफ़ेद हो जाता है)।</li>
+      <li><strong>हरा कसीस (Green Vitriol):</strong> FeSO₄·<strong>7H₂O</strong>।</li>
+      <li><strong>सफ़ेद थोथा (White Vitriol):</strong> ZnSO₄·<strong>7H₂O</strong>।</li>
+      <li><strong>एप्सम लवण (Epsom Salt):</strong> MgSO₄·<strong>7H₂O</strong>।</li>
+      <li><strong>धावन सोडा:</strong> Na₂CO₃·<strong>10H₂O</strong> | <strong>जिप्सम:</strong> CaSO₄·<strong>2H₂O</strong> | <strong>POP:</strong> CaSO₄·<strong>½H₂O</strong>।</li>
+    </ul>
+  </div>
+
+  <h3>4. बफर विलयन (Buffer Solution) व दैनिक जीवन में pH</h3>
+  <p><strong>बफर विलयन:</strong> ऐसा विलयन जिसमें थोड़ी मात्रा में अम्ल या क्षार मिलाने पर भी उसका <strong>pH मान नहीं बदलता</strong>। हमारा <strong>रक्त (Blood, pH = 7.4)</strong> एक प्राकृतिक बफर विलयन है (कार्बोनिक अम्ल + बाइकार्बोनेट बफर)।</p>
+  <ul>
+    <li><strong>अम्ल वर्षा (Acid Rain):</strong> जब वर्षा के जल का pH <strong>5.6 से कम</strong> हो जाए (SO₂ व NO₂ के कारण H₂SO₄ व HNO₃ बनते हैं)।</li>
+    <li><strong>दंत क्षय (Tooth Decay):</strong> मुँह का pH <strong>5.5 से कम</strong> होने पर कैल्शियम फॉस्फेट का बना इनेमल गलने लगता है—क्षारीय टूथपेस्ट इसे उदासीन करता है।</li>
+    <li><strong>मधुमक्खी / चींटी के डंक का उपचार:</strong> डंक में फॉर्मिक अम्ल होता है, इसलिए उस पर <strong>बेकिंग सोडा (दुर्बल क्षार)</strong> रगड़ने से आराम मिलता है।</li>
+  </ul>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">5. उलझाने वाली pH गणनाएँ व सूत्र (Confusing Computations):</span>
+    <ul>
+      <li><strong>मुख्य सूत्र:</strong> <strong>pH = −log₁₀[H⁺]</strong> | <strong>pOH = −log₁₀[OH⁻]</strong> | 25°C पर <strong>pH + pOH = 14</strong>।</li>
+      <li><strong>उदाहरण 1:</strong> यदि किसी विलयन में [H⁺] = 10⁻³ M है, तो pH = <strong>3</strong> (सीधा घात का धनात्मक मान!)।</li>
+      <li><strong>उदाहरण 2 (क्षार का ट्रैप!):</strong> 0.01 M NaOH विलयन का pH क्या होगा?
+        <br><em>गलत तरीका:</em> [OH⁻] = 10⁻² देखकर pH = 2 लिख देना!
+        <br><em>सही हल:</em> चूँकि यह NaOH (क्षार) है, इसलिए <strong>pOH = 2</strong> → अतः pH = 14 − 2 = <strong>12</strong>।</li>
+      <li><strong>उदाहरण 3 (10⁻⁸ M HCl का सबसे बड़ा ट्रैप!):</strong> 10⁻⁸ M HCl का pH 8 नहीं हो सकता क्योंकि अम्ल का pH कभी 7 से ज़्यादा नहीं होता! इसमें जल के 10⁻⁷ M H⁺ भी जुड़ते हैं, जिससे कुल pH लगभग <strong>6.98 (7 से थोड़ा कम)</strong> होता है।</li>
+    </ul>
+  </div>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>तनुकरण (Dilution) का नियम:</strong> हमेशा <strong>पानी में धीरे-धीरे अम्ल मिलाते हैं</strong> (अम्ल में पानी कभी नहीं!), क्योंकि यह अत्यधिक ऊष्माक्षेपी अभिक्रिया है और अम्ल छलककर जला सकता है।</li>
+      <li><strong>सभी क्षार (Alkalis) क्षारक (Bases) हैं, पर सभी क्षारक क्षार नहीं:</strong> जो क्षारक <strong>जल में घुलनशील</strong> होते हैं, केवल उन्हीं को <strong>क्षार (Alkali)</strong> कहते हैं (जैसे NaOH, KOH)। Cu(OH)₂ क्षारक है पर जल में न घुलने से क्षार नहीं।</li>
+      <li><strong>शुष्क HCl गैस लिटमस क्यों नहीं बदलती?</strong> क्योंकि बिना जल की उपस्थिति के HCl से H⁺ आयन अलग नहीं होते।</li>
+      <li><strong>बेकिंग सोडा बनाम बेकिंग पाउडर:</strong> बेकिंग सोडा केवल <strong>NaHCO₃</strong> है; <strong>बेकिंग पाउडर = बेकिंग सोडा (NaHCO₃) + टार्टरिक अम्ल</strong> (ताकि केक कड़वा न लगे)।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (12 High-Yield Quiz Questions — टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: अम्लराज (Aqua Regia) किन दो अम्लों का और किस अनुपात में मिश्रण होता है?</summary><div class="quiz-ans"><strong>सांद्र HCl और सांद्र HNO₃ का 3 : 1 अनुपात</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: 0.001 M NaOH विलयन का pH मान कितना होगा?</summary><div class="quiz-ans">[OH⁻] = 10⁻³ → pOH = 3 → अतः pH = 14 − 3 = <strong>11</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: मानव रक्त और शुद्ध जल का pH मान क्रमशः कितना होता है?</summary><div class="quiz-ans">मानव रक्त: <strong>7.4 (हल्का क्षारीय)</strong> | शुद्ध जल: <strong>7.0 (उदासीन)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: फिनॉल्फ्थेलिन (Phenolphthalein) सूचक क्षारीय माध्यम में कैसा रंग देता है?</summary><div class="quiz-ans"><strong>गुलाबी (Pink)</strong> — जबकि अम्लीय माध्यम में यह रंगहीन रहता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: चींटी या मधुमक्खी के डंक में कौन-सा अम्ल पाया जाता है?</summary><div class="quiz-ans"><strong>फॉर्मिक अम्ल / मेथेनोइक अम्ल (HCOOH)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: जल की स्थायी कठोरता (Permanent Hardness) दूर करने के लिए किस यौगिक का उपयोग होता है?</summary><div class="quiz-ans"><strong>धावन सोडा (सोडियम कार्बोनेट, Na₂CO₃·10H₂O)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: प्लास्टर ऑफ़ पेरिस (POP) का रासायनिक सूत्र क्या है और यह किससे बनता है?</summary><div class="quiz-ans"><strong>CaSO₄·½H₂O</strong> (कैल्शियम सल्फेट हेमीहाइड्रेट) — यह <strong>जिप्सम (CaSO₄·2H₂O)</strong> को 373 K (100°C) पर गर्म करने से बनता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: कपड़े से स्याही या जंग के दाग हटाने के लिए किस अम्ल का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>ऑक्सालिक अम्ल (Oxalic Acid)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: लिटमस विलयन किस पौधे से प्राप्त किया जाता है?</summary><div class="quiz-ans"><strong>लाइकेन (Lichen)</strong> से (थैलोफाइटा समूह)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: 10⁻⁸ M HCl विलयन का pH मान लगभग कितना होगा?</summary><div class="quiz-ans"><strong>लगभग 6.98 (7 से थोड़ा कम)</strong> — अम्ल का pH कभी 7 से अधिक नहीं होता।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: नीला थोथा (Blue Vitriol) और फिटकरी में क्रिस्टलन जल के कितने अणु होते हैं?</summary><div class="quiz-ans">नीला थोथा (CuSO₄·5H₂O) में <strong>5</strong> और फिटकरी में <strong>24 अणु</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: वर्षा के जल का pH कितने से कम होने पर उसे 'अम्ल वर्षा' कहा जाता है?</summary><div class="quiz-ans"><strong>5.6 से कम</strong> होने पर।</div></details>
+</section>
+
+</body>
+</html>
