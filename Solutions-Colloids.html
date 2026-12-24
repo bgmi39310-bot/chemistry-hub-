@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 11: विलयन, मोलरता व कोलाइडल अवस्था (Solutions &amp; Colloids) — विज़ुअल एडिशन</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 80px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(2, 132, 199, 0.2);
+  }
+  header .badge {
+    display: inline-block;
+    background: #22c55e;
+    color: #052e16;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS Tabs */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #22c55e;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #4ade80; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.72; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-size: 0.9em; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 3px; }
+  .frac .bottom { border-top: 1px solid #f1f5f9; }
+
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p, .trick-banner li { font-size: 14.2px; color: #e0e7ff; line-height: 1.78; }
+  .trick-banner ul { padding-left: 20px; margin-top: 6px; }
+
+  .calc-banner {
+    background: linear-gradient(135deg, #1c1917, #292524);
+    border: 1px solid #facc15;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .calc-banner .b-title { color: #facc15; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .calc-banner li { font-size: 14.2px; color: #fef3c7; line-height: 1.78; margin-bottom: 7px; }
+  .calc-banner ul { padding-left: 20px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.78; margin-bottom: 6px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.7; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">UPGRADED VISUAL EDITION • CHAPTER 11</span>
+  <h1>अध्याय 11: विलयन, मोलरता व कोलाइडल अवस्था (Solutions &amp; Colloids)</h1>
+  <p>3 बीकर तुलना, टिंडल टॉर्च प्रयोग, RO परासरण, कोलाइड मैप व हेनरी नियम — 100% Pure HTML+CSS</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="sol-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="sol-tab" id="t2" class="tab-radio">
+  <input type="radio" name="sol-tab" id="t3" class="tab-radio">
+  <input type="radio" name="sol-tab" id="t4" class="tab-radio">
+  <input type="radio" name="sol-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. विलयन बनाम कोलाइड बनाम निलंबन</label>
+    <label for="t2" class="tab-label">2. टिंडल प्रभाव व ब्राउनी गति</label>
+    <label for="t3" class="tab-label">3. परासरण (Osmosis) व RO</label>
+    <label for="t4" class="tab-label">4. कोलाइड के प्रकार (पायस-सॉल-जेल)</label>
+    <label for="t5" class="tab-label">5. मोलरता, मोललता व हेनरी नियम</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: 3 Beakers Comparison -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. वास्तविक विलयन, कोलाइड और निलंबन — 3 बीकर विज़ुअल तुलना</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कणों के आकार (Particle Size) के आधार पर मिश्रण 3 प्रकार के होते हैं</text>
+
+        <!-- बीकर 1: वास्तविक विलयन -->
+        <g transform="translate(80, 88)">
+          <text x="120" y="16" text-anchor="middle" class="svg-label">1. वास्तविक विलयन (True Solution)</text>
+          <text x="120" y="36" text-anchor="middle" class="svg-note">कण आकार: &lt; 1 nm (अत्यंत सूक्ष्म)</text>
+          <path d="M35,55 L35,215 Q35,230 50,230 L190,230 Q205,230 205,215 L205,55" fill="none" stroke="#334155" stroke-width="3.5"/>
+          <rect x="38" y="90" width="164" height="137" rx="8" fill="#bae6fd" opacity="0.7"/>
+          <text x="120" y="162" text-anchor="middle" class="svg-sub">पूरी तरह पारदर्शी</text>
+          <text x="120" y="182" text-anchor="middle" class="svg-sub">(कण नहीं दिखते)</text>
+          <text x="120" y="260" text-anchor="middle" class="svg-sub">• समांगी मिश्रण (स्थायी)</text>
+          <text x="120" y="282" text-anchor="middle" class="svg-sub">• टिंडल प्रभाव: नहीं दिखाता ✘</text>
+          <text x="120" y="304" text-anchor="middle" class="svg-note">उदाहरण: नमक/चीनी का जल</text>
+        </g>
+
+        <!-- बीकर 2: कोलाइड -->
+        <g transform="translate(430, 88)">
+          <text x="120" y="16" text-anchor="middle" class="svg-label">2. कोलाइडल विलयन (Colloid)</text>
+          <text x="120" y="36" text-anchor="middle" class="svg-note">कण आकार: 1 nm से 1000 nm</text>
+          <path d="M35,55 L35,215 Q35,230 50,230 L190,230 Q205,230 205,215 L205,55" fill="none" stroke="#334155" stroke-width="3.5"/>
+          <rect x="38" y="90" width="164" height="137" rx="8" fill="#fef08a" opacity="0.65"/>
+          <g fill="#ca8a04">
+            <circle cx="72" cy="122" r="4"/><circle cx="118" cy="115" r="4"/><circle cx="165" cy="130" r="4"/>
+            <circle cx="88" cy="162" r="4"/><circle cx="145" cy="168" r="4"/><circle cx="65" cy="195" r="4"/>
+            <circle cx="122" cy="202" r="4"/><circle cx="172" cy="195" r="4"/>
+          </g>
+          <text x="120" y="260" text-anchor="middle" class="svg-sub">• विषमांगी (दिखने में समांगी), स्थायी</text>
+          <text x="120" y="282" text-anchor="middle" class="svg-sub">• टिंडल प्रभाव: दिखाता है ✔</text>
+          <text x="120" y="304" text-anchor="middle" class="svg-note">उदाहरण: दूध, रक्त, धुआँ, कोहरा</text>
+        </g>
+
+        <!-- बीकर 3: निलंबन -->
+        <g transform="translate(780, 88)">
+          <text x="120" y="16" text-anchor="middle" class="svg-label">3. निलंबन (Suspension)</text>
+          <text x="120" y="36" text-anchor="middle" class="svg-note">कण आकार: &gt; 1000 nm (बड़े कण)</text>
+          <path d="M35,55 L35,215 Q35,230 50,230 L190,230 Q205,230 205,215 L205,55" fill="none" stroke="#334155" stroke-width="3.5"/>
+          <rect x="38" y="90" width="164" height="137" rx="8" fill="#fed7aa" opacity="0.6"/>
+          <!-- नीचे बैठते बड़े कण -->
+          <g fill="#9a3412">
+            <circle cx="65" cy="215" r="8"/><circle cx="88" cy="218" r="7"/><circle cx="112" cy="214" r="9"/>
+            <circle cx="138" cy="217" r="8"/><circle cx="162" cy="215" r="8"/><circle cx="182" cy="218" r="7"/>
+            <circle cx="105" cy="170" r="6"/><circle cx="150" cy="145" r="6"/>
+          </g>
+          <text x="120" y="260" text-anchor="middle" class="svg-sub">• विषमांगी, अस्थायी (नीचे बैठ जाते हैं)</text>
+          <text x="120" y="282" text-anchor="middle" class="svg-sub">• फ़िल्टर पेपर से छन जाते हैं ✔</text>
+          <text x="120" y="304" text-anchor="middle" class="svg-note">उदाहरण: गंदा पानी, चॉक + जल</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Tyndall Effect Torch & Brownian Motion -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. टिंडल प्रभाव (Tyndall Effect) व ब्राउनी गति (Brownian Motion)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कोलाइड कणों द्वारा प्रकाश का प्रकीर्णन (Scattering) 'टिंडल प्रभाव' कहलाता है</text>
+
+        <!-- टॉर्च -->
+        <rect x="55" y="180" width="95" height="54" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="150,175 182,162 182,252 150,239" fill="#475569"/>
+        <text x="102" y="212" text-anchor="middle" fill="#facc15" font-weight="800" font-size="13">टॉर्च / लेज़र</text>
+
+        <!-- बीकर 1: वास्तविक विलयन (किरण नहीं दिखती) -->
+        <rect x="230" y="125" width="175" height="175" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="317" y="112" text-anchor="middle" class="svg-label">नमक + जल (विलयन)</text>
+        <text x="317" y="325" text-anchor="middle" class="svg-sub">प्रकाश पथ अदृश्य ✘</text>
+
+        <!-- बीकर 2: कोलाइड (चमकदार किरण दिखती है) -->
+        <rect x="465" y="125" width="175" height="175" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="552" y="112" text-anchor="middle" class="svg-label">दूध + जल (कोलाइड)</text>
+        <text x="552" y="325" text-anchor="middle" class="svg-note">प्रकाश पथ स्पष्ट दिखता है ✔</text>
+
+        <!-- प्रकाश किरण -->
+        <polygon points="182,195 230,195 230,220 182,220" fill="#facc15" opacity="0.75"/>
+        <line x1="230" y1="207" x2="465" y2="207" stroke="#facc15" stroke-width="3" stroke-dasharray="5 5" opacity="0.45"/>
+        <polygon points="465,190 640,182 640,234 465,224" fill="#facc15" opacity="0.85"/>
+        <text x="552" y="212" text-anchor="middle" fill="#854d0e" font-weight="800" font-size="12">टिंडल शंकु (Cone)</text>
+
+        <!-- दायाँ: ब्राउनी गति -->
+        <rect x="695" y="95" width="355" height="295" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="872" y="125" text-anchor="middle" class="svg-label">ब्राउनी गति (रॉबर्ट ब्राउन, 1827)</text>
+        <text x="872" y="146" text-anchor="middle" class="svg-note">कोलाइड कणों की अनियमित टेढ़ी-मेढ़ी (Zig-Zag) गति</text>
+        <polyline points="760,260 805,195 855,245 895,180 950,235 915,295 840,285 785,320" fill="none" stroke="#15803d" stroke-width="3"/>
+        <circle cx="760" cy="260" r="6" fill="#dc2626"/><circle cx="805" cy="195" r="6" fill="#2563eb"/>
+        <circle cx="855" cy="245" r="6" fill="#2563eb"/><circle cx="895" cy="180" r="6" fill="#2563eb"/>
+        <circle cx="950" cy="235" r="6" fill="#2563eb"/><circle cx="785" cy="320" r="7" fill="#16a34a"/>
+        <text x="872" y="356" text-anchor="middle" class="svg-sub">इसी गति के कारण कोलाइड कण कभी</text>
+        <text x="872" y="376" text-anchor="middle" class="svg-note">गुरुत्व से नीचे नहीं बैठते (स्थायी रहते हैं)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Osmosis & Reverse Osmosis (RO) -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrOs" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0284c7"/></marker>
+          <marker id="arrRo" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. परासरण (Osmosis) बनाम विपरीत परासरण (RO — Reverse Osmosis)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">अर्धपारगम्य झिल्ली (SPM) केवल विलायक (जल) के अणुओं को आर-पार जाने देती है, विलेय (नमक) को नहीं</text>
+
+        <!-- बायाँ: परासरण -->
+        <rect x="45" y="80" width="485" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="287" y="108" text-anchor="middle" class="svg-label">परासरण (Osmosis — प्राकृतिक प्रक्रिया)</text>
+        <rect x="95" y="145" width="385" height="165" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+        <rect x="98" y="175" width="185" height="132" fill="#bae6fd"/>
+        <rect x="292" y="155" width="185" height="152" fill="#60a5fa"/>
+        <!-- अर्धपारगम्य झिल्ली -->
+        <line x1="287" y1="145" x2="287" y2="310" stroke="#dc2626" stroke-width="5" stroke-dasharray="7 5"/>
+        <text x="190" y="245" text-anchor="middle" class="svg-label">शुद्ध जल (तनु)</text>
+        <text x="385" y="245" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">नमक का जल (सांद्र)</text>
+        <line x1="230" y1="215" x2="335" y2="215" stroke="#0284c7" stroke-width="4" marker-end="url(#arrOs)"/>
+        <text x="287" y="338" text-anchor="middle" class="svg-note">जल का प्रवाह: कम सांद्रता → अधिक सांद्रता (स्वतः)</text>
+        <text x="287" y="364" text-anchor="middle" class="svg-sub">उदाहरण: पानी में किशमिश का फूलना; पौधों की जड़ों द्वारा जल सोखना</text>
+
+        <!-- दायाँ: विपरीत परासरण (RO) -->
+        <rect x="570" y="80" width="485" height="325" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="812" y="108" text-anchor="middle" class="svg-label">विपरीत परासरण (RO — समुद्र का पानी मीठा करना)</text>
+        <rect x="620" y="145" width="385" height="165" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2.5"/>
+        <rect x="623" y="165" width="185" height="142" fill="#fca5a5"/>
+        <rect x="817" y="175" width="185" height="132" fill="#bae6fd"/>
+        <!-- पिस्टन दाब -->
+        <rect x="625" y="128" width="180" height="14" fill="#0f172a"/>
+        <text x="715" y="122" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="12">अतिरिक्त दाब (P &gt; π) ↓</text>
+        <line x1="812" y1="145" x2="812" y2="310" stroke="#0f172a" stroke-width="5" stroke-dasharray="7 5"/>
+        <text x="715" y="245" text-anchor="middle" class="svg-label">खारा जल (समुद्र)</text>
+        <text x="910" y="245" text-anchor="middle" class="svg-label">शुद्ध पेयजल</text>
+        <line x1="760" y1="215" x2="865" y2="215" stroke="#dc2626" stroke-width="4" marker-end="url(#arrRo)"/>
+        <text x="812" y="338" text-anchor="middle" class="svg-note">परासरण दाब (π) से अधिक दाब लगाने पर जल उल्टी दिशा में बहता है</text>
+        <text x="812" y="364" text-anchor="middle" class="svg-sub">उपयोग: घरेलू RO वाटर प्यूरीफायर व समुद्री जल का विलवणीकरण</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Colloid Types Visual -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. कोलाइड के 6 प्रमुख प्रकार (Exam Direct Examples)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कोलाइड = परिक्षिप्त प्रावस्था (कम मात्रा) + परिक्षेपण माध्यम (अधिक मात्रा) — गैस + गैस कभी कोलाइड नहीं बनाती!</text>
+
+        <rect x="45" y="80" width="320" height="145" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="205" y="110" text-anchor="middle" class="svg-label">1. पायस (Emulsion) — सबसे महत्वपूर्ण!</text>
+        <text x="205" y="138" text-anchor="middle" class="svg-note">द्रव में द्रव (Liquid in Liquid)</text>
+        <text x="205" y="170" text-anchor="middle" class="svg-sub">उदाहरण: दूध (तेल-जल), फेस क्रीम,</text>
+        <text x="205" y="194" text-anchor="middle" class="svg-sub">मक्खन (जल-तेल), कॉड लिवर ऑयल</text>
+
+        <rect x="390" y="80" width="320" height="145" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="110" text-anchor="middle" class="svg-label">2. ऐरोसॉल (Aerosol)</text>
+        <text x="550" y="138" text-anchor="middle" class="svg-note">गैस में द्रव या गैस में ठोस</text>
+        <text x="550" y="170" text-anchor="middle" class="svg-sub">• गैस में द्रव: कोहरा (Fog), बादल, धुंध</text>
+        <text x="550" y="194" text-anchor="middle" class="svg-sub">• गैस में ठोस: धुआँ (Smoke), धूल</text>
+
+        <rect x="735" y="80" width="320" height="145" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="895" y="110" text-anchor="middle" class="svg-label">3. जेल (Gel)</text>
+        <text x="895" y="138" text-anchor="middle" class="svg-note">ठोस में द्रव (Liquid in Solid)</text>
+        <text x="895" y="170" text-anchor="middle" class="svg-sub">उदाहरण: पनीर (Cheese), जेली,</text>
+        <text x="895" y="194" text-anchor="middle" class="svg-sub">बूट पॉलिश, दही</text>
+
+        <rect x="45" y="252" width="320" height="145" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="205" y="282" text-anchor="middle" class="svg-label">4. सॉल (Sol)</text>
+        <text x="205" y="310" text-anchor="middle" class="svg-note">द्रव में ठोस (Solid in Liquid)</text>
+        <text x="205" y="342" text-anchor="middle" class="svg-sub">उदाहरण: पेंट (Paint), स्याही,</text>
+        <text x="205" y="366" text-anchor="middle" class="svg-sub">कोशिका द्रव्य, मिल्क ऑफ़ मैग्नीशिया</text>
+
+        <rect x="390" y="252" width="320" height="145" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="550" y="282" text-anchor="middle" class="svg-label">5. झाग / फोम (Foam)</text>
+        <text x="550" y="310" text-anchor="middle" class="svg-note">द्रव में गैस (Gas in Liquid)</text>
+        <text x="550" y="342" text-anchor="middle" class="svg-sub">उदाहरण: शेविंग क्रीम, साबुन का झाग,</text>
+        <text x="550" y="366" text-anchor="middle" class="svg-sub">फेंटी हुई क्रीम</text>
+
+        <rect x="735" y="252" width="320" height="145" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <text x="895" y="282" text-anchor="middle" class="svg-label">6. ठोस सॉल व ठोस फोम</text>
+        <text x="895" y="310" text-anchor="middle" class="svg-note">ठोस में ठोस / ठोस में गैस</text>
+        <text x="895" y="342" text-anchor="middle" class="svg-sub">• ठोस सॉल: रंगीन रत्न (माणिक्य), काँच</text>
+        <text x="895" y="366" text-anchor="middle" class="svg-sub">• ठोस फोम: स्पंज, प्यूमिस पत्थर, रबर</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Henry's Law (Soda Bottle) & Molarity vs Molality -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. हेनरी का नियम (सोडा बोतल) व मोलरता बनाम मोललता</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">गैस की द्रव में घुलनशीलता दाब बढ़ाने पर बढ़ती है (हेनरी नियम) और तापमान बढ़ाने पर घटती है</text>
+
+        <!-- बायाँ: सोडा बोतल (हेनरी का नियम) -->
+        <rect x="45" y="80" width="465" height="328" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="277" y="110" text-anchor="middle" class="svg-label">हेनरी का नियम (Henry's Law: p ∝ x)</text>
+        <!-- बोतल -->
+        <path d="M165,135 L195,135 L195,165 L220,200 L220,330 Q220,342 208,342 L152,342 Q140,342 140,330 L140,200 L165,165 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+        <rect x="162" y="125" width="36" height="12" rx="3" fill="#0f172a"/>
+        <circle cx="170" cy="240" r="4" fill="#fef08a"/><circle cx="190" cy="270" r="5" fill="#fef08a"/><circle cx="175" cy="300" r="4" fill="#fef08a"/>
+        <text x="180" y="218" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">CO₂</text>
+        <!-- विवरण -->
+        <text x="365" y="175" text-anchor="middle" class="svg-label">कोल्ड ड्रिंक / सोडा बोतल:</text>
+        <text x="365" y="200" text-anchor="middle" class="svg-sub">उच्च दाब पर CO₂ घोली जाती है।</text>
+        <text x="365" y="222" text-anchor="middle" class="svg-sub">ढक्कन खोलते ही दाब घटता है →</text>
+        <text x="365" y="244" text-anchor="middle" class="svg-note">CO₂ झाग के साथ बाहर निकलती है!</text>
+        <text x="365" y="286" text-anchor="middle" class="svg-label">स्कूबा गोताखोर (बेंड्स रोग):</text>
+        <text x="365" y="310" text-anchor="middle" class="svg-sub">सिलेंडर में N₂ के साथ हीलियम (He)</text>
+        <text x="365" y="332" text-anchor="middle" class="svg-sub">मिलाते हैं ताकि रक्त में बुलबुले न बनें।</text>
+        <text x="277" y="382" text-anchor="middle" class="svg-note">गर्म जल में O₂ कम घुलती है → जलीय जीव ठंडे जल में अधिक सुखी रहते हैं!</text>
+
+        <!-- दायाँ: मोलरता बनाम मोललता -->
+        <rect x="540" y="80" width="515" height="328" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="797" y="110" text-anchor="middle" class="svg-label">मोलरता (M) बनाम मोललता (m) — सबसे बड़ा परीक्षा प्रश्न!</text>
+
+        <rect x="565" y="132" width="465" height="112" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="797" y="160" text-anchor="middle" class="svg-label">मोलरता (Molarity, M) = विलेय के मोल / विलयन का आयतन (लीटर में)</text>
+        <text x="797" y="188" text-anchor="middle" class="svg-sub">• इसमें आयतन (Volume) आता है जो तापमान बदलने पर बदलता है।</text>
+        <text x="797" y="216" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13">अतः मोलरता (M) तापमान पर निर्भर करती है! (ताप ↑ → M ↓)</text>
+
+        <rect x="565" y="262" width="465" height="118" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="797" y="290" text-anchor="middle" class="svg-label">मोललता (Molality, m) = विलेय के मोल / विलायक का द्रव्यमान (kg में)</text>
+        <text x="797" y="318" text-anchor="middle" class="svg-sub">• इसमें द्रव्यमान (Mass) आता है जो तापमान बदलने पर नहीं बदलता।</text>
+        <text x="797" y="346" text-anchor="middle" fill="#15803d" font-weight="800" font-size="13">अतः मोललता (m) व मोल अंश (x) तापमान से स्वतंत्र होते हैं! ✔</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. वास्तविक विलयन, कोलाइड व निलंबन</h2>
+      <p>विलयन = <strong>विलेय (कम मात्रा, जैसे नमक) + विलायक (अधिक मात्रा, जैसे जल)</strong>। जल को <strong>सार्वत्रिक विलायक (Universal Solvent)</strong> कहते हैं क्योंकि इसका परावैद्युतांक (Dielectric Constant) बहुत अधिक होता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. टिंडल प्रभाव व ब्राउनी गति</h2>
+      <p>अँधेरे कमरे में रोशनदान से आती धूप की किरण में धूल के कणों का चमकना और घने जंगल में सूर्य की किरणों का दिखना <strong>टिंडल प्रभाव</strong> के दैनिक उदाहरण हैं।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. परासरण (Osmosis) व विपरीत परासरण (RO)</h2>
+      <p><strong>याद रखें:</strong> परासरण केवल द्रवों में और <strong>अर्धपारगम्य झिल्ली (SPM)</strong> के माध्यम से होता है, जबकि विसरण (Diffusion) बिना किसी झिल्ली के गैस/द्रव में होता है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. कोलाइड के प्रकार व स्कंदन (Coagulation)</h2>
+      <p>दूध एक प्राकृतिक <strong>पायस (Emulsion)</strong> है जिसमें <em>केसीन (Casein)</em> प्रोटीन पायसीकारक का कार्य करता है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. मोलरता, मोललता व हेनरी का नियम</h2>
+      <p>ऊँचे पहाड़ों पर ऑक्सीजन का आंशिक दाब कम होने से रक्त में O₂ कम घुलती है, जिससे पर्वतारोहियों को कमज़ोरी व सोचने में दिक्कत होती है—इसे <strong>एनॉक्सिया (Anoxia)</strong> कहते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADED VISUAL FLASH-CARD NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: TYPES OF SOLUTIONS -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>संतृप्त, असंतृप्त व परासरण के आधार पर विलयन</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">घुलनशीलता के आधार पर</span>
+      <h3>संतृप्त बनाम असंतृप्त विलयन</h3>
+      <ul>
+        <li><strong>असंतृप्त (Unsaturated):</strong> जिसमें अभी और विलेय घोला जा सकता है।</li>
+        <li><strong>संतृप्त (Saturated):</strong> निश्चित ताप पर अधिकतम विलेय घुल चुका है (और नहीं घुलेगा)।</li>
+        <li><strong>अतिसंतृप्त (Supersaturated):</strong> गर्म कर अतिरिक्त विलेय घोला गया हो (जैसे चाशनी)।</li>
+      </ul>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">कोशिका पर असर (100% Exam)</span>
+      <h3>अल्पपरासारी (Hypotonic)</h3>
+      <p>जब कोशिका/किशमिश को <strong>शुद्ध जल (कम सांद्रता)</strong> में रखते हैं, तो पानी अंदर जाता है और वह <strong>फूल जाती है</strong> (अंतःपरासरण)।</p>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">कोशिका पर असर</span>
+      <h3>अतिपरासारी (Hypertonic)</h3>
+      <p>जब कोशिका/अंगूर को <strong>गाढ़े नमक/चीनी के घोल</strong> में रखते हैं, तो पानी बाहर निकल आता है और वह <strong>सिकुड़ जाती है</strong> (बहिःपरासरण)।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">सलाइन ड्रिप (0.9% NaCl)</span>
+      <h3>समपरासारी (Isotonic)</h3>
+      <p>समान परासरण दाब वाले विलयन। अस्पताल में चढ़ाया जाने वाला <strong>0.9% NaCl (नॉर्मल सलाइन)</strong> रक्त कोशिकाओं के साथ समपरासारी होता है।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: COLLIGATIVE PROPERTIES -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>अणुसंख्य गुणधर्म (Colligative Properties) — दैनिक जीवन के चमत्कार</h2></div>
+  <p style="color:#cbd5e1; font-size:14.2px; margin-bottom:12px;">वे गुण जो विलेय की प्रकृति पर नहीं, बल्कि केवल <strong>विलेय के कणों की संख्या</strong> पर निर्भर करते हैं (कुल 4 हैं):</p>
+  <table>
+    <thead>
+      <tr><th>अणुसंख्य गुणधर्म</th><th>मुख्य प्रभाव</th><th>दैनिक जीवन व परीक्षा के प्रसिद्ध उदाहरण</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. वाष्प दाब का आपेक्षिक अवनमन</strong></td><td>अवाष्पशील विलेय (नमक) मिलाने पर वाष्प दाब <strong>घटता है</strong> (राउल्ट का नियम)।</td><td>शुद्ध पानी की तुलना में खारा पानी धीरे वाष्पित होता है।</td></tr>
+      <tr><td><strong>2. क्वथनांक में उन्नयन (Elevation in B.P.)</strong></td><td>नमक मिलाने पर पानी का क्वथनांक <strong>100°C से बढ़ जाता है</strong>।</td><td>अंडा या दाल उबालते समय चुटकी भर नमक डालने से वे जल्दी पक जाते हैं!</td></tr>
+      <tr><td><strong>3. हिमांक में अवनमन (Depression in F.P.)</strong></td><td>नमक मिलाने पर पानी का हिमांक <strong>0°C से घट जाता है</strong>।</td><td>1. बर्फीली सड़कों से बर्फ पिघलाने हेतु <strong>नमक (NaCl/CaCl₂)</strong> छिड़कते हैं।<br>2. कार के रेडिएटर में ठंडे देशों में पानी जमने से रोकने हेतु <strong>एथिलीन ग्लाइकॉल (Antifreeze)</strong> मिलाते हैं!</td></tr>
+      <tr><td><strong>4. परासरण दाब (Osmotic Pressure, π)</strong></td><td>π = C·R·T (प्रोटीन व बहुलकों का अणुभार ज्ञात करने की सर्वोत्तम विधि)।</td><td>पौधों में ऊपर तक जल पहुँचना; अचार में नमक डालने से बैक्टीरिया सिकुड़कर मर जाना।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: COAGULATION & NUMERICALS -->
+  <div class="calc-banner">
+    <span class="b-title">उलझाने वाली गणनाएँ व सूत्र (Solved Numericals):</span>
+    <ul>
+      <li><strong>मोल (n) = दिया गया द्रव्यमान (g) / अणुभार (M)</strong>। जैसे: 40 g NaOH (अणुभार 40) = <strong>1 मोल</strong>।</li>
+      <li><strong>उदाहरण 1 (मोलरता M):</strong> यदि 40 g NaOH को <strong>2 लीटर</strong> विलयन में घोला जाए, तो मोलरता क्या होगी?
+        <br><em>हल:</em> मोल = 40/40 = 1 मोल | M = <span class="frac"><span>1</span><span class="bottom">2</span></span> = <strong>0.5 M</strong>।</li>
+      <li><strong>उदाहरण 2 (तनुकरण सूत्र):</strong> M₁V₁ = M₂V₂ (किसी विलयन में पानी मिलाकर पतला करने पर नई मोलरता निकालने हेतु)।</li>
+      <li><strong>द्रव्यमान प्रतिशत (% w/w):</strong> यदि 20 g नमक को 80 g जल में घोला जाए, तो % सांद्रता = (20 / (20 + 80)) × 100 = <strong>20%</strong> (<em>ट्रैप: नीचे 80 नहीं, कुल विलयन 100 लिखना है!</em>)।</li>
+    </ul>
+  </div>
+
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>चोट लगने पर फिटकरी (Alum) रक्त क्यों रोकती है?</strong> रक्त एक <strong>ऋणावेशित कोलाइड</strong> है; फिटकरी के <strong>Al³⁺ आयन</strong> रक्त का <strong>स्कंदन (Coagulation)</strong> करके थक्का जमा देते हैं!</li>
+      <li><strong>नदी के मुहाने पर डेल्टा (Delta) क्यों बनता है?</strong> नदी के जल में मिट्टी के ऋणावेशित कोलाइड कण होते हैं, जो समुद्र के खारे पानी (Na⁺/Mg²⁺ आयन) से मिलकर <strong>स्कंदित (जम)</strong> होकर डेल्टा बना देते हैं।</li>
+      <li><strong>अपोहन (Dialysis):</strong> कोलाइड विलयन से अशुद्धियाँ अलग करने की विधि — किडनी फेल होने पर रक्त शुद्ध करने की <strong>कृत्रिम किडनी</strong> इसी सिद्धांत पर काम करती है।</li>
+      <li><strong>मोलरता (M) बनाम मोललता (m):</strong> तापमान बदलने पर <strong>मोलरता बदलती है</strong>, जबकि <strong>मोललता और मोल अंश नहीं बदलते</strong>।</li>
+      <li><strong>समुद्र का पानी खारा होने के कारण:</strong> उसका क्वथनांक 100°C से <strong>अधिक</strong> और हिमांक 0°C से <strong>कम</strong> होता है।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4: 20 QUIZ -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: निम्नलिखित में से कौन-सी सांद्रता इकाई तापमान पर निर्भर नहीं करती?</summary><div class="quiz-ans"><strong>मोललता (Molality, m)</strong> और <strong>मोल अंश (Mole Fraction)</strong> — क्योंकि ये द्रव्यमान पर आधारित हैं।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: दूध (Milk) किस प्रकार का कोलाइडल विलयन है?</summary><div class="quiz-ans"><strong>पायस (Emulsion)</strong> — द्रव में द्रव का कोलाइड।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: कोहरा (Fog) और धुआँ (Smoke) किस प्रकार के कोलाइड हैं?</summary><div class="quiz-ans">दोनों <strong>ऐरोसॉल (Aerosol)</strong> हैं (कोहरा = गैस में द्रव; धुआँ = गैस में ठोस)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: अँधेरे कमरे में रोशनदान से आने वाली धूप में धूल के कणों का चमकना किस घटना का उदाहरण है?</summary><div class="quiz-ans"><strong>टिंडल प्रभाव (Tyndall Effect)</strong> — प्रकाश का प्रकीर्णन।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: चोट लगने पर बहते रक्त को रोकने के लिए फिटकरी (Alum) किस प्रक्रिया द्वारा काम करती है?</summary><div class="quiz-ans"><strong>स्कंदन (Coagulation)</strong> द्वारा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: ठंडे देशों में कार के रेडिएटर का पानी जमने से रोकने के लिए क्या मिलाया जाता है?</summary><div class="quiz-ans"><strong>एथिलीन ग्लाइकॉल (Ethylene Glycol — Antifreeze)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: समुद्री जल को शुद्ध पेयजल में बदलने के लिए किस तकनीक का उपयोग होता है?</summary><div class="quiz-ans"><strong>विपरीत परासरण (Reverse Osmosis — RO)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: कोल्ड ड्रिंक की बोतलों को उच्च दाब पर सील करने में कौन-सा नियम लागू होता है?</summary><div class="quiz-ans"><strong>हेनरी का नियम (Henry's Law)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: पानी में नमक मिलाने पर उसके क्वथनांक और हिमांक पर क्या प्रभाव पड़ता है?</summary><div class="quiz-ans">क्वथनांक <strong>बढ़ जाता है</strong> और हिमांक <strong>घट जाता है</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: कोलाइड कणों का आकार (व्यास) किस सीमा में होता है?</summary><div class="quiz-ans"><strong>1 nm से 1000 nm</strong> के बीच।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: स्कूबा गोताखोरों के ऑक्सीजन सिलेंडर में बेंड्स रोग से बचने हेतु कौन-सी अक्रिय गैस मिलाते हैं?</summary><div class="quiz-ans"><strong>हीलियम (He)</strong> गैस।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: नदी के मुहाने पर डेल्टा का निर्माण कोलाइड की किस घटना से होता है?</summary><div class="quiz-ans"><strong>स्कंदन (Coagulation)</strong> से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: किडनी खराब होने पर रक्त के शुद्धिकरण (कृत्रिम किडनी) की प्रक्रिया क्या कहलाती है?</summary><div class="quiz-ans"><strong>अपोहन (Dialysis)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: 20 ग्राम चीनी को 80 ग्राम पानी में घोलने पर विलयन की द्रव्यमान प्रतिशत सांद्रता कितनी होगी?</summary><div class="quiz-ans">(20 / 100) × 100 = <strong>20%</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: किशमिश को सादे पानी में रखने पर वह किस प्रक्रिया के कारण फूल जाती है?</summary><div class="quiz-ans"><strong>परासरण (Osmosis / अंतःपरासरण)</strong> के कारण।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: पनीर (Cheese) और जेली किस प्रकार के कोलाइड हैं?</summary><div class="quiz-ans"><strong>जेल (Gel)</strong> — ठोस में द्रव।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: शेविंग क्रीम किस प्रकार का कोलाइड है?</summary><div class="quiz-ans"><strong>झाग / फोम (Foam)</strong> — द्रव में गैस।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: अस्पताल में मरीज़ को दी जाने वाली सलाइन ड्रिप में NaCl की सांद्रता कितनी होती है?</summary><div class="quiz-ans"><strong>0.9% (w/v) NaCl</strong> — जो रक्त के साथ समपरासारी (Isotonic) होती है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: कोलाइड कणों की अनियमित टेढ़ी-मेढ़ी गति क्या कहलाती है?</summary><div class="quiz-ans"><strong>ब्राउनी गति (Brownian Motion)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: बर्फीली सड़कों से बर्फ हटाने के लिए नमक क्यों छिड़का जाता है?</summary><div class="quiz-ans">क्योंकि नमक बर्फ के <strong>हिमांक (Freezing Point) को कम</strong> कर देता है, जिससे बर्फ पिघल जाती है।</div></details>
+</div>
+
+</body>
+</html>
