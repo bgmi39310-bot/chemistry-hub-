@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 13: नाभिकीय रसायन व रेडियोधर्मिता (Nuclear Chemistry &amp; Radioactivity) — महा-विज़ुअल एडिशन</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 80px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #0f172a 0%, #3b0764 55%, #0c4a6e 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(147, 51, 234, 0.25);
+  }
+  header .badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS Tabs */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #a855f7;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #c084fc; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.82;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 7px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 3px 0;
+  }
+
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p, .trick-banner li { font-size: 14.2px; color: #e0e7ff; line-height: 1.78; }
+  .trick-banner ul { padding-left: 20px; margin-top: 6px; }
+
+  .calc-banner {
+    background: linear-gradient(135deg, #1c1917, #292524);
+    border: 1px solid #facc15;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .calc-banner .b-title { color: #facc15; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .calc-banner li { font-size: 14.2px; color: #fef3c7; line-height: 1.8; margin-bottom: 8px; }
+  .calc-banner ul { padding-left: 20px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">MEGA DEEP-DIVE VISUAL EDITION • CHAPTER 13</span>
+  <h1>अध्याय 13: नाभिकीय रसायन व रेडियोधर्मिता (Nuclear Chemistry &amp; Radioactivity)</h1>
+  <p>α-β-γ भेदन क्षमता, श्रृंखला अभिक्रिया, सूर्य संलयन, परमाणु भट्टी व अर्ध-आयु ग्राफ़ — 100% Pure HTML+CSS</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="nuc-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="nuc-tab" id="t2" class="tab-radio">
+  <input type="radio" name="nuc-tab" id="t3" class="tab-radio">
+  <input type="radio" name="nuc-tab" id="t4" class="tab-radio">
+  <input type="radio" name="nuc-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. α, β, γ भेदन क्षमता</label>
+    <label for="t2" class="tab-label">2. नाभिकीय विखंडन (Fission)</label>
+    <label for="t3" class="tab-label">3. नाभिकीय संलयन (Fusion)</label>
+    <label for="t4" class="tab-label">4. परमाणु भट्टी (Reactor)</label>
+    <label for="t5" class="tab-label">5. अर्ध-आयु काल ग्राफ़</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Alpha, Beta, Gamma Penetration Power -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrA" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/></marker>
+          <marker id="arrB" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2563eb"/></marker>
+          <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#16a34a"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. अल्फ़ा (α), बीटा (β) और गामा (γ) किरणों की भेदन क्षमता (Penetration Power)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">भेदन क्षमता: γ &gt; β &gt; α (गामा सर्वाधिक)  |  आयनन क्षमता (Ionizing Power): α &gt; β &gt; γ (अल्फ़ा सर्वाधिक)</text>
+
+        <!-- रेडियोधर्मी स्रोत -->
+        <rect x="55" y="165" width="115" height="120" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="112" cy="225" r="24" fill="#facc15"/>
+        <text x="112" y="230" text-anchor="middle" fill="#0f172a" font-weight="900" font-size="13">स्रोत</text>
+        <text x="112" y="310" text-anchor="middle" class="svg-label">रेडियोधर्मी पदार्थ</text>
+
+        <!-- कागज़ की शीट -->
+        <rect x="330" y="100" width="16" height="250" rx="3" fill="#fef3c7" stroke="#ca8a04" stroke-width="2"/>
+        <text x="338" y="376" text-anchor="middle" class="svg-label">कागज़ (Paper)</text>
+
+        <!-- एल्युमिनियम की चादर -->
+        <rect x="570" y="100" width="28" height="250" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+        <text x="584" y="376" text-anchor="middle" class="svg-label">एल्युमिनियम (Al)</text>
+
+        <!-- मोटी सीसे की दीवार -->
+        <rect x="830" y="100" width="54" height="250" rx="6" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+        <text x="857" y="376" text-anchor="middle" class="svg-label">मोटी सीसा दीवार (Pb)</text>
+
+        <!-- अल्फ़ा किरण (कागज़ पर रुक गई) -->
+        <line x1="170" y1="150" x2="322" y2="150" stroke="#dc2626" stroke-width="5" marker-end="url(#arrA)"/>
+        <text x="245" y="138" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="13">α-कण (²He₄, +2)</text>
+
+        <!-- बीटा किरण (कागज़ पार, Al पर रुक गई) -->
+        <line x1="170" y1="225" x2="562" y2="225" stroke="#2563eb" stroke-width="4" marker-end="url(#arrB)"/>
+        <text x="450" y="213" text-anchor="middle" fill="#1d4ed8" font-weight="800" font-size="13">β-कण (⁰e₋₁, −1)</text>
+
+        <!-- गामा किरण (Al पार, सीसे में जाकर रुकी) -->
+        <path d="M170,300 Q195,282 220,300 T270,300 T320,300 T370,300 T420,300 T470,300 T520,300 T570,300 T620,300 T670,300 T720,300 T770,300 T825,300" fill="none" stroke="#16a34a" stroke-width="3.5" marker-end="url(#arrG)"/>
+        <text x="710" y="282" text-anchor="middle" fill="#15803d" font-weight="800" font-size="13">γ-किरणें (आवेश = 0, प्रकाश की चाल)</text>
+
+        <text x="550" y="416" text-anchor="middle" class="svg-note">विद्युत क्षेत्र में: α (− प्लेट की ओर), β (+ प्लेट की ओर) मुड़ती हैं; γ सीधी निकल जाती हैं (उदासीन)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Nuclear Fission Chain Reaction -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrF" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0f172a"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. नाभिकीय विखंडन (Nuclear Fission) — U-235 की श्रृंखला अभिक्रिया</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">एक भारी नाभिक पर मंद न्यूट्रॉन की बमबारी से दो हल्के नाभिक + 3 नए न्यूट्रॉन + अपार ऊर्जा (~200 MeV)</text>
+
+        <!-- मंद न्यूट्रॉन -->
+        <circle cx="95" cy="225" r="16" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+        <text x="95" y="230" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">¹n₀</text>
+        <text x="95" y="262" text-anchor="middle" class="svg-sub">मंद न्यूट्रॉन</text>
+        <line x1="115" y1="225" x2="215" y2="225" stroke="#0f172a" stroke-width="3.5" marker-end="url(#arrF)"/>
+
+        <!-- U-235 नाभिक -->
+        <circle cx="275" cy="225" r="52" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+        <text x="275" y="220" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">²³⁵U₉₂</text>
+        <text x="275" y="240" text-anchor="middle" fill="#fef3c7" font-weight="700" font-size="11">(अस्थायी)</text>
+
+        <!-- विभाजन तीर -->
+        <line x1="330" y1="195" x2="455" y2="135" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrF)"/>
+        <line x1="330" y1="255" x2="455" y2="315" stroke="#dc2626" stroke-width="3.5" marker-end="url(#arrF)"/>
+
+        <!-- Ba-141 व Kr-92 -->
+        <circle cx="510" cy="125" r="40" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="510" y="130" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">¹⁴¹Ba₅₆</text>
+
+        <circle cx="510" cy="325" r="36" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+        <text x="510" y="330" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">⁹²Kr₃₆</text>
+
+        <!-- 3 नए न्यूट्रॉन -->
+        <line x1="335" y1="225" x2="625" y2="195" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrF)"/>
+        <line x1="335" y1="225" x2="625" y2="225" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrF)"/>
+        <line x1="335" y1="225" x2="625" y2="255" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrF)"/>
+
+        <circle cx="650" cy="192" r="12" fill="#475569"/><text x="650" y="196" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">n</text>
+        <circle cx="650" cy="225" r="12" fill="#475569"/><text x="650" y="229" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">n</text>
+        <circle cx="650" cy="258" r="12" fill="#475569"/><text x="650" y="262" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">n</text>
+
+        <!-- ऊर्जा व उपयोग बॉक्स -->
+        <rect x="705" y="105" width="350" height="240" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="880" y="138" text-anchor="middle" fill="#b91c1c" font-weight="900" font-size="16">+ 200 MeV अपार ऊर्जा!</text>
+        <text x="880" y="172" text-anchor="middle" class="svg-label">खोज: ऑटो हॉन व स्ट्रासमैन (1938)</text>
+        <text x="880" y="210" text-anchor="middle" class="svg-sub">• अनियंत्रित श्रृंखला → परमाणु बम (Atom Bomb)</text>
+        <text x="880" y="236" text-anchor="middle" class="svg-sub">  (हिरोशिमा: U-235 | नागासाकी: Pu-239)</text>
+        <text x="880" y="274" text-anchor="middle" class="svg-sub">• नियंत्रित श्रृंखला → परमाणु भट्टी (बिजली)</text>
+        <text x="880" y="314" text-anchor="middle" class="svg-note">ऊर्जा का सूत्र: E = Δm·c² (आइंस्टाइन)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Nuclear Fusion (Sun's Energy) -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="55%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#dc2626"/>
+          </radialGradient>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. नाभिकीय संलयन (Nuclear Fusion) — सूर्य, तारों व हाइड्रोजन बम की ऊर्जा</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">दो हल्के नाभिकों (ड्यूटीरियम + ट्रिटियम) का अति-उच्च ताप (~10⁷ K) पर जुड़कर हीलियम (He) बनाना</text>
+
+        <!-- ड्यूटीरियम -->
+        <circle cx="150" cy="175" r="36" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/>
+        <text x="150" y="180" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">²H₁ (D)</text>
+
+        <!-- ट्रिटियम -->
+        <circle cx="150" cy="295" r="36" fill="#7c3aed" stroke="#4c1d95" stroke-width="2.5"/>
+        <text x="150" y="300" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">³H₁ (T)</text>
+
+        <!-- संलयन सूर्य गोला -->
+        <line x1="190" y1="185" x2="345" y2="230" stroke="#ea580c" stroke-width="4"/>
+        <line x1="190" y1="285" x2="345" y2="240" stroke="#ea580c" stroke-width="4"/>
+        <circle cx="425" cy="235" r="78" fill="url(#sunGrad)" stroke="#b91c1c" stroke-width="3"/>
+        <text x="425" y="230" text-anchor="middle" fill="#0f172a" font-weight="900" font-size="16">संलयन</text>
+        <text x="425" y="250" text-anchor="middle" fill="#7f1d1d" font-weight="800" font-size="12">10⁷ K ताप</text>
+
+        <!-- उत्पाद: He + n -->
+        <line x1="505" y1="215" x2="615" y2="175" stroke="#16a34a" stroke-width="4"/>
+        <line x1="505" y1="255" x2="615" y2="295" stroke="#475569" stroke-width="4"/>
+
+        <circle cx="660" cy="165" r="42" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+        <text x="660" y="170" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">⁴He₂</text>
+        <circle cx="660" cy="305" r="22" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+        <text x="660" y="310" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">¹n₀</text>
+
+        <!-- दायाँ बॉक्स -->
+        <rect x="745" y="105" width="310" height="255" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="900" y="138" text-anchor="middle" class="svg-label">संलयन की खास बातें:</text>
+        <text x="900" y="172" text-anchor="middle" class="svg-sub">• प्रति ग्राम ईंधन ऊर्जा विखंडन से</text>
+        <text x="900" y="194" text-anchor="middle" class="svg-note">बहुत अधिक होती है (~17.6 MeV)</text>
+        <text x="900" y="230" text-anchor="middle" class="svg-sub">• हाइड्रोजन बम (एडवर्ड टेलर) इसी</text>
+        <text x="900" y="252" text-anchor="middle" class="svg-sub">सिद्धांत पर (परमाणु बम से 1000× तेज़)</text>
+        <text x="900" y="288" text-anchor="middle" class="svg-sub">• सूर्य के ऊर्जा स्रोत की व्याख्या:</text>
+        <text x="900" y="312" text-anchor="middle" class="svg-note">हैंस बेथे (Hans Bethe, 1939)</text>
+        <text x="900" y="342" text-anchor="middle" class="svg-sub">• कोई रेडियोधर्मी कचरा नहीं बनता!</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Nuclear Reactor Diagram -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. परमाणु भट्टी (Nuclear Reactor) के 4 प्रमुख भाग — प्रथम रिएक्टर: एनरिको फर्मी (1942)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">भारत का पहला परमाणु रिएक्टर 'अप्सरा' (1956, ट्रॉम्बे) था; परमाणु कार्यक्रम के जनक: डॉ. होमी जहाँगीर भाभा</text>
+
+        <!-- कंक्रीट शील्ड -->
+        <rect x="75" y="90" width="430" height="310" rx="16" fill="#cbd5e1" stroke="#334155" stroke-width="4"/>
+        <rect x="105" y="120" width="370" height="250" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="290" y="110" text-anchor="middle" class="svg-label">मोटी कंक्रीट सुरक्षा दीवार (विकिरण रोकने हेतु)</text>
+
+        <!-- ईंधन छड़ें (U-235) -->
+        <rect x="165" y="165" width="26" height="175" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+        <rect x="277" y="165" width="26" height="175" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+        <rect x="389" y="165" width="26" height="175" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+
+        <!-- नियंत्रक छड़ें (कैडमियम/बोरॉन) -->
+        <rect x="225" y="120" width="20" height="145" rx="3" fill="#0f172a"/>
+        <rect x="337" y="120" width="20" height="145" rx="3" fill="#0f172a"/>
+
+        <text x="290" y="362" text-anchor="middle" class="svg-note">मंदक (D₂O / ग्रेफाइट) — न्यूट्रॉन की गति धीमी करता है</text>
+
+        <!-- दायाँ: 4 भागों के कार्ड्स -->
+        <rect x="545" y="88" width="510" height="68" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="570" y="116" class="svg-label">1. ईंधन (Fuel): यूरेनियम-235 (U-235), प्लूटोनियम-239 (Pu-239)</text>
+        <text x="570" y="140" class="svg-sub">थोरियम-232 (भारत में सर्वाधिक भंडार — ब्रीडर रिएक्टर हेतु)</text>
+
+        <rect x="545" y="168" width="510" height="68" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="570" y="196" class="svg-label">2. मंदक (Moderator): भारी जल (D₂O) या ग्रेफाइट</text>
+        <text x="570" y="220" class="svg-sub">कार्य: तेज़ न्यूट्रॉनों की गति को धीमा (थर्मल न्यूट्रॉन) करना</text>
+
+        <rect x="545" y="248" width="510" height="68" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="570" y="276" class="svg-label">3. नियंत्रक छड़ें (Control Rods): कैडमियम (Cd) या बोरॉन (B)</text>
+        <text x="570" y="300" class="svg-sub">कार्य: अतिरिक्त न्यूट्रॉनों को अवशोषित कर अभिक्रिया रोकना/नियंत्रित करना</text>
+
+        <rect x="545" y="328" width="510" height="68" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="570" y="356" class="svg-label">4. शीतलक (Coolant): द्रव सोडियम (Na), भारी जल या CO₂</text>
+        <text x="570" y="380" class="svg-sub">कार्य: भट्टी की अत्यधिक ऊष्मा को बाहर ले जाकर भाप से टरबाइन चलाना</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Half-Life Decay Curve -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. अर्ध-आयु काल (Half-Life, T_½) का क्षय ग्राफ़</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">वह समय जिसमें किसी रेडियोधर्मी पदार्थ की मात्रा घटकर ठीक आधी (50%) रह जाती है — सूत्र: N = N₀ × (1/2)ⁿ</text>
+
+        <!-- ग्राफ़ अक्ष -->
+        <line x1="120" y1="340" x2="620" y2="340" stroke="#0f172a" stroke-width="3"/>
+        <line x1="120" y1="340" x2="120" y2="95" stroke="#0f172a" stroke-width="3"/>
+        <text x="370" y="378" text-anchor="middle" class="svg-label">अर्ध-आयु की संख्या (n) →</text>
+        <text x="72" y="220" text-anchor="middle" transform="rotate(-90 72 220)" class="svg-label">शेष मात्रा (%) →</text>
+
+        <!-- क्षय वक्र -->
+        <path d="M120,120 Q200,220 240,230 T360,285 T480,312 T600,326" fill="none" stroke="#dc2626" stroke-width="4"/>
+        <!-- बिंदु -->
+        <circle cx="120" cy="120" r="6" fill="#1d4ed8"/><text x="148" y="118" class="svg-label">100%</text>
+        <circle cx="240" cy="230" r="6" fill="#1d4ed8"/><text x="268" y="225" class="svg-label">50% (1 T½)</text>
+        <circle cx="360" cy="285" r="6" fill="#1d4ed8"/><text x="392" y="278" class="svg-label">25% (2 T½)</text>
+        <circle cx="480" cy="312" r="6" fill="#1d4ed8"/><text x="505" y="302" class="svg-label">12.5% (3 T½)</text>
+        <circle cx="600" cy="326" r="6" fill="#1d4ed8"/><text x="615" y="320" class="svg-sub">6.25%</text>
+
+        <!-- दायाँ बॉक्स: विशेष तथ्य -->
+        <rect x="675" y="95" width="380" height="290" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="865" y="128" text-anchor="middle" class="svg-label">अर्ध-आयु काल के 4 सुनहरे नियम</text>
+        <text x="865" y="164" text-anchor="middle" class="svg-sub">• रेडियोधर्मी क्षय सदैव 'प्रथम कोटि (1st Order)'</text>
+        <text x="865" y="186" text-anchor="middle" class="svg-sub">  अभिक्रिया का पालन करता है।</text>
+        <text x="865" y="222" text-anchor="middle" class="svg-note">• T½ तापमान, दाब या प्रारंभिक मात्रा पर</text>
+        <text x="865" y="244" text-anchor="middle" class="svg-note">  बिल्कुल निर्भर नहीं करता!</text>
+        <text x="865" y="280" text-anchor="middle" class="svg-sub">• कोई भी रेडियोधर्मी पदार्थ कभी 100% समाप्त</text>
+        <text x="865" y="302" text-anchor="middle" class="svg-sub">  नहीं होता (अनंत समय लगता है)।</text>
+        <text x="865" y="344" text-anchor="middle" class="svg-label">C-14 की अर्ध-आयु ≈ 5730 वर्ष</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. α, β, γ किरणों की भेदन व आयनन क्षमता</h2>
+      <p><strong>गामा (γ) किरणें</strong> विद्युत-चुंबकीय तरंगें हैं—इनका द्रव्यमान व आवेश शून्य होता है, इसलिए ये सबसे अधिक दूरी तक भेद सकती हैं।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. नाभिकीय विखंडन (Nuclear Fission)</h2>
+      <p>द्वितीय विश्व युद्ध में जापान के <strong>हिरोशिमा (6 अगस्त 1945 — 'लिटिल बॉय') में यूरेनियम-235</strong> और <strong>नागासाकी (9 अगस्त 1945 — 'फैट मैन') में प्लूटोनियम-239</strong> का उपयोग हुआ था।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. नाभिकीय संलयन (Nuclear Fusion)</h2>
+      <p>सूर्य और तारों में प्रति सेकंड करोड़ों टन हाइड्रोजन जुड़कर हीलियम बनाती है—यही ब्रह्मांड की ऊर्जा का मुख्य स्रोत है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. परमाणु भट्टी (Nuclear Reactor)</h2>
+      <p>ध्यान रहे: <strong>मंदक (D₂O/ग्रेफाइट)</strong> न्यूट्रॉन की गति धीमी करता है, जबकि <strong>नियंत्रक छड़ें (Cd/B)</strong> न्यूट्रॉन को सोखकर (अवशोषित कर) अभिक्रिया रोकती हैं!</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. अर्ध-आयु काल (Half-Life)</h2>
+      <p>रेडियोधर्मी विकिरण को मापने वाला उपकरण <strong>गीगर-मूलर काउंटर (Geiger-Müller Counter)</strong> कहलाता है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- MEGA DEEP-DIVE NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: DISCOVERY & UNITS -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>रेडियोधर्मिता की खोज, मात्रक व α-β-γ तुलना</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">1896 (यूरेनियम लवण)</span>
+      <h3>हेनरी बेकुरल (Henry Becquerel)</h3>
+      <p>रेडियोधर्मिता (प्राकृतिक) की खोज की। SI मात्रक उन्हीं के नाम पर <strong>बेकुरल (Bq)</strong> है (1 विघटन प्रति सेकंड)।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">दो नोबेल पुरस्कार विजेता</span>
+      <h3>मैडम क्यूरी व पियरे क्यूरी (1898)</h3>
+      <p>पिचब्लेंड अयस्क से <strong>रेडियम (Ra)</strong> और <strong>पोलोनियम (Po)</strong> की खोज की और 'रेडियोधर्मिता' शब्द दिया। बड़ा मात्रक: <strong>क्यूरी (Ci)</strong>।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">सॉडी-फाजान का नियम</span>
+      <h3>समूह विस्थापन नियम (100% Exam)</h3>
+      <ul>
+        <li><strong>1 α-कण (²He₄) निकलने पर:</strong> परमाणु क्रमांक (Z) में <strong>2 की कमी</strong>, द्रव्यमान (A) में <strong>4 की कमी</strong>।</li>
+        <li><strong>1 β-कण (⁰e₋₁) निकलने पर:</strong> परमाणु क्रमांक (Z) में <strong>1 की वृद्धि</strong>, द्रव्यमान (A) <strong>अपरिवर्तित</strong> (समभारिक बनता है!)।</li>
+        <li><strong>γ-किरण निकलने पर:</strong> Z और A दोनों में <strong>कोई बदलाव नहीं</strong>।</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>गुणधर्म</th><th>अल्फ़ा किरणें (α)</th><th>बीटा किरणें (β)</th><th>गामा किरणें (γ)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>प्रकृति</strong></td><td>हीलियम का नाभिक (²He₄)</td><td>तीव्र गति के इलेक्ट्रॉन (⁰e₋₁)</td><td>विद्युत-चुंबकीय तरंगें (फोटॉन)</td></tr>
+      <tr><td><strong>आवेश (Charge)</strong></td><td>+2 इकाई (धनावेशित)</td><td>−1 इकाई (ऋणावेशित)</td><td>0 (उदासीन)</td></tr>
+      <tr><td><strong>द्रव्यमान</strong></td><td>4 u (सबसे भारी)</td><td>इलेक्ट्रॉन के बराबर (नगण्य)</td><td>0 (विराम द्रव्यमान शून्य)</td></tr>
+      <tr><td><strong>भेदन क्षमता</strong></td><td>सबसे कम (कागज़ से रुक जाएँ)</td><td>अल्फ़ा से 100 गुना अधिक</td><td><strong>सर्वाधिक</strong> (अल्फ़ा से 10,000 गुना)</td></tr>
+      <tr><td><strong>आयनन क्षमता</strong></td><td><strong>सर्वाधिक</strong> (β से 100 गुना)</td><td>मध्यम</td><td>सबसे कम</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: INDIA'S 7 NUCLEAR POWER PLANTS -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>भारत के 7 प्रमुख परमाणु ऊर्जा संयंत्र (SSC/रेलवे में हर बार आता है!)</h2></div>
+  <table>
+    <thead>
+      <tr><th>परमाणु संयंत्र का नाम</th><th>राज्य (State)</th><th>विशेष परीक्षा तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. तारापुर (Tarapur)</strong></td><td>महाराष्ट्र</td><td><strong>भारत का पहला (1969)</strong> परमाणु ऊर्जा संयंत्र (अमेरिका के सहयोग से)।</td></tr>
+      <tr><td><strong>2. कुडनकुलम (Kudankulam)</strong></td><td>तमिलनाडु</td><td><strong>भारत का सबसे बड़ा</strong> परमाणु ऊर्जा संयंत्र (रूस के सहयोग से)।</td></tr>
+      <tr><td><strong>3. कलपक्कम (मद्रास)</strong></td><td>तमिलनाडु</td><td>पूर्णतः स्वदेशी तकनीक से निर्मित (इंदिरा गांधी परमाणु अनुसंधान केंद्र)।</td></tr>
+      <tr><td><strong>4. रावतभाटा (Rawatbhata)</strong></td><td>राजस्थान</td><td>कनाडा के सहयोग से स्थापित।</td></tr>
+      <tr><td><strong>5. नरौरा (Narora)</strong></td><td>उत्तर प्रदेश</td><td>गंगा नदी के किनारे (बुलंदशहर)।</td></tr>
+      <tr><td><strong>6. काकरापार (Kakrapar)</strong></td><td>गुजरात</td><td>ताप्ती नदी के किनारे।</td></tr>
+      <tr><td><strong>7. कैगा (Kaiga)</strong></td><td>कर्नाटक</td><td>काली नदी के किनारे।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: RADIOISOTOPES & DATING -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>आयु निर्धारण (Dating) व रेडियो-समस्थानिकों के उपयोग</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-green">
+      <span class="tag">जीवाश्म व पुरानी लकड़ी</span>
+      <h3>कार्बन डेटिंग (C-14)</h3>
+      <p>खोज: <strong>विलार्ड लिबी</strong>। जीवित पेड़-पौधों व जंतुओं के अवशेषों (50,000 वर्ष तक पुराने) की आयु ज्ञात करने में प्रयुक्त।</p>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">पृथ्वी व चट्टानों की आयु</span>
+      <h3>यूरेनियम डेटिंग (U-238 → Pb-206)</h3>
+      <p>पृथ्वी, उल्कापिंडों और प्राचीन चट्टानों की आयु (करोड़ों वर्ष) ज्ञात करने में यूरेनियम-लेड विधि का उपयोग होता है।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">चिकित्सा उपयोग</span>
+      <h3>प्रमुख चिकित्सा समस्थानिक</h3>
+      <ul>
+        <li><strong>Co-60:</strong> कैंसर उपचार</li>
+        <li><strong>I-131:</strong> थायरॉइड / घेंघा</li>
+        <li><strong>Na-24:</strong> रक्त का थक्का खोजना</li>
+        <li><strong>As-74:</strong> ट्यूमर का पता लगाना</li>
+        <li><strong>P-32:</strong> ल्यूकेमिया (रक्त कैंसर)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SOLVED NUMERICALS -->
+  <div class="calc-banner">
+    <span class="b-title">उलझाने वाली गणनाएँ: अर्ध-आयु काल व α-β क्षय (Solved Numericals):</span>
+    <ul>
+      <li><strong>उदाहरण 1 (अर्ध-आयु काल):</strong> किसी रेडियोधर्मी पदार्थ की अर्ध-आयु <strong>10 दिन</strong> है। <strong>30 दिन</strong> बाद <strong>80 ग्राम</strong> पदार्थ की कितनी मात्रा शेष बचेगी?
+        <br><em>हल:</em> अर्ध-आयु की संख्या n = 30 / 10 = <strong>3</strong>।
+        <br>शेष मात्रा N = N₀ × (1/2)³ = 80 × (1/8) = <strong>10 ग्राम</strong> (या सीधे 3 बार आधा करें: 80 → 40 → 20 → <strong>10 g</strong>!)।</li>
+      <li><strong>उदाहरण 2 (α-β क्षय का समीकरण):</strong> यदि ²³⁸U₉₂ से <strong>1 α-कण</strong> और <strong>2 β-कण</strong> निकलें, तो नया तत्व क्या होगा?
+        <br><em>हल:</em> 1 α से Z घटेगा 2 (92−2=90), A घटेगा 4 (238−4=234)। फिर 2 β से Z बढ़ेगा 2 (90+2=92), A वही रहेगा (234)।
+        <br>नया तत्व = <strong>²³⁴U₉₂</strong> — यह मूल ²³⁸U₉₂ का <strong>समस्थानिक (Isotope)</strong> बन गया! (याद रखें: <strong>1α + 2β = समस्थानिक!</strong>)</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5: EXAM TRAPS -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>सभी प्राकृतिक रेडियोधर्मी श्रेणियों का अंतिम स्थायी तत्व:</strong> <strong>सीसा (Lead, Pb, Z = 82)</strong> होता है! (Z &gt; 82 के सभी तत्व रेडियोधर्मी होते हैं)।</li>
+      <li><strong>परमाणु बम बनाम हाइड्रोजन बम:</strong> परमाणु बम = <strong>अनियंत्रित विखंडन</strong> (रॉबर्ट ओपेनहाइमर); हाइड्रोजन बम = <strong>अनियंत्रित संलयन</strong> (एडवर्ड टेलर)।</li>
+      <li><strong>कृत्रिम रेडियोधर्मिता की खोज:</strong> <strong>आइरीन क्यूरी व फ्रेडरिक जोलियट (1934)</strong> ने की थी (प्राकृतिक: हेनरी बेकुरल)।</li>
+      <li><strong>भारी जल (D₂O) की खोज:</strong> <strong>एच. सी. यूरे (H.C. Urey)</strong> ने की थी; इसका अणुभार <strong>20</strong> होता है (सामान्य जल H₂O का 18)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: प्राकृतिक रेडियोधर्मिता की खोज किस वैज्ञानिक ने की थी?</summary><div class="quiz-ans"><strong>हेनरी बेकुरल (1896)</strong> ने।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: α, β और γ किरणों में किसकी भेदन क्षमता (Penetration Power) सर्वाधिक होती है?</summary><div class="quiz-ans"><strong>गामा (γ) किरणों</strong> की (जबकि आयनन क्षमता α की सर्वाधिक होती है)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: परमाणु भट्टी में मंदक (Moderator) के रूप में किन दो पदार्थों का उपयोग होता है?</summary><div class="quiz-ans"><strong>भारी जल (D₂O)</strong> या <strong>ग्रेफाइट</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: परमाणु भट्टी में नियंत्रक छड़ें (Control Rods) किस धातु की बनी होती हैं?</summary><div class="quiz-ans"><strong>कैडमियम (Cd)</strong> या <strong>बोरॉन (B)</strong> की।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: सूर्य और तारों की अपार ऊर्जा का मुख्य स्रोत कौन-सी अभिक्रिया है?</summary><div class="quiz-ans"><strong>नाभिकीय संलयन (Nuclear Fusion)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: हाइड्रोजन बम और परमाणु बम क्रमशः किस सिद्धांत पर आधारित हैं?</summary><div class="quiz-ans">हाइड्रोजन बम: <strong>नाभिकीय संलयन</strong> | परमाणु बम: <strong>नाभिकीय विखंडन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: भारत का पहला परमाणु ऊर्जा संयंत्र और पहला परमाणु रिएक्टर कौन-से हैं?</summary><div class="quiz-ans">पहला ऊर्जा संयंत्र: <strong>तारापुर (महाराष्ट्र)</strong> | पहला रिएक्टर: <strong>अप्सरा (1956)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: किसी नाभिक से 1 α-कण और 2 β-कण निकलने पर प्राप्त नया तत्व मूल तत्व का क्या होता है?</summary><div class="quiz-ans"><strong>समस्थानिक (Isotope)</strong> — क्योंकि परमाणु क्रमांक (Z) वही रहता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: पृथ्वी और प्राचीन चट्टानों की आयु ज्ञात करने के लिए किस विधि का उपयोग होता है?</summary><div class="quiz-ans"><strong>यूरेनियम डेटिंग (U-238)</strong> का (जबकि जीवाश्मों के लिए कार्बन-14 डेटिंग)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: रेडियोधर्मिता का SI मात्रक क्या है?</summary><div class="quiz-ans"><strong>बेकुरल (Becquerel, Bq)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: रेडियोधर्मी विकिरण को मापने वाले उपकरण का नाम क्या है?</summary><div class="quiz-ans"><strong>गीगर-मूलर काउंटर (Geiger-Müller Counter)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: किसी रेडियोधर्मी पदार्थ की अर्ध-आयु 5 वर्ष है। 15 वर्ष बाद उसकी कितनी प्रतिशत मात्रा शेष बचेगी?</summary><div class="quiz-ans">n = 15/5 = 3 ⇒ 100% → 50% → 25% → <strong>12.5%</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: सभी प्राकृतिक रेडियोधर्मी तत्व अंततः विघटित होकर किस स्थायी तत्व में बदल जाते हैं?</summary><div class="quiz-ans"><strong>सीसा (Lead, Pb, Z = 82)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: भारी जल (D₂O) का अणुभार कितना होता है और इसकी खोज किसने की?</summary><div class="quiz-ans">अणुभार = <strong>20</strong> | खोजकर्ता: <strong>एच. सी. यूरे (H.C. Urey)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: भारत का सबसे बड़ा परमाणु ऊर्जा संयंत्र 'कुडनकुलम' किस राज्य में स्थित है?</summary><div class="quiz-ans"><strong>तमिलनाडु</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: हिरोशिमा और नागासाकी पर गिराए गए परमाणु बमों में क्रमशः कौन-सा ईंधन था?</summary><div class="quiz-ans">हिरोशिमा: <strong>यूरेनियम-235</strong> | नागासाकी: <strong>प्लूटोनियम-239</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: एक बीटा (β) कण के उत्सर्जन से परमाणु क्रमांक (Z) और द्रव्यमान संख्या (A) पर क्या असर होता है?</summary><div class="quiz-ans">Z में <strong>1 की वृद्धि</strong> होती है और A <strong>अपरिवर्तित</strong> रहता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: भारतीय परमाणु कार्यक्रम का जनक किसे कहा जाता है?</summary><div class="quiz-ans"><strong>डॉ. होमी जहाँगीर भाभा</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: नाभिकीय विखंडन की खोज किसने की थी?</summary><div class="quiz-ans"><strong>ऑटो हॉन और फ्रिट्ज़ स्ट्रासमैन (1938)</strong> ने।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: विश्व का पहला परमाणु रिएक्टर किसने बनाया था?</summary><div class="quiz-ans"><strong>एनरिको फर्मी (Enrico Fermi, 1942)</strong> ने शिकागो में।</div></details>
+</div>
+
+</body>
+</html>
