@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 2: परमाणु संरचना (Atomic Structure) — रसायन विज्ञान</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 64px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 22px; color: #38bdf8; }
+  header p { font-size: 13.5px; color: #94a3b8; margin-top: 2px; }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 { font-size: 17px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14.5px; color: #e2e8f0; line-height: 1.72; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .notes-section h2 { font-size: 21px; color: #facc15; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .notes-section h3 { font-size: 17.5px; color: #4ade80; margin-top: 26px; margin-bottom: 10px; border-left: 4px solid #4ade80; padding-left: 10px; }
+  .notes-section p, .notes-section li { font-size: 14.5px; color: #e2e8f0; line-height: 1.8; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 22px; margin-bottom: 10px; }
+
+  .example-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.75; }
+  .why-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #a855f7; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.75; }
+  .trap-box { margin-top: 16px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #f87171; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.75; }
+  .calc-box { margin-top: 14px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #facc15; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.75; }
+  .box-title { font-weight: 700; display: block; margin-bottom: 6px; font-size: 15px; }
+  .t-blue { color: #38bdf8; } .t-purple { color: #c084fc; } .t-yellow { color: #facc15; } .t-red { color: #f87171; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid #334155; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #162033; }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.68;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 2: परमाणु संरचना (Atomic Structure)</h1>
+    <p>100% Pure HTML+CSS (बिना JS के हर ब्राउज़र में चलेगा) — ऊपर किसी भी टैब पर टैप करें</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="atom-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="atom-tab" id="t2" class="tab-radio">
+  <input type="radio" name="atom-tab" id="t3" class="tab-radio">
+  <input type="radio" name="atom-tab" id="t4" class="tab-radio">
+  <input type="radio" name="atom-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. परमाणु व मूल कण (e⁻, p⁺, n⁰)</label>
+    <label for="t2" class="tab-label">2. परमाणु मॉडल (थॉमसन-रदरफोर्ड-बोर)</label>
+    <label for="t3" class="tab-label">3. कोश, 2n² नियम व इलेक्ट्रॉनिक विन्यास</label>
+    <label for="t4" class="tab-label">4. समस्थानिक, समभारिक व समन्यूट्रॉनिक</label>
+    <label for="t5" class="tab-label">5. कक्षकों के आकार व क्वांटम नियम</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Atom & Subatomic Particles -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="pGrad" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#dc2626"/></radialGradient>
+          <radialGradient id="nGrad" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></radialGradient>
+          <radialGradient id="eGrad" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">1. परमाणु की संरचना व तीन मूल कण (Carbon-12 परमाणु का उदाहरण)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">नाभिक में प्रोटॉन (+) व न्यूट्रॉन (0) होते हैं; बाहर कक्षाओं में इलेक्ट्रॉन (−) चक्कर लगाते हैं</text>
+
+        <!-- परमाणु आरेख (बायाँ) -->
+        <circle cx="320" cy="235" r="142" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="320" cy="235" r="88" fill="none" stroke="#64748b" stroke-width="2"/>
+        <!-- नाभिक (Nucleus) -->
+        <circle cx="320" cy="235" r="38" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+        <circle cx="308" cy="224" r="10" fill="url(#pGrad)"/><circle cx="332" cy="226" r="10" fill="url(#nGrad)"/>
+        <circle cx="320" cy="238" r="10" fill="url(#pGrad)"/><circle cx="306" cy="245" r="10" fill="url(#nGrad)"/>
+        <circle cx="334" cy="246" r="10" fill="url(#pGrad)"/><circle cx="320" cy="218" r="10" fill="url(#nGrad)"/>
+        <text x="320" y="294" text-anchor="middle" class="svg-note">नाभिक (Nucleus: p⁺ + n⁰)</text>
+
+        <!-- K कोश (2 इलेक्ट्रॉन) -->
+        <circle cx="320" cy="147" r="9" fill="url(#eGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+        <circle cx="320" cy="323" r="9" fill="url(#eGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="385" y="165" class="svg-sub">K कोश (2 e⁻)</text>
+
+        <!-- L कोश (4 इलेक्ट्रॉन) -->
+        <circle cx="178" cy="235" r="9" fill="url(#eGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+        <circle cx="462" cy="235" r="9" fill="url(#eGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+        <circle cx="220" cy="135" r="9" fill="url(#eGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+        <circle cx="420" cy="335" r="9" fill="url(#eGrad)" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="455" y="142" class="svg-sub">L कोश (4 e⁻)</text>
+
+        <!-- दायाँ बॉक्स: मूल कणों का विवरण -->
+        <rect x="560" y="88" width="490" height="90" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="600" cy="133" r="18" fill="url(#eGrad)"/>
+        <text x="600" y="138" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">e⁻</text>
+        <text x="635" y="118" class="svg-label">इलेक्ट्रॉन (Electron) — खोज: जे. जे. थॉमसन (1897)</text>
+        <text x="635" y="140" class="svg-sub">आवेश: −1 (−1.6 × 10⁻¹⁹ C) | द्रव्यमान: 9.1 × 10⁻³¹ kg (नगण्य)</text>
+        <text x="635" y="160" class="svg-note">नाभिक के बाहर कक्षकों में घूमता है; रासायनिक बंधन में भाग लेता है</text>
+
+        <rect x="560" y="192" width="490" height="90" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="600" cy="237" r="18" fill="url(#pGrad)"/>
+        <text x="600" y="242" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">p⁺</text>
+        <text x="635" y="222" class="svg-label">प्रोटॉन (Proton) — खोज: गोल्डस्टीन (नामकरण: रदरफोर्ड)</text>
+        <text x="635" y="244" class="svg-sub">आवेश: +1 (+1.6 × 10⁻¹⁹ C) | द्रव्यमान: 1.672 × 10⁻²⁷ kg (≈ 1 u)</text>
+        <text x="635" y="264" class="svg-note">प्रोटॉन की संख्या ही परमाणु क्रमांक (Z) और तत्व की पहचान है</text>
+
+        <rect x="560" y="296" width="490" height="90" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+        <circle cx="600" cy="341" r="18" fill="url(#nGrad)"/>
+        <text x="600" y="346" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">n⁰</text>
+        <text x="635" y="326" class="svg-label">न्यूट्रॉन (Neutron) — खोज: जेम्स चैडविक (1932)</text>
+        <text x="635" y="348" class="svg-sub">आवेश: 0 (उदासीन) | द्रव्यमान: 1.675 × 10⁻²⁷ kg (सबसे भारी मूल कण)</text>
+        <text x="635" y="368" class="svg-note">सामान्य हाइड्रोजन (¹H₁ / प्रोटियम) में न्यूट्रॉन नहीं होता (n = 0)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Atomic Models -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/></marker>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">2. प्रमुख परमाणु मॉडल (Thomson, Rutherford &amp; Bohr Models)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">परमाणु की समझ समय के साथ कैसे विकसित हुई</text>
+
+        <!-- थॉमसन मॉडल -->
+        <rect x="45" y="78" width="315" height="318" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="202" y="106" text-anchor="middle" class="svg-label">1. थॉमसन का तरबूज मॉडल (1904)</text>
+        <text x="202" y="124" text-anchor="middle" class="svg-note">Plum Pudding Model</text>
+        <circle cx="202" cy="215" r="66" fill="#fca5a5" stroke="#b91c1c" stroke-width="2.5"/>
+        <g fill="#1d4ed8">
+          <circle cx="172" cy="192" r="7"/><circle cx="230" cy="195" r="7"/><circle cx="202" cy="215" r="7"/>
+          <circle cx="175" cy="242" r="7"/><circle cx="232" cy="240" r="7"/><circle cx="202" cy="172" r="7"/>
+        </g>
+        <text x="202" y="308" text-anchor="middle" class="svg-sub">• धनावेशित गोला (तरबूज का लाल भाग)</text>
+        <text x="202" y="330" text-anchor="middle" class="svg-sub">• बीच में धँसे इलेक्ट्रॉन (बीज की तरह)</text>
+        <text x="202" y="352" text-anchor="middle" class="svg-note">कमी: रदरफोर्ड के α-प्रकीर्णन को नहीं समझा सका</text>
+
+        <!-- रदरफोर्ड मॉडल -->
+        <rect x="392" y="78" width="315" height="318" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="550" y="106" text-anchor="middle" class="svg-label">2. रदरफोर्ड का स्वर्ण पत्र प्रयोग (1911)</text>
+        <text x="550" y="124" text-anchor="middle" class="svg-note">नाभिक (Nucleus) की खोज</text>
+        <circle cx="565" cy="215" r="14" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+        <!-- α किरणें -->
+        <line x1="425" y1="165" x2="675" y2="165" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        <line x1="425" y1="265" x2="675" y2="265" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        <path d="M425,192 L545,192 L655,155" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+        <path d="M425,215 L535,215 L455,228" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrRed)"/>
+        <text x="550" y="308" text-anchor="middle" class="svg-sub">• अधिकांश α-कण सीधे निकले → परमाणु खोखला है</text>
+        <text x="550" y="330" text-anchor="middle" class="svg-sub">• 12,000 में 1 कण वापस लौटा → सूक्ष्म धनावेशित नाभिक</text>
+        <text x="550" y="352" text-anchor="middle" class="svg-note">कमी: परमाणु के स्थायित्व को नहीं समझा सके</text>
+
+        <!-- बोर मॉडल -->
+        <rect x="740" y="78" width="315" height="318" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="897" y="106" text-anchor="middle" class="svg-label">3. नील्स बोर का मॉडल (1913)</text>
+        <text x="897" y="124" text-anchor="middle" class="svg-note">निश्चित ऊर्जा स्तर (K, L, M, N)</text>
+        <circle cx="897" cy="215" r="68" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="897" cy="215" r="44" fill="none" stroke="#0284c7" stroke-width="2"/>
+        <circle cx="897" cy="215" r="22" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="897" cy="215" r="10" fill="#dc2626"/>
+        <circle cx="897" cy="147" r="6" fill="#1d4ed8"/>
+        <circle cx="941" cy="215" r="6" fill="#1d4ed8"/>
+        <text x="897" y="308" text-anchor="middle" class="svg-sub">• इलेक्ट्रॉन निश्चित ऊर्जा कक्षाओं में घूमते हैं</text>
+        <text x="897" y="330" text-anchor="middle" class="svg-sub">• घूमते समय ऊर्जा का क्षय नहीं होता (स्थायित्व)</text>
+        <text x="897" y="352" text-anchor="middle" class="svg-note">ऊर्जा अवशोषण/उत्सर्जन केवल कक्षा बदलने पर</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Shells, 2n² Rule & Electronic Configuration -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">3. कोश (Shells), बोर-बरी का 2n² नियम व संयोजकता (Valency)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">प्रत्येक कोश में अधिकतम इलेक्ट्रॉन = 2n² | सबसे बाहरी कोश में अधिकतम 8 इलेक्ट्रॉन (अष्टक नियम)</text>
+
+        <!-- बायाँ: K, L, M, N कोश आरेख -->
+        <circle cx="290" cy="235" r="145" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+        <circle cx="290" cy="235" r="110" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+        <circle cx="290" cy="235" r="75" fill="#bae6fd" stroke="#1d4ed8" stroke-width="2"/>
+        <circle cx="290" cy="235" r="42" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="290" cy="235" r="18" fill="#dc2626"/>
+        <text x="290" y="240" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">+</text>
+
+        <text x="290" y="206" text-anchor="middle" class="svg-label">K (n=1): 2</text>
+        <text x="290" y="172" text-anchor="middle" class="svg-label">L (n=2): 8</text>
+        <text x="290" y="138" text-anchor="middle" class="svg-label">M (n=3): 18</text>
+        <text x="290" y="104" text-anchor="middle" class="svg-label">N (n=4): 32</text>
+
+        <!-- दायाँ: उदाहरण बॉक्स -->
+        <rect x="495" y="88" width="555" height="92" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="520" y="116" class="svg-label">सोडियम (Na, Z = 11) → विन्यास: 2, 8, 1</text>
+        <text x="520" y="140" class="svg-sub">बाहरी कोश (संयोजी इलेक्ट्रॉन) = 1 → 1 इलेक्ट्रॉन त्यागकर Na⁺ बनता है</text>
+        <text x="520" y="162" class="svg-note">संयोजकता (Valency) = +1 (धातु — इलेक्ट्रॉन दाता)</text>
+
+        <rect x="495" y="194" width="555" height="92" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="520" y="222" class="svg-label">क्लोरीन (Cl, Z = 17) → विन्यास: 2, 8, 7</text>
+        <text x="520" y="246" class="svg-sub">बाहरी कोश = 7 → अष्टक पूरा करने के लिए 1 इलेक्ट्रॉन ग्रहण कर Cl⁻ बनता है</text>
+        <text x="520" y="268" class="svg-note">संयोजकता (Valency) = 8 − 7 = 1 (अधातु — इलेक्ट्रॉन ग्राही)</text>
+
+        <rect x="495" y="300" width="555" height="92" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+        <text x="520" y="328" class="svg-label">नियॉन (Ne, Z = 10) → 2, 8  |  आर्गन (Ar, Z = 18) → 2, 8, 8</text>
+        <text x="520" y="352" class="svg-sub">बाहरी कोश पूर्णतः भरा (8 e⁻) → किसी से अभिक्रिया नहीं करते (अक्रिय गैसें)</text>
+        <text x="520" y="374" class="svg-note">संयोजकता (Valency) = 0 (हीलियम में 2 e⁻ पर ही द्विक पूर्ण)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Isotopes, Isobars & Isotones -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">4. समस्थानिक (Isotopes), समभारिक (Isobars) व समन्यूट्रॉनिक (Isotones)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">संकेत: ᴬX_z जहाँ Z = परमाणु क्रमांक (प्रोटॉन), A = द्रव्यमान संख्या (प्रोटॉन + न्यूट्रॉन)</text>
+
+        <!-- समस्थानिक -->
+        <rect x="45" y="82" width="320" height="316" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="205" y="112" text-anchor="middle" class="svg-label">समस्थानिक (Isotopes)</text>
+        <text x="205" y="132" text-anchor="middle" class="svg-note">समान Z (प्रोटॉन), भिन्न A (द्रव्यमान)</text>
+        <rect x="70" y="152" width="270" height="44" rx="8" fill="#dbeafe"/>
+        <text x="205" y="179" text-anchor="middle" class="svg-label">¹H₁ (प्रोटियम): 1p, 0n</text>
+        <rect x="70" y="206" width="270" height="44" rx="8" fill="#bfdbfe"/>
+        <text x="205" y="233" text-anchor="middle" class="svg-label">²H₁ (ड्यूटीरियम): 1p, 1n</text>
+        <rect x="70" y="260" width="270" height="44" rx="8" fill="#93c5fd"/>
+        <text x="205" y="287" text-anchor="middle" class="svg-label">³H₁ (ट्रिटियम - रेडियोधर्मी): 1p, 2n</text>
+        <text x="205" y="342" text-anchor="middle" class="svg-sub">रासायनिक गुण समान, भौतिक गुण भिन्न</text>
+        <text x="205" y="366" text-anchor="middle" class="svg-note">अन्य: ¹²C₆ व ¹⁴C₆ | ³⁵Cl₁₇ व ³⁷Cl₁₇</text>
+
+        <!-- समभारिक -->
+        <rect x="390" y="82" width="320" height="316" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="112" text-anchor="middle" class="svg-label">समभारिक (Isobars)</text>
+        <text x="550" y="132" text-anchor="middle" class="svg-note">भिन्न Z (तत्व अलग), समान A (भार)</text>
+        <rect x="415" y="165" width="270" height="52" rx="8" fill="#dcfce7" stroke="#15803d"/>
+        <text x="550" y="196" text-anchor="middle" class="svg-label">⁴⁰Ar₁₈ (आर्गन): Z=18, A=40</text>
+        <rect x="415" y="232" width="270" height="52" rx="8" fill="#bbf7d0" stroke="#15803d"/>
+        <text x="550" y="263" text-anchor="middle" class="svg-label">⁴⁰Ca₂₀ (कैल्शियम): Z=20, A=40</text>
+        <text x="550" y="342" text-anchor="middle" class="svg-sub">रासायनिक व भौतिक दोनों गुण भिन्न</text>
+        <text x="550" y="366" text-anchor="middle" class="svg-note">अन्य: ¹⁴C₆ और ¹⁴N₇ (दोनों का A = 14)</text>
+
+        <!-- समन्यूट्रॉनिक -->
+        <rect x="735" y="82" width="320" height="316" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="895" y="112" text-anchor="middle" class="svg-label">समन्यूट्रॉनिक (Isotones)</text>
+        <text x="895" y="132" text-anchor="middle" class="svg-note">न्यूट्रॉन (A − Z) की संख्या समान</text>
+        <rect x="760" y="165" width="270" height="52" rx="8" fill="#fef9c3" stroke="#a16207"/>
+        <text x="895" y="196" text-anchor="middle" class="svg-label">¹⁴C₆ → n = 14 − 6 = 8</text>
+        <rect x="760" y="232" width="270" height="52" rx="8" fill="#fef08a" stroke="#a16207"/>
+        <text x="895" y="263" text-anchor="middle" class="svg-label">¹⁶O₈ → n = 16 − 8 = 8</text>
+        <text x="895" y="342" text-anchor="middle" class="svg-sub">Z और A दोनों अलग, केवल n समान</text>
+        <text x="895" y="366" text-anchor="middle" class="svg-note">अन्य: ³¹P₁₅ व ³²S₁₆ (दोनों में 16 न्यूट्रॉन)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Orbital Shapes & Quantum Rules -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">5. उपकोश (s, p, d, f) के आकार व इलेक्ट्रॉन भरने के 3 नियम</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">एक कक्षक (Orbital) में विपरीत चक्रण (↑↓) के अधिकतम 2 इलेक्ट्रॉन रह सकते हैं</text>
+
+        <!-- s कक्षक -->
+        <rect x="45" y="82" width="235" height="220" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="162" y="110" text-anchor="middle" class="svg-label">s-उपकोश (1 कक्षक)</text>
+        <circle cx="162" cy="185" r="46" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="162" y="260" text-anchor="middle" class="svg-note">आकार: गोलाकार (Spherical)</text>
+        <text x="162" y="282" text-anchor="middle" class="svg-sub">अधिकतम इलेक्ट्रॉन = 2</text>
+
+        <!-- p कक्षक -->
+        <rect x="305" y="82" width="235" height="220" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="422" y="110" text-anchor="middle" class="svg-label">p-उपकोश (3 कक्षक)</text>
+        <ellipse cx="390" cy="185" rx="34" ry="22" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+        <ellipse cx="454" cy="185" rx="34" ry="22" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+        <text x="422" y="260" text-anchor="middle" class="svg-note">आकार: डंबल (Dumbbell)</text>
+        <text x="422" y="282" text-anchor="middle" class="svg-sub">अधिकतम इलेक्ट्रॉन = 6</text>
+
+        <!-- d कक्षक -->
+        <rect x="565" y="82" width="235" height="220" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="682" y="110" text-anchor="middle" class="svg-label">d-उपकोश (5 कक्षक)</text>
+        <ellipse cx="660" cy="165" rx="22" ry="14" transform="rotate(45 660 165)" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+        <ellipse cx="704" cy="205" rx="22" ry="14" transform="rotate(45 704 205)" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+        <ellipse cx="704" cy="165" rx="22" ry="14" transform="rotate(-45 704 165)" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+        <ellipse cx="660" cy="205" rx="22" ry="14" transform="rotate(-45 660 205)" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+        <text x="682" y="260" text-anchor="middle" class="svg-note">आकार: डबल-डंबल</text>
+        <text x="682" y="282" text-anchor="middle" class="svg-sub">अधिकतम इलेक्ट्रॉन = 10</text>
+
+        <!-- f कक्षक -->
+        <rect x="825" y="82" width="230" height="220" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+        <text x="940" y="110" text-anchor="middle" class="svg-label">f-उपकोश (7 कक्षक)</text>
+        <circle cx="940" cy="185" r="36" fill="none" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="940" y="190" text-anchor="middle" class="svg-label">जटिल (Complex)</text>
+        <text x="940" y="260" text-anchor="middle" class="svg-note">7 कक्षक (14 इलेक्ट्रॉन)</text>
+        <text x="940" y="282" text-anchor="middle" class="svg-sub">अधिकतम इलेक्ट्रॉन = 14</text>
+
+        <!-- नीचे 3 नियम पट्टी -->
+        <rect x="45" y="320" width="1010" height="86" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        <text x="550" y="348" text-anchor="middle" class="svg-label">इलेक्ट्रॉन भरने के 3 सुनहरे नियम (SSC/रेलवे अति-महत्वपूर्ण)</text>
+        <text x="550" y="372" text-anchor="middle" class="svg-sub">1. ऑफबाऊ (Aufbau): पहले कम ऊर्जा वाला उपकोश भरता है (1s→2s→2p→3s→3p→4s→3d) | 2. पाऊली (Pauli): किसी दो e⁻ की चारों क्वांटम संख्याएँ समान नहीं</text>
+        <text x="550" y="394" text-anchor="middle" class="svg-note">3. हुंड (Hund): समान ऊर्जा वाले कक्षकों में पहले एक-एक इलेक्ट्रॉन भरता है, तब जोड़ा (Pairing) बनता है।</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. परमाणु व तीन मूल कण (e⁻, p⁺, n⁰)</h2>
+      <div class="sub-tag">परमाणु विद्युत रूप से उदासीन (Neutral) होता है क्योंकि प्रोटॉन = इलेक्ट्रॉन</div>
+      <p>परमाणु का संपूर्ण द्रव्यमान और धनावेश उसके केंद्र (नाभिक) में होता है। प्रोटॉन व न्यूट्रॉन को मिलाकर <strong>न्यूक्लिऑन (Nucleons)</strong> कहते हैं।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. परमाणु मॉडल (थॉमसन → रदरफोर्ड → नील्स बोर)</h2>
+      <div class="sub-tag">रदरफोर्ड ने नाभिक खोजा; बोर ने निश्चित ऊर्जा स्तर (K, L, M, N) समझाए</div>
+      <p>रदरफोर्ड के स्वर्ण पत्र (Gold Foil) प्रयोग ने सिद्ध किया कि परमाणु का अधिकांश भाग खोखला है और केंद्र में अत्यंत सूक्ष्म धनावेशित नाभिक है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. कोश, 2n² नियम व संयोजकता (Valency)</h2>
+      <div class="sub-tag">बाहरी कोश (Valence Shell) के इलेक्ट्रॉन ही रासायनिक गुण तय करते हैं</div>
+      <p>K, L, M, N कोशों में क्रमशः 2, 8, 18, 32 इलेक्ट्रॉन आ सकते हैं, लेकिन सबसे बाहरी कोश में 8 से अधिक इलेक्ट्रॉन नहीं हो सकते।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. समस्थानिक, समभारिक व समन्यूट्रॉनिक</h2>
+      <div class="sub-tag">Isotopes (Z समान) | Isobars (A समान) | Isotones (n समान)</div>
+      <p>समस्थानिकों का उपयोग चिकित्सा (कोबाल्ट-60, आयोडीन-131), कार्बन डेटिंग (C-14) और परमाणु ऊर्जा (यूरेनियम-235) में होता है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. कक्षकों के आकार व क्वांटम नियम</h2>
+      <div class="sub-tag">s (गोलाकार), p (डंबल), d (डबल-डंबल) | ऑफबाऊ, पाऊली व हुंड नियम</div>
+      <p>क्वांटम संख्याएँ (n, l, m, s) किसी इलेक्ट्रॉन का पूरा 'पता' (कोश, उपकोश, कक्षक और चक्रण) बताती हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° DEEP DIVE NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 2: परमाणु संरचना — 360° विस्तृत परीक्षा नोट्स</h2>
+
+  <h3>1. परमाणु का इतिहास और मूल कण (Subatomic Particles)</h3>
+  <p>प्राचीन भारत में <strong>महर्षि कणाद</strong> ने सबसे पहले बताया कि पदार्थ को विभाजित करते जाने पर अंत में एक अविभाज्य सूक्ष्म कण मिलता है जिसे <strong>परमाणु</strong> कहते हैं। आधुनिक विज्ञान में 1808 में <strong>जॉन डाल्टन (John Dalton)</strong> ने पहला वैज्ञानिक परमाणु सिद्धांत दिया। बाद में सिद्ध हुआ कि परमाणु विभाज्य है और यह तीन मुख्य कणों से बना है:</p>
+  <table>
+    <thead>
+      <tr><th>कण (Particle)</th><th>खोजकर्ता (Discoverer)</th><th>आवेश (Charge)</th><th>द्रव्यमान (Mass)</th><th>स्थिति</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>इलेक्ट्रॉन (e⁻)</strong></td><td>जे. जे. थॉमसन (1897)</td><td>−1 (−1.6 × 10⁻¹⁹ C)</td><td>9.1 × 10⁻³¹ kg (नगण्य)</td><td>नाभिक के बाहर कक्षाओं में</td></tr>
+      <tr><td><strong>प्रोटॉन (p⁺)</strong></td><td>ई. गोल्डस्टीन (कैनाल किरणें); नाम: रदरफोर्ड</td><td>+1 (+1.6 × 10⁻¹⁹ C)</td><td>1.672 × 10⁻²⁷ kg (≈ 1 u)</td><td>नाभिक के अंदर</td></tr>
+      <tr><td><strong>न्यूट्रॉन (n⁰)</strong></td><td>जेम्स चैडविक (1932)</td><td>0 (उदासीन)</td><td>1.675 × 10⁻²⁷ kg (≈ 1 u)</td><td>नाभिक के अंदर</td></tr>
+    </tbody>
+  </table>
+  <div class="example-box">
+    <span class="box-title t-blue">याद रखने की ट्रिक (Exam Shortcut):</span>
+    <strong>"ईंट पर नाच"</strong> — <strong>ईं</strong> (इलेक्ट्रॉन) → <strong>ट</strong> (थॉमसन) | <strong>प</strong> (प्रोटॉन) → <strong>र</strong> (रदरफोर्ड / खोज: गोल्डस्टीन) | <strong>ना</strong> (न्यूट्रॉन) → <strong>च</strong> (चैडविक)।
+    <br><em>आकार की तुलना:</em> परमाणु की त्रिज्या ≈ <strong>10⁻¹⁰ m (1 Å / ऐंग्स्ट्रॉम)</strong> और नाभिक की त्रिज्या ≈ <strong>10⁻¹⁵ m (1 फर्मी / fm)</strong>। अर्थात् नाभिक परमाणु से लगभग 1 लाख गुना छोटा होता है!
+  </div>
+
+  <h3>2. परमाणु क्रमांक (Z), द्रव्यमान संख्या (A) और आयन (Ions)</h3>
+  <ul>
+    <li><strong>परमाणु क्रमांक (Atomic Number, Z):</strong> नाभिक में उपस्थित <strong>प्रोटॉनों की संख्या</strong>। उदासीन परमाणु में: <strong>Z = प्रोटॉन = इलेक्ट्रॉन</strong>।</li>
+    <li><strong>द्रव्यमान संख्या (Mass Number, A):</strong> नाभिक में प्रोटॉन + न्यूट्रॉन की कुल संख्या (<strong>A = p + n</strong>)।</li>
+    <li><strong>न्यूट्रॉन निकालने का सूत्र:</strong> <strong>n = A − Z</strong>।</li>
+  </ul>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">3. उलझाने वाली गणनाएँ व हल किए गए उदाहरण (Confusing Computations):</span>
+    <ul>
+      <li><strong>उदाहरण 1 (उदासीन परमाणु):</strong> ²³Na₁₁ में प्रोटॉन, इलेक्ट्रॉन व न्यूट्रॉन निकालें:
+        <br>Z = 11 → प्रोटॉन = <strong>11</strong>, इलेक्ट्रॉन = <strong>11</strong>, न्यूट्रॉन = 23 − 11 = <strong>12</strong>।</li>
+      <li><strong>उदाहरण 2 (धनायन / Cation का ट्रैप):</strong> <strong>Na⁺ (Z=11)</strong> में कितने इलेक्ट्रॉन हैं?
+        <br><em>सही हल:</em> '+' का अर्थ है 1 इलेक्ट्रॉन <strong>त्याग दिया</strong> → 11 − 1 = <strong>10 इलेक्ट्रॉन</strong> (प्रोटॉन अभी भी 11 ही रहेंगे!)।</li>
+      <li><strong>उदाहरण 3 (ऋणायन / Anion का ट्रैप):</strong> <strong>Cl⁻ (Z=17)</strong> में कितने इलेक्ट्रॉन हैं?
+        <br><em>सही हल:</em> '−' का अर्थ है 1 इलेक्ट्रॉन <strong>ग्रहण किया</strong> → 17 + 1 = <strong>18 इलेक्ट्रॉन</strong>।</li>
+      <li><strong>समइलेक्ट्रॉनिक (Isoelectronic):</strong> वे आयन/परमाणु जिनमें इलेक्ट्रॉनों की संख्या समान हो। जैसे: <strong>N³⁻, O²⁻, F⁻, Ne, Na⁺, Mg²⁺, Al³⁺</strong> — इन सभी में <strong>10 इलेक्ट्रॉन</strong> हैं!</li>
+    </ul>
+  </div>
+
+  <h3>4. समस्थानिकों के प्रमुख उपयोग (SSC/रेलवे के सबसे ज़्यादा पूछे जाने वाले प्रश्न)</h3>
+  <table>
+    <thead>
+      <tr><th>समस्थानिक (Isotope)</th><th>प्रमुख उपयोग (Application)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>यूरेनियम-235 (U-235)</strong></td><td>परमाणु भट्टी (Nuclear Reactor) में ईंधन के रूप में।</td></tr>
+      <tr><td><strong>कोबाल्ट-60 (Co-60)</strong></td><td>कैंसर के उपचार (रेडियोथेरेपी / गामा किरणें) में।</td></tr>
+      <tr><td><strong>आयोडीन-131 (I-131)</strong></td><td>घेंघा (Goitre) व थायरॉइड रोग के उपचार में।</td></tr>
+      <tr><td><strong>कार्बन-14 (C-14)</strong></td><td>जीवाश्मों (Fossils) व पुरानी लकड़ी की आयु ज्ञात करने (कार्बन डेटिंग) में।</td></tr>
+      <tr><td><strong>सोडियम-24 (Na-24)</strong></td><td>रक्त के थक्के (Blood Clot) का पता लगाने में।</td></tr>
+      <tr><td><strong>ड्यूटीरियम (²H₁ / D)</strong></td><td>भारी जल (D₂O) बनाने में — परमाणु भट्टी में मंदक (Moderator) के रूप में।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5. क्वांटम संख्याएँ (Quantum Numbers) व हाइजेनबर्ग सिद्धांत</h3>
+  <ul>
+    <li><strong>मुख्य क्वांटम संख्या (n):</strong> कोश का आकार व ऊर्जा बताती है (n = 1, 2, 3, 4 → K, L, M, N)।</li>
+    <li><strong>दिगंशी क्वांटम संख्या (l):</strong> उपकोश का आकार बताती है (l = 0 → s, l = 1 → p, l = 2 → d, l = 3 → f)।</li>
+    <li><strong>चुंबकीय क्वांटम संख्या (m):</strong> कक्षक का त्रिविमीय अभिविन्यास (Orientation) बताती है।</li>
+    <li><strong>चक्रण क्वांटम संख्या (s):</strong> इलेक्ट्रॉन के घूमने की दिशा (+½ दक्षिणावर्त या −½ वामावर्त)।</li>
+    <li><strong>हाइजेनबर्ग का अनिश्चितता सिद्धांत:</strong> किसी इलेक्ट्रॉन की सटीक स्थिति (Position) और संवेग (Momentum) दोनों को एक साथ 100% सटीक नहीं मापा जा सकता।</li>
+  </ul>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>न्यूट्रॉन रहित परमाणु:</strong> <strong>प्रोटियम (¹H₁)</strong> एकमात्र स्थायी परमाणु है जिसमें कोई न्यूट्रॉन नहीं होता (n = 0)।</li>
+      <li><strong>अपवाद इलेक्ट्रॉनिक विन्यास (Exceptions):</strong> अर्ध-भरे (Half-filled) व पूर्ण-भरे (Full-filled) कक्षकों के अतिरिक्त स्थायित्व के कारण <strong>क्रोमियम (Cr, Z=24)</strong> का विन्यास 3d⁴ 4s² नहीं बल्कि <strong>3d⁵ 4s¹</strong> और <strong>ताँबा (Cu, Z=29)</strong> का 3d⁹ 4s² नहीं बल्कि <strong>3d¹⁰ 4s¹</strong> होता है।</li>
+      <li><strong>कैथोड किरणें बनाम एनोड किरणें:</strong> कैथोड किरणें ऋणावेशित (इलेक्ट्रॉन) होती हैं; एनोड/कैनाल किरणें धनावेशित (प्रोटॉन) होती हैं।</li>
+      <li><strong>आयन बनने पर क्या बदलता है?</strong> केवल <strong>इलेक्ट्रॉनों की संख्या</strong> बदलती है—प्रोटॉन व न्यूट्रॉन (नाभिक) में कोई बदलाव नहीं होता।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (किसी भी प्रश्न पर टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: परमाणु के नाभिक की खोज किस वैज्ञानिक ने की थी?</summary><div class="quiz-ans"><strong>अर्नेस्ट रदरफोर्ड (1911)</strong> ने स्वर्ण पत्र (Gold Foil) प्रयोग द्वारा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: किस तत्व के परमाणु में न्यूट्रॉन नहीं होता?</summary><div class="quiz-ans"><strong>हाइड्रोजन (प्रोटियम, ¹H₁)</strong> में 1 प्रोटॉन और 0 न्यूट्रॉन होते हैं।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: Na⁺ आयन (Z=11) में इलेक्ट्रॉनों और प्रोटॉनों की संख्या कितनी होगी?</summary><div class="quiz-ans">इलेक्ट्रॉन = <strong>10</strong> (11 − 1) और प्रोटॉन = <strong>11</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: कैंसर के उपचार में किस समस्थानिक का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>कोबाल्ट-60 (Co-60)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: ⁴⁰Ar₁₈ और ⁴⁰Ca₂₀ आपस में क्या कहलाते हैं?</summary><div class="quiz-ans"><strong>समभारिक (Isobars)</strong> — क्योंकि इनका परमाणु क्रमांक अलग (18, 20) पर द्रव्यमान संख्या समान (40) है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: M कोश (n=3) में अधिकतम कितने इलेक्ट्रॉन आ सकते हैं?</summary><div class="quiz-ans">2n² = 2 × 3² = <strong>18 इलेक्ट्रॉन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: परमाणु की त्रिज्या और नाभिक की त्रिज्या की कोटि क्या होती है?</summary><div class="quiz-ans">परमाणु: <strong>10⁻¹⁰ m (1 Å)</strong> | नाभिक: <strong>10⁻¹⁵ m (1 फर्मी)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: जीवाश्मों की आयु ज्ञात करने में कौन-सा समस्थानिक प्रयुक्त होता है?</summary><div class="quiz-ans"><strong>कार्बन-14 (C-14)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: तीनों मूल कणों (e⁻, p⁺, n⁰) में सबसे भारी कण कौन-सा है?</summary><div class="quiz-ans"><strong>न्यूट्रॉन (n⁰)</strong> — इसका द्रव्यमान प्रोटॉन से थोड़ा अधिक होता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: 'किसी परमाणु के दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ समान नहीं हो सकतीं'—यह किसका नियम है?</summary><div class="quiz-ans"><strong>पाऊली का अपवर्जन सिद्धांत (Pauli's Exclusion Principle)</strong>।</div></details>
+</section>
+
+</body>
+</html>
