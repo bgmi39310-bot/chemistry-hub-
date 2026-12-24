@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 10: दैनिक जीवन में रसायन (Chemistry in Everyday Life) — अपग्रेडेड विज़ुअल एडिशन</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 80px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(2, 132, 199, 0.2);
+  }
+  header .badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS Tabs */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #facc15; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Upgraded Visual Notes Layout */
+  .notes-wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 22px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  /* Flash Cards Grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.72; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  /* Desi Trick & Mind-Blowing Fact Banners */
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p { font-size: 14.2px; color: #e0e7ff; line-height: 1.78; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.78; margin-bottom: 6px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.7; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">UPGRADED VISUAL EDITION • ZERO JS</span>
+  <h1>अध्याय 10: दैनिक जीवन में रसायन — ईंधन, उर्वरक, काँच, सीमेंट व औषधियाँ</h1>
+  <p>असली विज़ुअल SVG चित्र (टावर, रंगीन बोतलें, पौधा, मीटर, ताला-चाबी) + फ्लैश-कार्ड नोट्स व देसी ट्रिक्स</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="ed-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="ed-tab" id="t2" class="tab-radio">
+  <input type="radio" name="ed-tab" id="t3" class="tab-radio">
+  <input type="radio" name="ed-tab" id="t4" class="tab-radio">
+  <input type="radio" name="ed-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. पेट्रोलियम टावर व ईंधन</label>
+    <label for="t2" class="tab-label">2. रंगीन काँच की बोतलें व सीमेंट</label>
+    <label for="t3" class="tab-label">3. पौधे पर NPK उर्वरक का असर</label>
+    <label for="t4" class="tab-label">4. मिठास मीटर (Sweeteners)</label>
+    <label for="t5" class="tab-label">5. औषधि का 'ताला-चाबी' मॉडल</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Real Fractional Distillation Tower of Petroleum -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="towerGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="35%" stop-color="#facc15"/>
+            <stop offset="70%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#b91c1c"/>
+          </linearGradient>
+          <marker id="arrT" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0f172a"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. कच्चे तेल (Petroleum) का प्रभाजी आसवन स्तंभ (Fractional Distillation Tower)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कम क्वथनांक वाले हल्के ईंधन (LPG, पेट्रोल) सबसे ऊपर और भारी (डीज़ल, डामर) नीचे निकलते हैं</text>
+
+        <!-- भट्टी (बाएँ नीचे) -->
+        <rect x="65" y="315" width="145" height="75" rx="10" fill="#7f1d1d" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="137" y="346" text-anchor="middle" fill="#fef08a" font-weight="800" font-size="13">कच्चा तेल (Crude Oil)</text>
+        <text x="137" y="368" text-anchor="middle" fill="#fff" font-size="12">400°C पर गर्म भट्टी</text>
+        <path d="M210,352 L295,352" stroke="#dc2626" stroke-width="6" marker-end="url(#arrT)"/>
+
+        <!-- मुख्य टावर -->
+        <rect x="300" y="82" width="150" height="325" rx="18" fill="url(#towerGrad)" stroke="#0f172a" stroke-width="3"/>
+        <!-- टावर की प्लेटें (Trays) -->
+        <line x1="305" y1="132" x2="445" y2="132" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="305" y1="185" x2="445" y2="185" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="305" y1="238" x2="445" y2="238" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="305" y1="292" x2="445" y2="292" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="305" y1="346" x2="445" y2="346" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+
+        <text x="375" y="112" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">~20°C (ठंडा)</text>
+        <text x="375" y="164" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">70°C–150°C</text>
+        <text x="375" y="218" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12">170°C–250°C</text>
+        <text x="375" y="272" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">250°C–350°C</text>
+        <text x="375" y="325" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="12">350°C+</text>
+        <text x="375" y="382" text-anchor="middle" fill="#fef08a" font-weight="800" font-size="12">400°C (तली)</text>
+
+        <!-- निकलने वाले पाइप व उत्पाद -->
+        <line x1="450" y1="106" x2="545" y2="106" stroke="#0284c7" stroke-width="4" marker-end="url(#arrT)"/>
+        <text x="560" y="111" class="svg-label">1. LPG (ब्यूटेन + प्रोपेन) — रसोई गैस (गंध: एथिल मर्कैप्टन)</text>
+
+        <line x1="450" y1="160" x2="545" y2="160" stroke="#eab308" stroke-width="4" marker-end="url(#arrT)"/>
+        <text x="560" y="165" class="svg-label">2. पेट्रोल / गैसोलीन — कार-बाइक (गुणवत्ता = ऑक्टेन संख्या)</text>
+
+        <line x1="450" y1="212" x2="545" y2="212" stroke="#f97316" stroke-width="4" marker-end="url(#arrT)"/>
+        <text x="560" y="217" class="svg-label">3. केरोसिन (मिट्टी का तेल) — जेट विमान ईंधन व स्टोव</text>
+
+        <line x1="450" y1="266" x2="545" y2="266" stroke="#ea580c" stroke-width="4" marker-end="url(#arrT)"/>
+        <text x="560" y="271" class="svg-label">4. डीज़ल (Diesel) — ट्रक-रेल (गुणवत्ता = सीटेन संख्या)</text>
+
+        <line x1="450" y1="320" x2="545" y2="320" stroke="#b91c1c" stroke-width="4" marker-end="url(#arrT)"/>
+        <text x="560" y="325" class="svg-label">5. स्नेहक तेल (Lubricating Oil) व पैराफिन मोम (मोमबत्ती)</text>
+
+        <line x1="450" y1="376" x2="545" y2="376" stroke="#0f172a" stroke-width="4" marker-end="url(#arrT)"/>
+        <text x="560" y="381" class="svg-label">6. बिटुमेन / डामर (Bitumen) — पक्की सड़कें बनाने में</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Colored Glass Bottles Visual -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. रंगीन काँच (Colored Glass) — किस धातु ऑक्साइड से कौन-सा रंग मिलता है?</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">काँच कोई क्रिस्टल नहीं बल्कि एक 'अतिशीतित द्रव (Supercooled Liquid)' है — मुख्य घटक: सिलिका (SiO₂)</text>
+
+        <!-- बोतल 1: गहरा नीला (कोबाल्ट ऑक्साइड) -->
+        <g transform="translate(80, 95)">
+          <rect x="42" y="0" width="36" height="35" rx="4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+          <path d="M42,35 L15,75 L15,215 Q15,230 30,230 L90,230 Q105,230 105,215 L105,75 L78,35 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2.5"/>
+          <rect x="28" y="95" width="12" height="90" rx="6" fill="#93c5fd" opacity="0.55"/>
+          <text x="60" y="256" text-anchor="middle" class="svg-label">गहरा नीला</text>
+          <text x="60" y="276" text-anchor="middle" class="svg-note">कोबाल्ट ऑक्साइड</text>
+          <text x="60" y="294" text-anchor="middle" class="svg-sub">(CoO)</text>
+        </g>
+
+        <!-- बोतल 2: हरा (क्रोमियम ऑक्साइड) -->
+        <g transform="translate(275, 95)">
+          <rect x="42" y="0" width="36" height="35" rx="4" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+          <path d="M42,35 L15,75 L15,215 Q15,230 30,230 L90,230 Q105,230 105,215 L105,75 L78,35 Z" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+          <rect x="28" y="95" width="12" height="90" rx="6" fill="#bbf7d0" opacity="0.55"/>
+          <text x="60" y="256" text-anchor="middle" class="svg-label">हरा रंग</text>
+          <text x="60" y="276" text-anchor="middle" class="svg-note">क्रोमियम ऑक्साइड</text>
+          <text x="60" y="294" text-anchor="middle" class="svg-sub">(Cr₂O₃) / फेरस लवण</text>
+        </g>
+
+        <!-- बोतल 3: माणिक्य लाल (गोल्ड क्लोराइड / Cu2O) -->
+        <g transform="translate(470, 95)">
+          <rect x="42" y="0" width="36" height="35" rx="4" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+          <path d="M42,35 L15,75 L15,215 Q15,230 30,230 L90,230 Q105,230 105,215 L105,75 L78,35 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+          <rect x="28" y="95" width="12" height="90" rx="6" fill="#fecaca" opacity="0.55"/>
+          <text x="60" y="256" text-anchor="middle" class="svg-label">माणिक्य लाल</text>
+          <text x="60" y="276" text-anchor="middle" class="svg-note">क्यूप्रस ऑक्साइड</text>
+          <text x="60" y="294" text-anchor="middle" class="svg-sub">(Cu₂O) / गोल्ड लवण</text>
+        </g>
+
+        <!-- बोतल 4: पीला (कैडमियम सल्फाइड) -->
+        <g transform="translate(665, 95)">
+          <rect x="42" y="0" width="36" height="35" rx="4" fill="#ca8a04" stroke="#854d0e" stroke-width="2"/>
+          <path d="M42,35 L15,75 L15,215 Q15,230 30,230 L90,230 Q105,230 105,215 L105,75 L78,35 Z" fill="#facc15" stroke="#854d0e" stroke-width="2.5"/>
+          <rect x="28" y="95" width="12" height="90" rx="6" fill="#fef9c3" opacity="0.65"/>
+          <text x="60" y="256" text-anchor="middle" class="svg-label">पीला रंग</text>
+          <text x="60" y="276" text-anchor="middle" class="svg-note">कैडमियम सल्फाइड</text>
+          <text x="60" y="294" text-anchor="middle" class="svg-sub">(CdS) / फेरिक लवण</text>
+        </g>
+
+        <!-- बोतल 5: बैंगनी (मैंगनीज़ डाइऑक्साइड) -->
+        <g transform="translate(860, 95)">
+          <rect x="42" y="0" width="36" height="35" rx="4" fill="#7e22ce" stroke="#581c87" stroke-width="2"/>
+          <path d="M42,35 L15,75 L15,215 Q15,230 30,230 L90,230 Q105,230 105,215 L105,75 L78,35 Z" fill="#a855f7" stroke="#581c87" stroke-width="2.5"/>
+          <rect x="28" y="95" width="12" height="90" rx="6" fill="#e9d5ff" opacity="0.55"/>
+          <text x="60" y="256" text-anchor="middle" class="svg-label">बैंगनी (Violet)</text>
+          <text x="60" y="276" text-anchor="middle" class="svg-note">मैंगनीज़ डाइऑक्साइड</text>
+          <text x="60" y="294" text-anchor="middle" class="svg-sub">(MnO₂)</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Plant & NPK Fertilizer Visual -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. पौधे के विकास में NPK उर्वरकों की भूमिका (Visual Plant Map)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">N (नाइट्रोजन) = हरी पत्तियाँ | P (फॉस्फोरस) = मज़बूत जड़ें व फूल | K (पोटैशियम) = फल व रोग प्रतिरोधक क्षमता</text>
+
+        <!-- मिट्टी की सतह -->
+        <rect x="180" y="305" width="320" height="95" rx="14" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+        <!-- जड़ें -->
+        <path d="M340,305 L340,365 M340,320 L290,355 M340,325 L395,360 M340,342 L310,382 M340,345 L370,385" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- तना -->
+        <path d="M340,305 L340,125" stroke="#15803d" stroke-width="10" stroke-linecap="round"/>
+        <!-- पत्तियाँ -->
+        <ellipse cx="285" cy="215" rx="52" ry="22" transform="rotate(-25 285 215)" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+        <ellipse cx="395" cy="200" rx="52" ry="22" transform="rotate(25 395 200)" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/>
+        <ellipse cx="290" cy="260" rx="45" ry="18" transform="rotate(-15 290 260)" fill="#4ade80" stroke="#14532d" stroke-width="2"/>
+        <!-- फूल/फल -->
+        <circle cx="340" cy="115" r="24" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+        <circle cx="385" cy="148" r="16" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+
+        <!-- लेबल कार्ड्स (दायाँ) -->
+        <line x1="445" y1="195" x2="565" y2="135" stroke="#16a34a" stroke-width="3" stroke-dasharray="5 3"/>
+        <rect x="570" y="88" width="475" height="90" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="595" y="116" class="svg-label">N — नाइट्रोजन (पत्तियाँ व तने की तेज़ वृद्धि)</text>
+        <text x="595" y="140" class="svg-sub">• प्रमुख उर्वरक: यूरिया (NH₂CONH₂ — 46% नाइट्रोजन, सर्वाधिक!)</text>
+        <text x="595" y="162" class="svg-note">• कमी से पत्तियाँ पीली पड़ जाती हैं (क्लोरोसिस)</text>
+
+        <line x1="400" y1="348" x2="565" y2="352" stroke="#ca8a04" stroke-width="3" stroke-dasharray="5 3"/>
+        <rect x="570" y="305" width="475" height="90" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="595" y="333" class="svg-label">P — फॉस्फोरस (जड़ों का विकास व ऊर्जा स्थानांतरण)</text>
+        <text x="595" y="357" class="svg-sub">• प्रमुख उर्वरक: DAP (डाई-अमोनियम फॉस्फेट), सुपर फॉस्फेट</text>
+        <text x="595" y="379" class="svg-note">• बीज अंकुरण और जड़ों को गहरा करने में आवश्यक</text>
+
+        <line x1="365" y1="118" x2="565" y2="238" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 3"/>
+        <rect x="570" y="196" width="475" height="90" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="595" y="224" class="svg-label">K — पोटैशियम (फल की गुणवत्ता व रोग प्रतिरोधक क्षमता)</text>
+        <text x="595" y="248" class="svg-sub">• प्रमुख उर्वरक: म्यूरेट ऑफ़ पोटाश (KCl), पोटैशियम सल्फेट</text>
+        <text x="595" y="270" class="svg-note">• पौधों को सूखे और बीमारियों से बचाता है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Artificial Sweeteners Bar Meter -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. कृत्रिम मधुरक मिठास मीटर (चीनी = 1x की तुलना में कितने गुना मीठा?)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">मधुमेह (Diabetes) रोगियों के लिए बिना कैलोरी (Zero Calorie) वाले कृत्रिम मधुरक</text>
+
+        <!-- बार 1: चीनी -->
+        <text x="235" y="116" text-anchor="end" class="svg-label">सुक्रोज़ (सामान्य चीनी)</text>
+        <rect x="255" y="96" width="45" height="32" rx="6" fill="#94a3b8"/>
+        <text x="312" y="117" class="svg-label">1 गुना (कैलोरी देता है)</text>
+
+        <!-- बार 2: एस्पार्टेम -->
+        <text x="235" y="176" text-anchor="end" class="svg-label">एस्पार्टेम (Aspartame)</text>
+        <rect x="255" y="156" width="160" height="32" rx="6" fill="#38bdf8"/>
+        <text x="428" y="177" class="svg-label">100 गुना — केवल ठंडे पेय (कोल्ड ड्रिंक) में! (गर्म करने पर टूट जाता है)</text>
+
+        <!-- बार 3: सैकरीन -->
+        <text x="235" y="236" text-anchor="end" class="svg-label">सैकरीन (Saccharin)</text>
+        <rect x="255" y="216" width="380" height="32" rx="6" fill="#22c55e"/>
+        <text x="648" y="237" class="svg-label">550 गुना — सबसे पहला कृत्रिम मधुरक (1879)</text>
+
+        <!-- बार 4: सुक्रालोज़ -->
+        <text x="235" y="296" text-anchor="end" class="svg-label">सुक्रालोज़ (Sucralose)</text>
+        <rect x="255" y="276" width="430" height="32" rx="6" fill="#f59e0b"/>
+        <text x="698" y="297" class="svg-label">600 गुना — खाना पकाने के ताप पर भी स्थायी!</text>
+
+        <!-- बार 5: ऐलिटेम -->
+        <text x="235" y="356" text-anchor="end" class="svg-label">ऐलिटेम (Alitame)</text>
+        <rect x="255" y="336" width="660" height="32" rx="6" fill="#ec4899"/>
+        <text x="928" y="357" class="svg-label">2000 गुना (सर्वाधिक मीठा!)</text>
+
+        <text x="550" y="408" text-anchor="middle" class="svg-note">खाद्य परिरक्षक (Food Preservative): सोडियम बेंज़ोएट (C₆H₅COONa) — अचार, जैम व सॉस को सड़ने से बचाता है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Drug Lock & Key Model -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. औषधियाँ शरीर में कैसे काम करती हैं? — ताला-चाबी (Lock &amp; Key) मॉडल</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">दवा का अणु (चाबी) कोशिका के एंजाइम/रिसेप्टर (ताले) में फिट होकर दर्द या रोगाणु को रोकता है</text>
+
+        <!-- एंजाइम (ताला) -->
+        <path d="M120,130 L340,130 L340,195 L270,195 L270,255 L340,255 L340,320 L120,320 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="200" y="225" text-anchor="middle" class="svg-label">एंजाइम / रिसेप्टर</text>
+        <text x="200" y="246" text-anchor="middle" class="svg-note">(ताला / Target)</text>
+
+        <!-- दवा (चाबी) -->
+        <path d="M405,198 L475,198 L475,165 L560,165 L560,285 L475,285 L475,252 L405,252 Z" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+        <text x="515" y="222" text-anchor="middle" class="svg-label">औषधि</text>
+        <text x="515" y="242" text-anchor="middle" class="svg-note">(चाबी)</text>
+        <text x="372" y="228" text-anchor="middle" fill="#dc2626" font-weight="900" font-size="22">←</text>
+
+        <!-- दायाँ: प्रमुख दवा वर्ग -->
+        <rect x="615" y="88" width="440" height="310" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
+        <text x="835" y="118" text-anchor="middle" class="svg-label">परीक्षा में पूछे जाने वाले 5 प्रमुख दवा वर्ग</text>
+        <text x="640" y="154" class="svg-sub">1. <strong>पीड़ाहारी (Analgesics):</strong> दर्द कम करें — एस्पिरिन, मॉर्फीन</text>
+        <text x="640" y="188" class="svg-sub">2. <strong>ज्वरनाशी (Antipyretics):</strong> बुखार उतारें — पैरासिटामोल, एस्पिरिन</text>
+        <text x="640" y="222" class="svg-sub">3. <strong>प्रतिजैविक (Antibiotics):</strong> बैक्टीरिया मारें — पेनिसिलिन (पहली!)</text>
+        <text x="640" y="256" class="svg-sub">4. <strong>प्रतिरोधी (Antiseptic):</strong> जीवित त्वचा पर — डेटॉल, टिंक्चर आयोडीन</text>
+        <text x="640" y="290" class="svg-sub">5. <strong>विसंक्रामी (Disinfectant):</strong> फर्श/नाली पर — 1% फिनॉल, फिनाइल</text>
+        <rect x="640" y="315" width="390" height="62" rx="8" fill="#fee2e2"/>
+        <text x="835" y="342" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13">फिनॉल का जादू: 0.2% फिनॉल = एंटीसेप्टिक (त्वचा पर)</text>
+        <text x="835" y="364" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13">1% फिनॉल = विसंक्रामी (फर्श साफ़ करने हेतु)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. पेट्रोलियम का प्रभाजी आसवन व प्रमुख ईंधन</h2>
+      <p><strong>याद रखें:</strong> पेट्रोल की गुणवत्ता <strong>ऑक्टेन संख्या</strong> से और डीज़ल की गुणवत्ता <strong>सीटेन संख्या</strong> से मापी जाती है। अपस्फोटन (Knocking) रोकने के लिए पहले पेट्रोल में <strong>TEL (टेट्रा एथिल लेड)</strong> मिलाया जाता था।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. रंगीन काँच व पोर्टलैंड सीमेंट</h2>
+      <p>धूप के चश्मों में <strong>क्रुक्स काँच (सीरियम ऑक्साइड)</strong> उपयोग होता है जो पराबैंगनी (UV) किरणों को रोकता है। सीमेंट में <strong>जिप्सम (2–3%)</strong> मिलाते हैं ताकि सीमेंट तुरंत न जमे।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. NPK उर्वरक (Fertilizers)</h2>
+      <p><strong>यूरिया (NH₂CONH₂)</strong> में सर्वाधिक <strong>46% नाइट्रोजन</strong> होती है और यह मिट्टी को अम्लीय या क्षारीय नहीं बनाता (उदासीन उर्वरक है)।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. कृत्रिम मधुरक व खाद्य परिरक्षक</h2>
+      <p><strong>एस्पार्टेम</strong> केवल ठंडे खाद्य पदार्थों (कोल्ड ड्रिंक, आइसक्रीम) में ही चलता है क्योंकि पकाने के ताप पर यह विघटित हो जाता है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. औषधियाँ (Medicines &amp; Drugs)</h2>
+      <p><strong>पेनिसिलिन</strong> (खोज: <strong>अलेक्जेंडर फ्लेमिंग, 1928</strong>) दुनिया की पहली एंटीबायोटिक थी, जो <em>पेनिसिलियम नोटेटम</em> नामक कवक से बनाई गई थी।</p>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADED VISUAL FLASH-CARD NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: FUELS -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>ईंधन (Fuels) व गैसीय ईंधन के सभी सूत्र</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">रसोई गैस</span>
+      <h3>LPG (द्रवित पेट्रोलियम गैस)</h3>
+      <p>मुख्य घटक: <strong>ब्यूटेन (C₄H₁₀) + प्रोपेन (C₃H₈)</strong>। यह गंधहीन होती है, इसलिए रिसाव पहचानने के लिए इसमें सल्फर यौगिक <strong>एथिल मर्कैप्टन (C₂H₅SH)</strong> मिलाया जाता है।</p>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">स्वच्छ वाहन ईंधन</span>
+      <h3>CNG व बायोगैस (गोबर गैस)</h3>
+      <p>दोनों का मुख्य घटक <strong>मीथेन (CH₄, 80–90%)</strong> है। बायोगैस में मीथेन के साथ CO₂ होती है। यह सबसे कम प्रदूषण फैलाने वाला जीवाश्म ईंधन है।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">औद्योगिक गैसें (100% Exam)</span>
+      <h3>जल गैस बनाम प्रोड्यूसर गैस</h3>
+      <ul>
+        <li><strong>जल गैस (Water Gas):</strong> <strong>CO + H₂</strong> (सिन-गैस भी कहते हैं)</li>
+        <li><strong>प्रोड्यूसर गैस (Producer Gas):</strong> <strong>CO + N₂</strong></li>
+        <li><strong>कोल गैस:</strong> H₂ + CH₄ + CO</li>
+      </ul>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">सबसे ज़्यादा ऊष्मीय मान</span>
+      <h3>हाइड्रोजन (H₂) — भविष्य का ईंधन</h3>
+      <p>हाइड्रोजन का कैलोरी मान (Calorific Value) सर्वाधिक <strong>1,50,000 kJ/kg</strong> है। जलने पर केवल पानी (H₂O) बनता है → <strong>रॉकेट ईंधन</strong> में प्रयुक्त।</p>
+    </div>
+  </div>
+
+  <div class="trick-banner">
+    <span class="b-title">देसी ट्रिक — कोयले की 4 किस्में (कार्बन % के घटते क्रम में):</span>
+    <p><strong>"A-B-L-P" (अब ले पी!)</strong> → <strong>1. एन्थ्रेसाइट (Anthracite — 90%+, सर्वोत्तम, बिना धुएँ के)</strong> &gt; <strong>2. बिटुमिनस (Bituminous — 70–80%, भारत में सर्वाधिक व घरेलू कोयला)</strong> &gt; <strong>3. लिग्नाइट (Lignite — भूरा कोयला / Brown Coal)</strong> &gt; <strong>4. पीट (Peat — सबसे घटिया, सबसे ज़्यादा धुआँ)</strong>।</p>
+  </div>
+
+  <!-- SECTION 2: GLASS & CEMENT -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>काँच (Glass) के प्रकार व पोर्टलैंड सीमेंट</h2></div>
+  <table>
+    <thead>
+      <tr><th>काँच का प्रकार</th><th>मुख्य घटक</th><th>प्रमुख उपयोग (Exam Direct)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>सोडा काँच (मृदु काँच)</strong></td><td>Na₂CO₃ + CaCO₃ + SiO₂</td><td>खिड़की के शीशे, सामान्य बोतलें, ट्यूबलाइट।</td></tr>
+      <tr><td><strong>पाइरेक्स (बोरोसिलिकेट)</strong></td><td>बोरिक ऑक्साइड (B₂O₃) युक्त</td><td><strong>प्रयोगशाला के उपकरण</strong> व माइक्रोवेव बर्तन (गर्मी से नहीं चटकता)।</td></tr>
+      <tr><td><strong>फ्लिंट काँच (लेड काँच)</strong></td><td>पोटैशियम + लेड ऑक्साइड (PbO)</td><td>उच्च अपवर्तनांक → <strong>कैमरा लेंस, दूरबीन, प्रिज्म, विद्युत बल्ब</strong>।</td></tr>
+      <tr><td><strong>क्रुक्स काँच (Crookes)</strong></td><td><strong>सीरियम ऑक्साइड (CeO₂)</strong></td><td><strong>धूप के चश्मे (Sunglasses)</strong> — UV किरणें अवशोषित करता है।</td></tr>
+      <tr><td><strong>फोटोक्रोमैटिक काँच</strong></td><td><strong>सिल्वर क्लोराइड (AgCl)</strong></td><td>धूप में अपने आप गहरा (काला) हो जाने वाला चश्मा।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card-grid">
+    <div class="f-card c-purple">
+      <span class="tag">जोसेफ ऐस्पडिन (1824)</span>
+      <h3>पोर्टलैंड सीमेंट के घटक</h3>
+      <p>सर्वाधिक घटक: <strong>चूना (CaO — 60–65%)</strong> &gt; सिलिका (SiO₂ — 20%) &gt; ऐलुमिना (Al₂O₃ — 5%)।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">सबसे ज़्यादा पूछा गया प्रश्न</span>
+      <h3>सीमेंट में जिप्सम क्यों मिलाते हैं?</h3>
+      <p><strong>जिप्सम (CaSO₄·2H₂O, 2–3%)</strong> सीमेंट के <strong>जमने की दर को धीमा</strong> करता है ताकि मिस्त्री को काम करने का समय मिल सके।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: MEDICINES & EXPLOSIVES -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>प्रमुख औषधियाँ, विस्फोटक व दैनिक रसायन</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-green">
+      <span class="tag">दर्द व बुखार दोनों में</span>
+      <h3>एस्पिरिन (एसिटिल सैलिसिलिक अम्ल)</h3>
+      <p>यह <strong>पीड़ाहारी व ज्वरनाशी दोनों</strong> है। साथ ही यह <strong>रक्त का थक्का नहीं जमने देती</strong>, इसलिए दिल के दौरे (Heart Attack) से बचाव में दी जाती है।</p>
+    </div>
+    <div class="f-card">
+      <span class="tag">डेटॉल (Dettol) का सूत्र</span>
+      <h3>एंटीसेप्टिक (प्रतिरोधी)</h3>
+      <p><strong>डेटॉल = क्लोरोज़ाइलेनॉल + टर्पिनिऑल</strong> का मिश्रण। <strong>टिंक्चर आयोडीन</strong> = ऐल्कोहॉल व जल में 2–3% आयोडीन का विलयन।</p>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">प्रमुख विस्फोटक (Explosives)</span>
+      <h3>डायनामाइट, TNT व RDX</h3>
+      <ul>
+        <li><strong>डायनामाइट (अल्फ्रेड नोबेल, 1867):</strong> नाइट्रोग्लिसरीन से निर्मित।</li>
+        <li><strong>TNT:</strong> ट्राई-नाइट्रो-टॉलुईन।</li>
+        <li><strong>RDX (प्लास्टिक विस्फोटक):</strong> रिसर्च डिपार्टमेंट एक्सप्लोसिव (साइक्लोनाइट)।</li>
+        <li><strong>गन पाउडर (बारूद):</strong> KNO₃ (शोरा) + चारकोल + सल्फर।</li>
+      </ul>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">नींद व तनाव की दवाएँ</span>
+      <h3>प्रशांतक (Tranquilizers)</h3>
+      <p>मानसिक तनाव व डिप्रेशन कम करने वाली दवाएँ — <strong>इक्वैनिल, वेरोनल, ल्यूमिनल, वैलियम</strong>।</p>
+    </div>
+  </div>
+
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (Exam Traps — सीधा 1 नंबर पक्का):</span>
+    <ul>
+      <li><strong>अश्रु गैस (Tear Gas):</strong> <strong>क्लोरोपिक्रिन (CCl₃NO₂)</strong> या CS गैस।</li>
+      <li><strong>हँसाने वाली गैस (Laughing Gas):</strong> <strong>नाइट्रस ऑक्साइड (N₂O)</strong>।</li>
+      <li><strong>मस्टर्ड गैस (प्रथम विश्व युद्ध का रासायनिक हथियार):</strong> यह गैस नहीं बल्कि <strong>विषैला द्रव</strong> है (सल्फर युक्त)।</li>
+      <li><strong>काँच पर लिखने वाला अम्ल:</strong> <strong>हाइड्रोफ्लोरिक अम्ल (HF)</strong> — इसीलिए HF को काँच की बोतल में नहीं रखते!</li>
+      <li><strong>फोटोग्राफी में 'फिक्सर' (हाइपो):</strong> <strong>सोडियम थायोसल्फेट (Na₂S₂O₃·5H₂O)</strong>।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: LPG सिलेंडर में रिसाव का पता लगाने के लिए कौन-सा गंधयुक्त पदार्थ मिलाया जाता है?</summary><div class="quiz-ans"><strong>एथिल मर्कैप्टन (C₂H₅SH)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: पेट्रोल और डीज़ल की गुणवत्ता क्रमशः किस संख्या से मापी जाती है?</summary><div class="quiz-ans">पेट्रोल: <strong>ऑक्टेन संख्या</strong> | डीज़ल: <strong>सीटेन संख्या</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: जल गैस (Water Gas) और प्रोड्यूसर गैस का रासायनिक मिश्रण क्या है?</summary><div class="quiz-ans">जल गैस: <strong>CO + H₂</strong> | प्रोड्यूसर गैस: <strong>CO + N₂</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: किस कोयले को 'भूरा कोयला (Brown Coal)' कहा जाता है और सर्वोत्तम कोयला कौन-सा है?</summary><div class="quiz-ans">भूरा कोयला: <strong>लिग्नाइट</strong> | सर्वोत्तम कोयला: <strong>एन्थ्रेसाइट (90%+ कार्बन)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: यूरिया (NH₂CONH₂) में नाइट्रोजन का प्रतिशत कितना होता है?</summary><div class="quiz-ans"><strong>46% नाइट्रोजन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: सीमेंट के जमने की प्रक्रिया को धीमा करने के लिए उसमें क्या मिलाया जाता है?</summary><div class="quiz-ans"><strong>जिप्सम (CaSO₄·2H₂O)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: धूप के चश्मों (Sunglasses) में UV किरणों को रोकने के लिए किस काँच का उपयोग होता है?</summary><div class="quiz-ans"><strong>क्रुक्स काँच (Crookes Glass — सीरियम ऑक्साइड युक्त)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: काँच को गहरा नीला रंग देने के लिए कौन-सा ऑक्साइड मिलाया जाता है?</summary><div class="quiz-ans"><strong>कोबाल्ट ऑक्साइड (CoO)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: काँच पर लिखने (Etching) के लिए किस अम्ल का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>हाइड्रोफ्लोरिक अम्ल (HF)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: प्रयोगशाला के बर्तन किस काँच के बनाए जाते हैं?</summary><div class="quiz-ans"><strong>पाइरेक्स काँच (बोरोसिलिकेट काँच)</strong> के।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: दुनिया की पहली एंटीबायोटिक 'पेनिसिलिन' की खोज किसने की थी?</summary><div class="quiz-ans"><strong>अलेक्जेंडर फ्लेमिंग (1928)</strong> ने।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: डेटॉल (Dettol) किन दो रसायनों का मिश्रण होता है?</summary><div class="quiz-ans"><strong>क्लोरोज़ाइलेनॉल + टर्पिनिऑल</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: खाद्य पदार्थों (अचार, जैम, सॉस) के परिरक्षण में किस रसायन का उपयोग होता है?</summary><div class="quiz-ans"><strong>सोडियम बेंज़ोएट (C₆H₅COONa)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: कौन-सा कृत्रिम मधुरक केवल ठंडे पेय पदार्थों में ही उपयोग किया जा सकता है?</summary><div class="quiz-ans"><strong>एस्पार्टेम (Aspartame)</strong> — क्योंकि यह पकाने के ताप पर अस्थायी होकर टूट जाता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: डायनामाइट का आविष्कार किसने किया और इसका मुख्य घटक क्या है?</summary><div class="quiz-ans"><strong>अल्फ्रेड नोबेल (1867)</strong> — मुख्य घटक: <strong>नाइट्रोग्लिसरीन</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: अश्रु गैस (Tear Gas) और हँसाने वाली गैस (Laughing Gas) के नाम क्या हैं?</summary><div class="quiz-ans">अश्रु गैस: <strong>क्लोरोपिक्रिन</strong> | हँसाने वाली गैस: <strong>नाइट्रस ऑक्साइड (N₂O)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: सबसे अधिक ऊष्मीय मान (Calorific Value) वाला ईंधन कौन-सा है?</summary><div class="quiz-ans"><strong>हाइड्रोजन (H₂ — 1,50,000 kJ/kg)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: हृदय रोगियों को रक्त का थक्का जमने से रोकने के लिए कौन-सी पीड़ाहारी दवा दी जाती है?</summary><div class="quiz-ans"><strong>एस्पिरिन (एसिटिल सैलिसिलिक अम्ल)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: फोटोग्राफी में 'फिक्सर' के रूप में किस रसायन का उपयोग होता है?</summary><div class="quiz-ans"><strong>सोडियम थायोसल्फेट (हाइपो, Na₂S₂O₃·5H₂O)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: बारूद (Gun Powder) किन तीन पदार्थों का मिश्रण होता है?</summary><div class="quiz-ans"><strong>पोटैशियम नाइट्रेट (KNO₃ / शोरा) + चारकोल (कार्बन) + सल्फर (गंधक)</strong>।</div></details>
+</div>
+
+</body>
+</html>
