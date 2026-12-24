@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 15: जैव-अणु (Biomolecules) — कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन व DNA/RNA</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 80px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 55%, #064e3b 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS Tabs */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 36px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.84;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 8px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 3px 0;
+  }
+
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p, .trick-banner li { font-size: 14.2px; color: #e0e7ff; line-height: 1.8; }
+  .trick-banner ul { padding-left: 20px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">MEGA DEEP-DIVE VISUAL EDITION • CHAPTER 15</span>
+  <h1>अध्याय 15: जैव-अणु (Biomolecules) — कार्बोहाइड्रेट, प्रोटीन, वसा, विटामिन व DNA/RNA</h1>
+  <p>5 व्याख्यात्मक विज़ुअल SVG चित्र + रसायन व जीवविज्ञान के संयुक्त 360° महा-नोट्स, सभी विटामिन व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="bio-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="bio-tab" id="t2" class="tab-radio">
+  <input type="radio" name="bio-tab" id="t3" class="tab-radio">
+  <input type="radio" name="bio-tab" id="t4" class="tab-radio">
+  <input type="radio" name="bio-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. कार्बोहाइड्रेट वर्गीकरण</label>
+    <label for="t2" class="tab-label">2. प्रोटीन व पेप्टाइड बंध</label>
+    <label for="t3" class="tab-label">3. विटामिन (जल बनाम वसा)</label>
+    <label for="t4" class="tab-label">4. DNA बनाम RNA संरचना</label>
+    <label for="t5" class="tab-label">5. वसा (Lipids) व ऊर्जा मान</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Carbohydrates Classification & Glycosidic Bond -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. कार्बोहाइड्रेट (Carbohydrates) — मोनो, डाई व पॉलीसैकेराइड</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">तत्व अनुपात C : H : O = 1 : 2 : 1 | दो शर्करा इकाइयाँ 'ग्लाइकोसिडिक बंध (Glycosidic Bond)' से जुड़ती हैं</text>
+
+        <!-- मोनोसैकेराइड -->
+        <rect x="40" y="82" width="320" height="320" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="200" y="112" text-anchor="middle" class="svg-label">1. मोनोसैकेराइड (1 इकाई)</text>
+        <text x="200" y="132" text-anchor="middle" class="svg-note">सूत्र: C₆H₁₂O₆ (सबसे सरल, जल में घुलनशील)</text>
+        <!-- षट्कोण (ग्लूकोज़) -->
+        <polygon points="200,152 238,174 238,218 200,240 162,218 162,174" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="200" y="201" text-anchor="middle" class="svg-label">ग्लूकोज़</text>
+        <text x="200" y="274" text-anchor="middle" class="svg-sub">• <strong>ग्लूकोज़:</strong> रक्त शर्करा (त्वरित ऊर्जा)</text>
+        <text x="200" y="300" text-anchor="middle" class="svg-sub">• <strong>फ्रक्टोज़:</strong> फल शर्करा (<strong>सबसे मीठी प्राकृतिक!</strong>)</text>
+        <text x="200" y="326" text-anchor="middle" class="svg-sub">• <strong>गैलेक्टोज़:</strong> मस्तिष्क शर्करा</text>
+        <text x="200" y="366" text-anchor="middle" class="svg-note">इनका और जल-अपघटन नहीं होता</text>
+
+        <!-- डाईसैकेराइड -->
+        <rect x="390" y="82" width="320" height="320" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="112" text-anchor="middle" class="svg-label">2. डाईसैकेराइड (2 इकाइयाँ)</text>
+        <text x="550" y="132" text-anchor="middle" class="svg-note">सूत्र: C₁₂H₂₂O₁₁ (ग्लाइकोसिडिक बंध)</text>
+        <!-- 2 जुड़े षट्कोण -->
+        <polygon points="485,160 515,178 515,212 485,230 455,212 455,178" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
+        <line x1="515" y1="195" x2="585" y2="195" stroke="#dc2626" stroke-width="4"/>
+        <text x="550" y="186" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="11">—O—</text>
+        <polygon points="615,160 645,178 645,212 615,230 585,212 585,178" fill="#86efac" stroke="#15803d" stroke-width="2.5"/>
+        <text x="550" y="274" text-anchor="middle" class="svg-sub">• <strong>सुक्रोज़ (चीनी):</strong> ग्लूकोज़ + फ्रक्टोज़</text>
+        <text x="550" y="300" text-anchor="middle" class="svg-sub">• <strong>माल्टोज़ (अनाज):</strong> ग्लूकोज़ + ग्लूकोज़</text>
+        <text x="550" y="326" text-anchor="middle" class="svg-sub">• <strong>लैक्टोज़ (दूध):</strong> ग्लूकोज़ + गैलेक्टोज़</text>
+        <text x="550" y="366" text-anchor="middle" class="svg-note">सुक्रोज़ 'अनअपचायक शर्करा (Non-Reducing)' है!</text>
+
+        <!-- पॉलीसैकेराइड -->
+        <rect x="740" y="82" width="320" height="320" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="900" y="112" text-anchor="middle" class="svg-label">3. पॉलीसैकेराइड (हज़ारों इकाइयाँ)</text>
+        <text x="900" y="132" text-anchor="middle" class="svg-note">सूत्र: (C₆H₁₀O₅)ₙ (स्वादहीन, अघुलनशील)</text>
+        <!-- लंबी चेन -->
+        <g fill="#facc15" stroke="#a16207" stroke-width="2">
+          <circle cx="805" cy="195" r="18"/><circle cx="852" cy="195" r="18"/><circle cx="899" cy="195" r="18"/>
+          <circle cx="946" cy="195" r="18"/><circle cx="993" cy="195" r="18"/>
+        </g>
+        <text x="900" y="274" text-anchor="middle" class="svg-sub">• <strong>स्टार्च:</strong> पौधों का संचित भोजन (आलू, चावल)</text>
+        <text x="900" y="300" text-anchor="middle" class="svg-sub">• <strong>ग्लाइकोजन:</strong> जंतुओं का संचित भोजन (यकृत)</text>
+        <text x="900" y="326" text-anchor="middle" class="svg-sub">• <strong>सेलुलोज़:</strong> पादप कोशिका भित्ति (पृथ्वी पर सर्वाधिक)</text>
+        <text x="900" y="366" text-anchor="middle" class="svg-note">काइटिन: कवकों की भित्ति व कीटों का बाह्य कंकाल</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Protein Structure & Peptide Bond -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. प्रोटीन (Proteins) — अमीनो अम्ल, पेप्टाइड बंध व 4 संरचनात्मक स्तर</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">प्रोटीन अमीनो अम्लों के बहुलक हैं; कुल 20 मुख्य अमीनो अम्ल (10 आवश्यक + 10 अनावश्यक) होते हैं</text>
+
+        <!-- पेप्टाइड बंध निर्माण -->
+        <rect x="45" y="78" width="1010" height="125" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="550" y="106" text-anchor="middle" class="svg-label">पेप्टाइड बंध (Peptide Bond: —CO—NH—) का निर्माण (जल का 1 अणु बाहर निकलता है)</text>
+        <rect x="85" y="125" width="215" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="192" y="157" text-anchor="middle" class="svg-label">H₂N—CH(R₁)—COOH</text>
+        <text x="330" y="158" text-anchor="middle" font-weight="900" font-size="20">+</text>
+        <rect x="360" y="125" width="215" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="467" y="157" text-anchor="middle" class="svg-label">H₂N—CH(R₂)—COOH</text>
+        <text x="615" y="158" text-anchor="middle" fill="#dc2626" font-weight="900" font-size="16">−H₂O →</text>
+        <rect x="665" y="125" width="355" height="54" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="842" y="157" text-anchor="middle" class="svg-label">H₂N—CH(R₁)—[CO—NH]—CH(R₂)—COOH</text>
+
+        <!-- 4 संरचनाएँ -->
+        <rect x="45" y="226" width="235" height="178" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="162" y="254" text-anchor="middle" class="svg-label">1. प्राथमिक (Primary 1°)</text>
+        <line x1="80" y1="305" x2="245" y2="305" stroke="#15803d" stroke-width="4"/>
+        <circle cx="95" cy="305" r="8" fill="#2563eb"/><circle cx="140" cy="305" r="8" fill="#dc2626"/>
+        <circle cx="185" cy="305" r="8" fill="#ca8a04"/><circle cx="230" cy="305" r="8" fill="#16a34a"/>
+        <text x="162" y="352" text-anchor="middle" class="svg-sub">अमीनो अम्लों का सीधा क्रम</text>
+        <text x="162" y="376" text-anchor="middle" class="svg-note">विकृतीकरण में भी नहीं टूटती!</text>
+
+        <rect x="303" y="226" width="235" height="178" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="420" y="254" text-anchor="middle" class="svg-label">2. द्वितीयक (Secondary 2°)</text>
+        <path d="M350,305 Q370,275 390,305 T430,305 T470,305 T495,305" fill="none" stroke="#ca8a04" stroke-width="4"/>
+        <text x="420" y="352" text-anchor="middle" class="svg-sub">α-हेलिक्स व β-प्लीटेड शीट</text>
+        <text x="420" y="376" text-anchor="middle" class="svg-note">हाइड्रोजन बंध द्वारा स्थायी</text>
+
+        <rect x="562" y="226" width="235" height="178" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
+        <text x="680" y="254" text-anchor="middle" class="svg-label">3. तृतीयक (Tertiary 3°)</text>
+        <circle cx="680" cy="305" r="28" fill="#e9d5ff" stroke="#7e22ce" stroke-width="3" stroke-dasharray="6 3"/>
+        <text x="680" y="352" text-anchor="middle" class="svg-sub">3D मुड़ी हुई गोल संरचना</text>
+        <text x="680" y="376" text-anchor="middle" class="svg-note">सभी एंजाइम इसी रूप में सक्रिय</text>
+
+        <rect x="820" y="226" width="235" height="178" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="937" y="254" text-anchor="middle" class="svg-label">4. चतुष्क (Quaternary 4°)</text>
+        <circle cx="922" cy="296" r="15" fill="#ef4444"/><circle cx="952" cy="296" r="15" fill="#2563eb"/>
+        <circle cx="922" cy="322" r="15" fill="#2563eb"/><circle cx="952" cy="322" r="15" fill="#ef4444"/>
+        <text x="937" y="358" text-anchor="middle" class="svg-sub">कई पॉलीपेप्टाइड उप-इकाइयाँ</text>
+        <text x="937" y="380" text-anchor="middle" class="svg-note">उदाहरण: हीमोग्लोबिन (4 शृंखला)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Vitamins (Fat vs Water Soluble) -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. विटामिन (Vitamins — खोज: कैसिमिर फंक, 1912) का वर्गीकरण</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">विटामिन शरीर को ऊर्जा (0 कैलोरी) नहीं देते, बल्कि उपापचय (Metabolism) व रोगों से रक्षा करते हैं</text>
+
+        <!-- वसा में घुलनशील (A, D, E, K) -->
+        <rect x="45" y="82" width="490" height="320" rx="16" fill="#fefce8" stroke="#ca8a04" stroke-width="3"/>
+        <text x="290" y="114" text-anchor="middle" class="svg-label">वसा में घुलनशील विटामिन (ट्रिक: "कीड़ा / KEDA")</text>
+        <text x="290" y="136" text-anchor="middle" class="svg-note">यकृत (Liver) व वसा ऊतक में लंबे समय तक संचित रहते हैं</text>
+
+        <circle cx="145" cy="220" r="40" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/><text x="145" y="226" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">A</text>
+        <circle cx="242" cy="220" r="40" fill="#eab308" stroke="#854d0e" stroke-width="2.5"/><text x="242" y="226" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">D</text>
+        <circle cx="338" cy="220" r="40" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><text x="338" y="226" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">E</text>
+        <circle cx="435" cy="220" r="40" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><text x="435" y="226" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">K</text>
+
+        <text x="290" y="302" text-anchor="middle" class="svg-sub">• A (रेटिनॉल — रतौंधी) | D (कैल्सीफेरॉल — रिकेट्स)</text>
+        <text x="290" y="330" text-anchor="middle" class="svg-sub">• E (टोकोफेरॉल — सौंदर्य विटामिन, जनन क्षमता)</text>
+        <text x="290" y="358" text-anchor="middle" class="svg-sub">• K (फिलोक्विनोन — रक्त का थक्का जमाना)</text>
+
+        <!-- जल में घुलनशील (B, C) -->
+        <rect x="565" y="82" width="490" height="320" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
+        <text x="810" y="114" text-anchor="middle" class="svg-label">जल में घुलनशील विटामिन (केवल B व C)</text>
+        <text x="810" y="136" text-anchor="middle" class="svg-note">शरीर में संचित नहीं होते — मूत्र (Urine) के साथ बाहर निकल जाते हैं</text>
+
+        <circle cx="730" cy="220" r="52" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/><text x="730" y="228" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">B-कॉम्प्लेक्स</text>
+        <circle cx="890" cy="220" r="52" fill="#06b6d4" stroke="#155e75" stroke-width="3"/><text x="890" y="228" text-anchor="middle" fill="#fff" font-weight="900" font-size="24">C</text>
+
+        <text x="810" y="302" text-anchor="middle" class="svg-sub">• इसलिए इन्हें भोजन में प्रतिदिन लेना आवश्यक है!</text>
+        <text x="810" y="330" text-anchor="middle" class="svg-sub">• अपवाद: केवल विटामिन B₁₂ (कोबाल्ट युक्त) यकृत में संचित होता है</text>
+        <text x="810" y="358" text-anchor="middle" class="svg-note">• सब्जियाँ छीलकर धोने या गर्म करने पर विटामिन C नष्ट हो जाता है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: DNA vs RNA Double Helix Visual -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. न्यूक्लिक अम्ल: DNA (द्विकुंडलित) बनाम RNA (एकल रज्जुक)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">DNA का डबल-हेलिक्स मॉडल: वाटसन व क्रिक (1953) | न्यूक्लियोटाइड = शर्करा + फॉस्फेट + नाइट्रोजन क्षार</text>
+
+        <!-- DNA बॉक्स -->
+        <rect x="45" y="80" width="490" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="108" text-anchor="middle" class="svg-label">DNA (डीऑक्सीराइबोन्यूक्लिक अम्ल)</text>
+        <!-- डबल हेलिक्स -->
+        <path d="M120,145 Q170,185 120,225 T120,305 T120,375" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+        <path d="M180,145 Q130,185 180,225 T180,305 T180,375" fill="none" stroke="#dc2626" stroke-width="5"/>
+        <line x1="125" y1="165" x2="175" y2="165" stroke="#16a34a" stroke-width="3"/>
+        <line x1="125" y1="245" x2="175" y2="245" stroke="#ca8a04" stroke-width="3"/>
+        <line x1="125" y1="325" x2="175" y2="325" stroke="#16a34a" stroke-width="3"/>
+        <!-- DNA तथ्य -->
+        <text x="365" y="162" text-anchor="middle" class="svg-label">द्विकुंडलित (Double Helix)</text>
+        <text x="365" y="196" text-anchor="middle" class="svg-sub">• शर्करा: डीऑक्सीराइबोज़</text>
+        <text x="365" y="226" text-anchor="middle" class="svg-note">• क्षार युग्मन (H-बंध द्वारा):</text>
+        <text x="365" y="254" text-anchor="middle" class="svg-label">A = T (2 H-बंध)  |  G ≡ C (3 H-बंध)</text>
+        <text x="365" y="294" text-anchor="middle" class="svg-sub">• कार्य: आनुवंशिक सूचना का संवाहक</text>
+        <text x="365" y="326" text-anchor="middle" class="svg-sub">• स्थान: केंद्रक, माइटोकॉन्ड्रिया, क्लोरोप्लास्ट</text>
+
+        <!-- RNA बॉक्स -->
+        <rect x="565" y="80" width="490" height="325" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="810" y="108" text-anchor="middle" class="svg-label">RNA (राइबोन्यूक्लिक अम्ल)</text>
+        <!-- सिंगल स्ट्रैंड -->
+        <path d="M660,145 Q710,185 660,225 T660,305 T660,375" fill="none" stroke="#9333ea" stroke-width="5"/>
+        <line x1="660" y1="165" x2="695" y2="165" stroke="#ea580c" stroke-width="3"/>
+        <line x1="660" y1="245" x2="695" y2="245" stroke="#16a34a" stroke-width="3"/>
+        <line x1="660" y1="325" x2="695" y2="325" stroke="#2563eb" stroke-width="3"/>
+        <!-- RNA तथ्य -->
+        <text x="885" y="162" text-anchor="middle" class="svg-label">एकल रज्जुक (Single Strand)</text>
+        <text x="885" y="196" text-anchor="middle" class="svg-sub">• शर्करा: राइबोज़</text>
+        <text x="885" y="226" text-anchor="middle" class="svg-note">• थायमीन (T) की जगह यूरेसिल (U)!</text>
+        <text x="885" y="254" text-anchor="middle" class="svg-label">क्षार: A, U, G, C</text>
+        <text x="885" y="294" text-anchor="middle" class="svg-sub">• कार्य: प्रोटीन संश्लेषण (mRNA, tRNA, rRNA)</text>
+        <text x="885" y="326" text-anchor="middle" class="svg-sub">• कुछ वायरस (HIV, कोरोना) में आनुवंशिक पदार्थ</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Lipids & Energy Comparison Bar -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. जैव-अणुओं का ऊर्जा मान (Energy Value per Gram) व वसा (Lipids)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">प्रति ग्राम सर्वाधिक ऊर्जा 'वसा (Fat — 9 kcal/g)' देती है, पर सबसे तेज़ (त्वरित) ऊर्जा 'कार्बोहाइड्रेट' देता है</text>
+
+        <!-- बार ग्राफ़ -->
+        <text x="220" y="124" text-anchor="end" class="svg-label">वसा (Fat / Lipids)</text>
+        <rect x="240" y="102" width="680" height="36" rx="8" fill="#f59e0b"/>
+        <text x="935" y="126" class="svg-label">9.0 – 9.3 kcal/g (सर्वाधिक!)</text>
+
+        <text x="220" y="186" text-anchor="end" class="svg-label">कार्बोहाइड्रेट</text>
+        <rect x="240" y="164" width="320" height="36" rx="8" fill="#2563eb"/>
+        <text x="575" y="188" class="svg-label">4.0 – 4.2 kcal/g (त्वरित ऊर्जा)</text>
+
+        <text x="220" y="248" text-anchor="end" class="svg-label">प्रोटीन (Protein)</text>
+        <rect x="240" y="226" width="320" height="36" rx="8" fill="#16a34a"/>
+        <text x="575" y="250" class="svg-label">4.0 – 4.2 kcal/g (शरीर निर्माण)</text>
+
+        <text x="220" y="310" text-anchor="end" class="svg-label">विटामिन, खनिज व जल</text>
+        <rect x="240" y="288" width="16" height="36" rx="4" fill="#94a3b8"/>
+        <text x="272" y="312" class="svg-label">0 kcal/g (शून्य ऊर्जा — केवल सुरक्षा व नियंत्रण)</text>
+
+        <rect x="55" y="348" width="990" height="62" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="550" y="376" text-anchor="middle" class="svg-label">वसा के प्रकार: संतृप्त (घी, मक्खन — ठोस) | असंतृप्त (सरसों/जैतून तेल — द्रव, हृदय हेतु बेहतर)</text>
+        <text x="550" y="398" text-anchor="middle" class="svg-note">HDL = 'अच्छा कोलेस्ट्रॉल' (हृदय रक्षक)  |  LDL = 'खराब कोलेस्ट्रॉल' (धमनियों में जमता है)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. कार्बोहाइड्रेट (Carbohydrates)</h2>
+      <p>खिलाड़ी तुरंत ऊर्जा पाने के लिए <strong>ग्लूकोज़</strong> लेते हैं क्योंकि इसे पचाने की ज़रूरत नहीं होती और यह सीधे रक्त में मिलकर ATP ऊर्जा देता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. प्रोटीन व पेप्टाइड बंध</h2>
+      <p><strong>प्रोटीन का विकृतीकरण (Denaturation):</strong> गर्म करने या pH बदलने पर प्रोटीन की 2° व 3° संरचना टूट जाती है (1° नहीं टूटती) — जैसे <strong>अंडे का उबलकर ठोस होना</strong> और <strong>दूध से दही/पनीर बनना</strong>।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. विटामिन (Vitamins)</h2>
+      <p><strong>विटामिन D</strong> को 'सनशाइन विटामिन' (हार्मोन जैसा विटामिन) कहते हैं क्योंकि सूर्य के प्रकाश में हमारी त्वचा स्वयं इसका निर्माण करती है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. न्यूक्लिक अम्ल (DNA व RNA)</h2>
+      <p><strong>चारगाफ का नियम:</strong> DNA में हमेशा <strong>एडेनीन (A) = थायमीन (T)</strong> और <strong>ग्वानीन (G) = साइटोसीन (C)</strong> की मात्रा बराबर होती है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. वसा (Lipids) व ऊर्जा मान</h2>
+      <p>रासायनिक रूप से वसा व तेल <strong>ग्लिसरॉल और उच्च वसीय अम्लों के एस्टर (ट्राइग्लिसराइड)</strong> होते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- MEGA DEEP-DIVE NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: CARBOHYDRATES DEEP DIVE -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>कार्बोहाइड्रेट (Carbohydrates) — परीक्षण, अपचायक शर्करा व विशेष तथ्य</h2></div>
+  <div class="deep-box">
+    <h3>कार्बोहाइड्रेट से जुड़े सबसे ज़्यादा पूछे जाने वाले बिंदु:</h3>
+    <ul>
+      <li><strong>रासायनिक परिभाषा:</strong> ये पॉलीहाइड्रॉक्सी ऐल्डिहाइड (जैसे ग्लूकोज़) या पॉलीहाइड्रॉक्सी कीटोन (जैसे फ्रक्टोज़) होते हैं।</li>
+      <li><strong>अपचायक बनाम अनअपचायक शर्करा (Reducing vs Non-Reducing Sugars):</strong> वे शर्कराएँ जो फेहलिंग विलयन व टॉलेन अभिकर्मक को अपचयित कर देती हैं (सभी मोनोसैकेराइड + माल्टोज़, लैक्टोज़) अपचायक कहलाती हैं। <strong>सुक्रोज़ (गन्ने की चीनी) एकमात्र प्रमुख अनअपचायक डाईसैकेराइड है!</strong></li>
+      <li><strong>स्टार्च (मंड) का परीक्षण:</strong> आलू या चावल पर <strong>आयोडीन विलयन</strong> डालने पर उसका रंग <strong>गहरा नीला-काला (Blue-Black)</strong> हो जाता है।</li>
+      <li><strong>इनवर्ट शुगर (प्रतीप शर्करा):</strong> सुक्रोज़ के जल-अपघटन से प्राप्त ग्लूकोज़ व फ्रक्टोज़ का सममोलर मिश्रण (शहद में मुख्यतः फ्रक्टोज़ व ग्लूकोज़ होता है)।</li>
+      <li><strong>सेलुलोज़ का पाचन:</strong> मनुष्य की आंत में <em>सेल्युलेज़</em> एंजाइम नहीं होता, इसलिए हम सेलुलोज़ (घास/कागज़) नहीं पचा सकते, पर गाय-भैंस व दीमक पचा लेते हैं।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 2: PROTEINS & ENZYMES DEEP DIVE -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>प्रोटीन (Proteins), ज़्विटर आयन व प्रमुख प्रोटीनों की तालिका</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">उभयधर्मी आयन</span>
+      <h3>ज़्विटर आयन (Zwitter Ion)</h3>
+      <p>जलीय विलयन में अमीनो अम्ल के अंदर <strong>+NH₃</strong> और <strong>−COO⁻</strong> दोनों आवेश एक साथ रहते हैं। इस द्विध्रुवीय आयन को ज़्विटर आयन कहते हैं।</p>
+    </div>
+    <div class="f-card c-green">
+      <span class="tag">रेशेदार बनाम गोलिकाकार</span>
+      <h3>प्रोटीन के 2 संरचनात्मक प्रकार</h3>
+      <ul>
+        <li><strong>रेशेदार (Fibrous — जल में अघुलनशील):</strong> केराटिन (बाल, नाखून), मायोसिन (मांसपेशी), कोलेजन।</li>
+        <li><strong>गोलिकाकार (Globular — जल में घुलनशील):</strong> इंसुलिन, ऐल्बुमिन, हीमोग्लोबिन।</li>
+      </ul>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">प्रोटीन की कमी से रोग</span>
+      <h3>क्वाशियोरकोर व मरास्मस</h3>
+      <p>बच्चों में केवल प्रोटीन की कमी से <strong>क्वाशियोरकोर</strong> (पेट फूलना) और प्रोटीन + कैलोरी दोनों की कमी से <strong>मरास्मस</strong> (अत्यधिक दुबलापन) होता है।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">जैव-उत्प्रेरक</span>
+      <h3>एंजाइम (Enzymes)</h3>
+      <p><strong>सभी एंजाइम प्रोटीन होते हैं</strong> (अपवाद: राइबोज़ाइम जो RNA है), लेकिन सभी प्रोटीन एंजाइम नहीं होते। प्रोटीन की पहचान <strong>बाययूरेट परीक्षण (बैंगनी रंग)</strong> से होती है।</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>प्रमुख प्रोटीन</th><th>कहाँ पाया जाता है?</th><th>मुख्य कार्य / विशेषता</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>कोलेजन (Collagen)</strong></td><td>त्वचा, हड्डी, उपास्थि</td><td><strong>मानव शरीर में सर्वाधिक मात्रा में पाया जाने वाला प्रोटीन</strong>।</td></tr>
+      <tr><td><strong>केराटिन (Keratin)</strong></td><td>बाल, नाखून, सींग, खुर</td><td>कठोर व जलरोधी रेशेदार प्रोटीन।</td></tr>
+      <tr><td><strong>केसीन (Casein)</strong></td><td>दूध (Milk)</td><td>दूध का सफ़ेद रंग केसीन के कारण (पीला रंग <strong>कैरोटीन</strong> से)।</td></tr>
+      <tr><td><strong>ग्लूटेन (Gluten)</strong></td><td>गेहूँ (Wheat)</td><td>आटे को लचीला व रोटी को मुलायम बनाता है।</td></tr>
+      <tr><td><strong>एक्टिन व मायोसिन</strong></td><td>मांसपेशियाँ (Muscles)</td><td>मांसपेशियों के संकुचन व गति में सहायक।</td></tr>
+      <tr><td><strong>फाइब्रिनोजन व प्रोथ्रॉम्बिन</strong></td><td>रक्त प्लाज़्मा</td><td>चोट लगने पर रक्त का थक्का जमाने में सहायक।</td></tr>
+      <tr><td><strong>हीमोग्लोबिन (Hb)</strong></td><td>लाल रक्त कणिका (RBC)</td><td>लौह (Fe²⁺) युक्त प्रोटीन — ऑक्सीजन का परिवहन।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: ALL VITAMINS MASTER TABLE -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>सभी विटामिनों की संपूर्ण महा-तालिका (रासायनिक नाम, रोग व स्रोत)</h2></div>
+  <div class="trick-banner">
+    <span class="b-title">देसी ट्रिक — विटामिन A, B, C, D, E, K के रासायनिक नाम: "रथ एक टॉफी"</span>
+    <p><strong>र</strong> (रेटिनॉल — A) | <strong>थ</strong> (थायमीन — B₁) | <strong>ए</strong> (एस्कॉर्बिक अम्ल — C) | <strong>क</strong> (कैल्सीफेरॉल — D) | <strong>टॉ</strong> (टोकोफेरॉल — E) | <strong>फी</strong> (फिलोक्विनोन — K)</p>
+  </div>
+  <table>
+    <thead>
+      <tr><th>विटामिन</th><th>रासायनिक नाम</th><th>कमी से होने वाला रोग</th><th>प्रमुख स्रोत व विशेष तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>विटामिन A</strong></td><td>रेटिनॉल (Retinol)</td><td>रतौंधी (Night Blindness), ज़ीरोफ्थैल्मिया</td><td>गाजर, आम, पपीता, गोल्डन राइस (संक्रमण-रोधी विटामिन)।</td></tr>
+      <tr><td><strong>विटामिन B₁</strong></td><td>थायमीन (Thiamine)</td><td>बेरी-बेरी (Beri-Beri)</td><td>अनाज के छिलके (पॉलिश चावल में नष्ट हो जाता है!)।</td></tr>
+      <tr><td><strong>विटामिन B₂</strong></td><td>राइबोफ्लेविन</td><td>होंठ व जीभ फटना (किलोसिस)</td><td>दूध, अंडा, हरी सब्ज़ियाँ।</td></tr>
+      <tr><td><strong>विटामिन B₃</strong></td><td>नियासिन (निकोटिनिक अम्ल)</td><td>पेलाग्रा (4-D सिंड्रोम)</td><td>मूँगफली, मांस, टमाटर।</td></tr>
+      <tr><td><strong>विटामिन B₅</strong></td><td>पैंटोथेनिक अम्ल</td><td>बाल सफ़ेद होना, पैरों में जलन</td><td>अनाज, दूध, मशरूम।</td></tr>
+      <tr><td><strong>विटामिन B₆</strong></td><td>पाइरिडॉक्सिन</td><td>एनीमिया, त्वचा रोग</td><td>यकृत, अनाज (स्वप्न याद रखने में सहायक)।</td></tr>
+      <tr><td><strong>विटामिन B₇ (H)</strong></td><td>बायोटिन (Biotin)</td><td>बालों का झड़ना, चर्म रोग</td><td>अंडा, दूध, मेवे।</td></tr>
+      <tr><td><strong>विटामिन B₉</strong></td><td>फोलिक अम्ल (Folic Acid)</td><td>मेगालोब्लास्टिक एनीमिया</td><td>पालक, हरी पत्तेदार सब्ज़ियाँ (गर्भावस्था में अत्यंत आवश्यक)।</td></tr>
+      <tr><td><strong>विटामिन B₁₂</strong></td><td><strong>सायनोकोबालामीन</strong></td><td>परनिशियस एनीमिया (घातक रक्ताल्पता)</td><td>इसमें <strong>कोबाल्ट (Co) धातु</strong> होती है! (मांस, दूध, दही)।</td></tr>
+      <tr><td><strong>विटामिन C</strong></td><td>एस्कॉर्बिक अम्ल</td><td>स्कर्वी (मसूड़ों से खून आना)</td><td><strong>आँवला (सर्वाधिक!)</strong>, नींबू, संतरा (घाव भरने में सहायक)।</td></tr>
+      <tr><td><strong>विटामिन D</strong></td><td>कैल्सीफेरॉल</td><td>रिकेट्स (बच्चे) / ऑस्टियोमलेशिया (वयस्क)</td><td>सूर्य का प्रकाश, मछली का तेल (कॉड लिवर ऑयल)।</td></tr>
+      <tr><td><strong>विटामिन E</strong></td><td>टोकोफेरॉल</td><td>जनन क्षमता में कमी (नपुंसकता)</td><td>अंकुरित गेहूँ, बादाम (<strong>ब्यूटी विटामिन</strong> / एंटीऑक्सीडेंट)।</td></tr>
+      <tr><td><strong>विटामिन K</strong></td><td>फिलोक्विनोन</td><td>रक्त का थक्का न जमना (अधिक रक्तस्राव)</td><td>हरी सब्ज़ियाँ, टमाटर (हमारी बड़ी आँत के जीवाणु भी बनाते हैं)।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 4: NUCLEIC ACIDS (DNA & RNA) -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>न्यूक्लिक अम्ल (DNA व RNA) — न्यूक्लियोसाइड बनाम न्यूक्लियोटाइड</h2></div>
+  <div class="deep-box">
+    <ul>
+      <li><strong>खोज:</strong> न्यूक्लिक अम्ल की खोज <strong>फ्रेडरिक मिशर (1869)</strong> ने मवाद कोशिकाओं के केंद्रक से की थी।</li>
+      <li><strong>न्यूक्लियोसाइड (Nucleoside):</strong> पेंटोज़ शर्करा + नाइट्रोजन क्षार।</li>
+      <li><strong>न्यूक्लियोटाइड (Nucleotide):</strong> पेंटोज़ शर्करा + नाइट्रोजन क्षार + <strong>फॉस्फेट समूह</strong> (न्यूक्लिक अम्ल की मूल इकाई)।</li>
+      <li><strong>नाइट्रोजन क्षार के 2 वर्ग:</strong> <strong>प्यूरीन (Purines — बड़ी वलय):</strong> एडेनीन (A) व ग्वानीन (G) | <strong>पिरिमिडीन (Pyrimidines — छोटी वलय):</strong> साइटोसीन (C), थायमीन (T — केवल DNA में), यूरेसिल (U — केवल RNA में)।</li>
+      <li><strong>सेंट्रल डोग्मा (Central Dogma):</strong> DNA —(अनुलेखन / Transcription)→ mRNA —(अनुवाद / Translation)→ <strong>प्रोटीन</strong>।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5: EXAM TRAPS -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>सबसे मीठी प्राकृतिक शर्करा:</strong> <strong>फ्रक्टोज़ (Fructose)</strong> (जबकि कृत्रिम में ऐलिटेम/सैकरीन)।</li>
+      <li><strong>कौन-सा विटामिन कोबाल्ट (Co) रखता है?</strong> <strong>विटामिन B₁₂ (सायनोकोबालामीन)</strong>।</li>
+      <li><strong>पॉलिश किए हुए चावल</strong> अधिक खाने से <strong>विटामिन B₁ (थायमीन)</strong> की कमी होकर <strong>बेरी-बेरी</strong> रोग होता है।</li>
+      <li><strong>गोल्डन राइस (सुनहरा चावल):</strong> इसमें <strong>विटामिन A (बीटा-कैरोटीन)</strong> प्रचुर मात्रा में होता है।</li>
+      <li><strong>दूध में कौन-सा विटामिन नहीं होता?</strong> <strong>विटामिन C</strong> (और आयरन भी नगण्य होता है)।</li>
+      <li><strong>प्रोटीन के विकृतीकरण (अंडा उबलने) पर:</strong> प्रोटीन की 2° व 3° संरचना नष्ट होती है, लेकिन <strong>प्राथमिक (1°) संरचना अपरिवर्तित</strong> रहती है!</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: प्रकृति में पाई जाने वाली सबसे मीठी प्राकृतिक शर्करा (Sugar) कौन-सी है?</summary><div class="quiz-ans"><strong>फ्रक्टोज़ (Fructose)</strong> — फल शर्करा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: किस विटामिन में कोबाल्ट (Cobalt) धातु पाई जाती है?</summary><div class="quiz-ans"><strong>विटामिन B₁₂ (सायनोकोबालामीन)</strong> में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: दूध में कौन-सी शर्करा और कौन-सा प्रोटीन पाया जाता है?</summary><div class="quiz-ans">शर्करा: <strong>लैक्टोज़ (Lactose)</strong> | प्रोटीन: <strong>केसीन (Casein)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: प्रोटीन के अमीनो अम्ल आपस में किस रासायनिक बंध से जुड़े होते हैं?</summary><div class="quiz-ans"><strong>पेप्टाइड बंध (Peptide Bond: —CO—NH—)</strong> से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: मानव शरीर में सर्वाधिक मात्रा में पाया जाने वाला प्रोटीन कौन-सा है?</summary><div class="quiz-ans"><strong>कोलेजन (Collagen)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: कौन-से विटामिन जल में घुलनशील हैं और कौन-से वसा में?</summary><div class="quiz-ans">जल में: <strong>B और C</strong> | वसा में: <strong>A, D, E, K</strong> (ट्रिक: कीड़ा)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: रक्त का थक्का जमाने में कौन-सा विटामिन सहायक होता है?</summary><div class="quiz-ans"><strong>विटामिन K (फिलोक्विनोन)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: DNA में थायमीन (T) की जगह RNA में कौन-सा नाइट्रोजन क्षार होता है?</summary><div class="quiz-ans"><strong>यूरेसिल (Uracil, U)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: प्रति ग्राम सर्वाधिक ऊर्जा (9 kcal/g) किस जैव-अणु से प्राप्त होती है?</summary><div class="quiz-ans"><strong>वसा (Fat / Lipids)</strong> से (जबकि त्वरित ऊर्जा कार्बोहाइड्रेट से)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: 'गोल्डन राइस (Golden Rice)' किस विटामिन का प्रचुर स्रोत है?</summary><div class="quiz-ans"><strong>विटामिन A</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: आलू पर आयोडीन की बूँद डालने पर स्टार्च की उपस्थिति में कौन-सा रंग आता है?</summary><div class="quiz-ans"><strong>गहरा नीला-काला (Blue-Black)</strong> रंग।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: किस विटामिन को 'ब्यूटी विटामिन (सौंदर्य विटामिन)' कहा जाता है?</summary><div class="quiz-ans"><strong>विटामिन E (टोकोफेरॉल)</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: पॉलिश किए हुए चावल अधिक खाने से किस विटामिन की कमी हो जाती है?</summary><div class="quiz-ans"><strong>विटामिन B₁ (थायमीन)</strong> की — जिससे बेरी-बेरी रोग होता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: DNA का द्विकुंडलित (Double Helix) मॉडल किसने प्रस्तुत किया था?</summary><div class="quiz-ans"><strong>जेम्स वाटसन और फ्रांसिस क्रिक (1953)</strong> ने।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: जंतुओं के यकृत (Liver) व मांसपेशियों में अतिरिक्त ग्लूकोज़ किस रूप में संचित होता है?</summary><div class="quiz-ans"><strong>ग्लाइकोजन (Glycogen)</strong> के रूप में।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: अंडे को उबालने पर प्रोटीन की कौन-सी संरचना नष्ट नहीं होती?</summary><div class="quiz-ans"><strong>प्राथमिक संरचना (Primary 1° Structure)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: विटामिन C का सबसे समृद्ध प्राकृतिक स्रोत कौन-सा फल है?</summary><div class="quiz-ans"><strong>आँवला (Indian Gooseberry)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: कौन-सा डाईसैकेराइड एक 'अनअपचायक शर्करा (Non-Reducing Sugar)' है?</summary><div class="quiz-ans"><strong>सुक्रोज़ (Sucrose)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: DNA में एडेनीन (A) व थायमीन (T) के बीच और ग्वानीन (G) व साइटोसीन (C) के बीच कितने H-बंध होते हैं?</summary><div class="quiz-ans">A=T के बीच <strong>2 हाइड्रोजन बंध</strong> और G≡C के बीच <strong>3 हाइड्रोजन बंध</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: 'विटामिन' शब्द का प्रयोग सबसे पहले किस वैज्ञानिक ने किया था?</summary><div class="quiz-ans"><strong>कैसिमिर फंक (Casimir Funk, 1912)</strong> ने।</div></details>
+</div>
+
+</body>
+</html>
