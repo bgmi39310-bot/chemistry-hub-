@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 9: कार्बन तथा उसके यौगिक व हाइड्रोकार्बन (Carbon &amp; Its Compounds) — रसायन विज्ञान</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 72px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+  }
+  header h1 {
+    font-size: 23px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper {
+    width: 100%;
+    max-width: 1180px;
+  }
+  .tab-radio {
+    display: none;
+  }
+  .point-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view,
+  .info-view {
+    display: none;
+  }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 {
+    display: block;
+  }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 {
+    display: block;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .svg-sub {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: #475569;
+  }
+  .svg-label {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: #0f172a;
+  }
+  .svg-note {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #0369a1;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 {
+    font-size: 17px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    font-size: 13px;
+    color: #facc15;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.75;
+  }
+
+  /* Deep Dive Notes Styling */
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 26px 28px;
+  }
+  .notes-section h2 {
+    font-size: 22px;
+    color: #facc15;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 10px;
+  }
+  .notes-section h3 {
+    font-size: 18px;
+    color: #4ade80;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    border-left: 4px solid #4ade80;
+    padding-left: 12px;
+  }
+  .notes-section h4 {
+    font-size: 15.5px;
+    color: #7dd3fc;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  .notes-section p,
+  .notes-section li {
+    font-size: 14.6px;
+    color: #e2e8f0;
+    line-height: 1.85;
+    margin-bottom: 9px;
+  }
+  .notes-section ul,
+  .notes-section ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+  }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 2px 0;
+  }
+
+  .example-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .why-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #a855f7;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .trap-box {
+    margin-top: 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .calc-box {
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #facc15;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .box-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15.5px;
+  }
+  .t-blue { color: #38bdf8; }
+  .t-purple { color: #c084fc; }
+  .t-yellow { color: #facc15; }
+  .t-red { color: #f87171; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid #334155;
+    padding: 11px 13px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.68;
+  }
+  th {
+    background: #0369a1;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: #162033;
+  }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.7;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 9: कार्बन तथा उसके यौगिक व हाइड्रोकार्बन (Carbon &amp; Its Compounds)</h1>
+    <p>शून्य (Basic) से परीक्षा स्तर तक — 100% Pure HTML+CSS | 5 व्याख्यात्मक SVG आरेख, IUPAC नामकरण, बहुलक व 20 प्रश्न</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="cb-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="cb-tab" id="t2" class="tab-radio">
+  <input type="radio" name="cb-tab" id="t3" class="tab-radio">
+  <input type="radio" name="cb-tab" id="t4" class="tab-radio">
+  <input type="radio" name="cb-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. कार्बन की प्रकृति व 3 अपरूप</label>
+    <label for="t2" class="tab-label">2. हाइड्रोकार्बन (ऐल्केन-ऐल्कीन-ऐल्काइन)</label>
+    <label for="t3" class="tab-label">3. क्रियात्मक समूह व समजातीय श्रेणी</label>
+    <label for="t4" class="tab-label">4. समावयवता व 4 प्रमुख अभिक्रियाएँ</label>
+    <label for="t5" class="tab-label">5. साबुन, मिसेल व प्रमुख बहुलक</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Versatile Carbon & 3 Allotropes -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. कार्बन (C, Z=6) इतना विशेष क्यों है? — चतुःसंयोजकता, शृंखलन व अपरूप</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कार्बन का विन्यास (2, 4) है → यह न 4e⁻ त्यागता है न ग्रहण करता है, बल्कि हमेशा सहसंयोजक बंध (साझेदारी) बनाता है</text>
+
+        <!-- बायाँ: 2 मुख्य गुण -->
+        <rect x="40" y="78" width="330" height="328" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="205" y="108" text-anchor="middle" class="svg-label">कार्बन के 2 जादुई गुण</text>
+        <rect x="60" y="126" width="290" height="118" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="205" y="152" text-anchor="middle" class="svg-label">1. चतुःसंयोजकता (Tetravalency)</text>
+        <text x="205" y="176" text-anchor="middle" class="svg-sub">बाहरी कोश में 4 इलेक्ट्रॉन → एक साथ</text>
+        <text x="205" y="198" text-anchor="middle" class="svg-sub">4 सहसंयोजक बंध (—C—) बना सकता है।</text>
+        <text x="205" y="222" text-anchor="middle" class="svg-note">उदाहरण: मीथेन (CH₄)</text>
+
+        <rect x="60" y="260" width="290" height="124" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="205" y="286" text-anchor="middle" class="svg-label">2. शृंखलन (Catenation)</text>
+        <text x="205" y="310" text-anchor="middle" class="svg-sub">कार्बन के परमाणु आपस में जुड़कर लंबी सीधी,</text>
+        <text x="205" y="332" text-anchor="middle" class="svg-sub">शाखित या वलय (Ring) शृंखला बना सकते हैं:</text>
+        <text x="205" y="358" text-anchor="middle" class="svg-label">—C—C—C—C—C—</text>
+
+        <!-- दायाँ: 3 अपरूप -->
+        <rect x="395" y="78" width="210" height="328" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="500" y="108" text-anchor="middle" class="svg-label">हीरा (Diamond)</text>
+        <polygon points="500,130 545,165 500,225 455,165" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="500" y="258" text-anchor="middle" class="svg-note">sp³ संकरण (3D जाल)</text>
+        <text x="500" y="284" text-anchor="middle" class="svg-sub">• 1 C जुड़ा = 4 C से</text>
+        <text x="500" y="308" text-anchor="middle" class="svg-sub">• सबसे कठोर प्राकृतिक पदार्थ</text>
+        <text x="500" y="332" text-anchor="middle" class="svg-sub">• विद्युत का कुचालक</text>
+        <text x="500" y="356" text-anchor="middle" class="svg-sub">• काँच काटने व आभूषण में</text>
+
+        <rect x="625" y="78" width="210" height="328" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="730" y="108" text-anchor="middle" class="svg-label">ग्रेफाइट (Graphite)</text>
+        <rect x="665" y="145" width="130" height="18" rx="4" fill="#64748b"/>
+        <rect x="665" y="175" width="130" height="18" rx="4" fill="#475569"/>
+        <rect x="665" y="205" width="130" height="18" rx="4" fill="#334155"/>
+        <text x="730" y="258" text-anchor="middle" class="svg-note">sp² संकरण (षट्कोणीय परत)</text>
+        <text x="730" y="284" text-anchor="middle" class="svg-sub">• 1 C जुड़ा = 3 C से (1 मुक्त e⁻)</text>
+        <text x="730" y="308" text-anchor="middle" class="svg-sub">• चिकना व मुलायम (शुष्क स्नेहक)</text>
+        <text x="730" y="332" text-anchor="middle" class="svg-sub">• विद्युत का सुचालक अधातु!</text>
+        <text x="730" y="356" text-anchor="middle" class="svg-sub">• पेंसिल की लीड, इलेक्ट्रोड</text>
+
+        <rect x="855" y="78" width="210" height="328" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="960" y="108" text-anchor="middle" class="svg-label">फुलरीन (C₆₀)</text>
+        <circle cx="960" cy="178" r="44" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.5" stroke-dasharray="7 4"/>
+        <text x="960" y="183" text-anchor="middle" class="svg-label">C₆₀</text>
+        <text x="960" y="258" text-anchor="middle" class="svg-note">बकमिन्स्टरफुलरीन</text>
+        <text x="960" y="284" text-anchor="middle" class="svg-sub">• फुटबॉल जैसी गोल आकृति</text>
+        <text x="960" y="308" text-anchor="middle" class="svg-sub">• 20 षट्कोण + 12 पंचकोण</text>
+        <text x="960" y="332" text-anchor="middle" class="svg-sub">• नैनो-तकनीक व दवाओं में</text>
+        <text x="960" y="356" text-anchor="middle" class="svg-sub">• कार्बनिक विलायक में घुलनशील</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Classification of Hydrocarbons -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. हाइड्रोकार्बन (केवल कार्बन + हाइड्रोजन से बने यौगिक) का वर्गीकरण</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">एकल बंध वाले 'संतृप्त (Saturated)' और द्वि/त्रि-बंध वाले 'असंतृप्त (Unsaturated)' हाइड्रोकार्बन कहलाते हैं</text>
+
+        <!-- ऐल्केन -->
+        <rect x="40" y="80" width="242" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="161" y="110" text-anchor="middle" class="svg-label">1. ऐल्केन (Alkane)</text>
+        <text x="161" y="132" text-anchor="middle" class="svg-note">संतृप्त (केवल एकल बंध C—C)</text>
+        <rect x="60" y="150" width="202" height="44" rx="8" fill="#dbeafe"/>
+        <text x="161" y="177" text-anchor="middle" class="svg-label">सूत्र: CₙH₂ₙ₊₂</text>
+        <text x="161" y="222" text-anchor="middle" class="svg-sub">• प्रत्यय: −एन (−ane)</text>
+        <text x="161" y="248" text-anchor="middle" class="svg-sub">• प्रथम सदस्य: मीथेन (CH₄)</text>
+        <text x="161" y="274" text-anchor="middle" class="svg-sub">• एथेन (C₂H₆), प्रोपेन (C₃H₈)</text>
+        <text x="161" y="308" text-anchor="middle" class="svg-note">इन्हें 'पैराफिन' (कम क्रियाशील)</text>
+        <text x="161" y="330" text-anchor="middle" class="svg-note">भी कहते हैं। स्वच्छ नीली लौ से जलते हैं</text>
+
+        <!-- ऐल्कीन -->
+        <rect x="300" y="80" width="242" height="325" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="421" y="110" text-anchor="middle" class="svg-label">2. ऐल्कीन (Alkene)</text>
+        <text x="421" y="132" text-anchor="middle" class="svg-note">असंतृप्त (कम से कम एक C=C)</text>
+        <rect x="320" y="150" width="202" height="44" rx="8" fill="#dcfce7"/>
+        <text x="421" y="177" text-anchor="middle" class="svg-label">सूत्र: CₙH₂ₙ</text>
+        <text x="421" y="222" text-anchor="middle" class="svg-sub">• प्रत्यय: −ईन (−ene)</text>
+        <text x="421" y="248" text-anchor="middle" class="svg-sub">• प्रथम सदस्य: एथीन (C₂H₄)</text>
+        <text x="421" y="274" text-anchor="middle" class="svg-sub">• प्रोपीन (C₃H₆), ब्यूटीन (C₄H₈)</text>
+        <text x="421" y="308" text-anchor="middle" class="svg-note">इन्हें 'ऑलीफिन' कहते हैं।</text>
+        <text x="421" y="330" text-anchor="middle" class="svg-note">एथिलीन फल पकाने का हार्मोन है!</text>
+
+        <!-- ऐल्काइन -->
+        <rect x="560" y="80" width="242" height="325" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="681" y="110" text-anchor="middle" class="svg-label">3. ऐल्काइन (Alkyne)</text>
+        <text x="681" y="132" text-anchor="middle" class="svg-note">असंतृप्त (कम से कम एक C≡C)</text>
+        <rect x="580" y="150" width="202" height="44" rx="8" fill="#fef9c3"/>
+        <text x="681" y="177" text-anchor="middle" class="svg-label">सूत्र: CₙH₂ₙ₋₂</text>
+        <text x="681" y="222" text-anchor="middle" class="svg-sub">• प्रत्यय: −आइन (−yne)</text>
+        <text x="681" y="248" text-anchor="middle" class="svg-sub">• प्रथम सदस्य: एथाइन (C₂H₂)</text>
+        <text x="681" y="274" text-anchor="middle" class="svg-sub">• प्रोपाइन (C₃H₄)</text>
+        <text x="681" y="308" text-anchor="middle" class="svg-note">एथाइन = एसिटिलीन (वेल्डिंग व</text>
+        <text x="681" y="330" text-anchor="middle" class="svg-note">कृत्रिम रूप से फल पकाने में)</text>
+
+        <!-- ऐरोमैटिक (बेंजीन) -->
+        <rect x="820" y="80" width="242" height="325" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="941" y="110" text-anchor="middle" class="svg-label">4. ऐरोमैटिक (बेंजीन)</text>
+        <text x="941" y="132" text-anchor="middle" class="svg-note">बंद वलय + एकांतर द्वि-बंध</text>
+        <polygon points="941,150 985,175 985,225 941,250 897,225 897,175" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/>
+        <circle cx="941" cy="200" r="24" fill="none" stroke="#7e22ce" stroke-width="2.5"/>
+        <text x="941" y="205" text-anchor="middle" class="svg-label">C₆H₆</text>
+        <text x="941" y="286" text-anchor="middle" class="svg-sub">• खोज: माइकल फैराडे</text>
+        <text x="941" y="310" text-anchor="middle" class="svg-sub">• वलय संरचना: केकुले (Kekulé)</text>
+        <text x="941" y="334" text-anchor="middle" class="svg-note">12σ और 3π बंध होते हैं</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Functional Groups & Homologous Series -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. क्रियात्मक समूह (Functional Groups) व समजातीय श्रेणी</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">जो परमाणु या समूह किसी कार्बनिक यौगिक के रासायनिक गुण तय करता है, उसे क्रियात्मक समूह कहते हैं</text>
+
+        <!-- हेडर -->
+        <rect x="45" y="76" width="1010" height="40" rx="8" fill="#0369a1"/>
+        <text x="165" y="101" text-anchor="middle" fill="#fff" font-weight="700" font-size="13.5">क्रियात्मक समूह</text>
+        <text x="365" y="101" text-anchor="middle" fill="#fff" font-weight="700" font-size="13.5">संकेत / सूत्र</text>
+        <text x="565" y="101" text-anchor="middle" fill="#fff" font-weight="700" font-size="13.5">IUPAC प्रत्यय/उपसर्ग</text>
+        <text x="845" y="101" text-anchor="middle" fill="#fff" font-weight="700" font-size="13.5">सरल उदाहरण</text>
+
+        <!-- पंक्तियाँ -->
+        <rect x="45" y="122" width="1010" height="40" rx="6" fill="#eff6ff" stroke="#cbd5e1"/>
+        <text x="165" y="147" text-anchor="middle" class="svg-label">ऐल्कोहॉल (Alcohol)</text>
+        <text x="365" y="147" text-anchor="middle" class="svg-note">—OH</text>
+        <text x="565" y="147" text-anchor="middle" class="svg-sub">प्रत्यय: −ऑल (−ol)</text>
+        <text x="845" y="147" text-anchor="middle" class="svg-sub">CH₃OH (मेथेनॉल), C₂H₅OH (एथेनॉल)</text>
+
+        <rect x="45" y="168" width="1010" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="165" y="193" text-anchor="middle" class="svg-label">ऐल्डिहाइड (Aldehyde)</text>
+        <text x="365" y="193" text-anchor="middle" class="svg-note">—CHO</text>
+        <text x="565" y="193" text-anchor="middle" class="svg-sub">प्रत्यय: −अल (−al)</text>
+        <text x="845" y="193" text-anchor="middle" class="svg-sub">HCHO (मेथेनल / फॉर्मेल्डिहाइड)</text>
+
+        <rect x="45" y="214" width="1010" height="40" rx="6" fill="#eff6ff" stroke="#cbd5e1"/>
+        <text x="165" y="239" text-anchor="middle" class="svg-label">कीटोन (Ketone)</text>
+        <text x="365" y="239" text-anchor="middle" class="svg-note">—CO— (मध्य में)</text>
+        <text x="565" y="239" text-anchor="middle" class="svg-sub">प्रत्यय: −ओन (−one)</text>
+        <text x="845" y="239" text-anchor="middle" class="svg-sub">CH₃COCH₃ (प्रोपेनोन / एसीटोन)</text>
+
+        <rect x="45" y="260" width="1010" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="165" y="285" text-anchor="middle" class="svg-label">कार्बोक्सिलिक अम्ल</text>
+        <text x="365" y="285" text-anchor="middle" class="svg-note">—COOH</text>
+        <text x="565" y="285" text-anchor="middle" class="svg-sub">प्रत्यय: −ओइक अम्ल (−oic acid)</text>
+        <text x="845" y="285" text-anchor="middle" class="svg-sub">CH₃COOH (एथेनोइक / एसिटिक अम्ल)</text>
+
+        <rect x="45" y="306" width="1010" height="40" rx="6" fill="#eff6ff" stroke="#cbd5e1"/>
+        <text x="165" y="331" text-anchor="middle" class="svg-label">हैलोजन (Halo)</text>
+        <text x="365" y="331" text-anchor="middle" class="svg-note">—Cl, —Br, —I, —F</text>
+        <text x="565" y="331" text-anchor="middle" class="svg-sub">उपसर्ग: क्लोरो / ब्रोमो</text>
+        <text x="845" y="331" text-anchor="middle" class="svg-sub">CH₃Cl (क्लोरोमीथेन), CHCl₃ (क्लोरोफॉर्म)</text>
+
+        <!-- समजातीय श्रेणी बॉक्स -->
+        <rect x="45" y="358" width="1010" height="62" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="550" y="384" text-anchor="middle" class="svg-label">समजातीय श्रेणी (Homologous Series) का सुनहरा नियम:</text>
+        <text x="550" y="406" text-anchor="middle" class="svg-sub">दो क्रमागत सदस्यों में हमेशा —CH₂— समूह और 14 u अणुभार का अंतर होता है! (जैसे: CH₄ → C₂H₆ → C₃H₈)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Isomerism & 4 Key Organic Reactions -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. समावयवता (Isomerism) व कार्बनिक यौगिकों की 4 प्रमुख अभिक्रियाएँ</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">समान अणुसूत्र, किंतु भिन्न संरचनात्मक सूत्र वाले यौगिक 'समावयवी (Isomers)' कहलाते हैं</text>
+
+        <!-- समावयवता (ब्यूटेन C4H10) -->
+        <rect x="45" y="78" width="485" height="330" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="287" y="108" text-anchor="middle" class="svg-label">समावयवता का सरल उदाहरण: ब्यूटेन (C₄H₁₀)</text>
+        <text x="287" y="130" text-anchor="middle" class="svg-note">ब्यूटेन के 2 समावयवी होते हैं (पेंटेन C₅H₁₂ के 3 समावयवी)</text>
+
+        <rect x="70" y="150" width="435" height="90" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="287" y="176" text-anchor="middle" class="svg-label">1. नॉर्मल-ब्यूटेन (n-Butane — सीधी शृंखला)</text>
+        <text x="287" y="206" text-anchor="middle" class="svg-note">CH₃ — CH₂ — CH₂ — CH₃  (सूत्र: C₄H₁₀)</text>
+
+        <rect x="70" y="256" width="435" height="105" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="287" y="282" text-anchor="middle" class="svg-label">2. आइसो-ब्यूटेन (2-मेथिलप्रोपेन — शाखित)</text>
+        <text x="287" y="310" text-anchor="middle" class="svg-note">CH₃ — CH(CH₃) — CH₃  (सूत्र: C₄H₁₀)</text>
+        <text x="287" y="340" text-anchor="middle" class="svg-sub">नोट: मीथेन, एथेन व प्रोपेन समावयवता नहीं दिखाते!</text>
+
+        <!-- दायाँ: 4 प्रमुख अभिक्रियाएँ -->
+        <rect x="565" y="78" width="490" height="330" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="108" text-anchor="middle" class="svg-label">कार्बनिक यौगिकों की 4 प्रमुख अभिक्रियाएँ</text>
+
+        <rect x="590" y="128" width="440" height="58" rx="8" fill="#fef2f2" stroke="#dc2626"/>
+        <text x="810" y="152" text-anchor="middle" class="svg-label">1. दहन (Combustion): CH₄ + 2O₂ → CO₂ + 2H₂O + ऊष्मा</text>
+        <text x="810" y="174" text-anchor="middle" class="svg-sub">संतृप्त = नीली लौ | असंतृप्त = पीली धुएँदार (काली) लौ</text>
+
+        <rect x="590" y="198" width="440" height="58" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+        <text x="810" y="222" text-anchor="middle" class="svg-label">2. संकलन / हाइड्रोजनीकरण (Addition): C₂H₄ + H₂ —[Ni]→ C₂H₆</text>
+        <text x="810" y="244" text-anchor="middle" class="svg-sub">असंतृप्त वनस्पति तेल → संतृप्त वनस्पति घी (उत्प्रेरक: Ni/Pd)</text>
+
+        <rect x="590" y="268" width="440" height="58" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+        <text x="810" y="292" text-anchor="middle" class="svg-label">3. प्रतिस्थापन (Substitution): CH₄ + Cl₂ —[सूर्य प्रकाश]→ CH₃Cl + HCl</text>
+        <text x="810" y="314" text-anchor="middle" class="svg-sub">संतृप्त हाइड्रोकार्बन (ऐल्केन) का विशिष्ट गुण</text>
+
+        <rect x="590" y="338" width="440" height="58" rx="8" fill="#faf5ff" stroke="#9333ea"/>
+        <text x="810" y="362" text-anchor="middle" class="svg-label">4. एस्टरीकरण: अम्ल + ऐल्कोहॉल → एस्टर (मीठी गंध) + जल</text>
+        <text x="810" y="384" text-anchor="middle" class="svg-sub">एस्टर का उपयोग इत्र (Perfume) व फलों जैसी सुगंध बनाने में</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Micelle, Soap vs Detergent & Polymers -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. साबुन की मिसेल (Micelle) संरचना व प्रमुख बहुलक (Polymers)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">साबुन के अणु का सिरा जलरागी (पानी प्रेमी) और पूँछ जलविरागी (तेल/मैल प्रेमी) होती है</text>
+
+        <!-- मिसेल आरेख -->
+        <rect x="45" y="80" width="485" height="328" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="287" y="108" text-anchor="middle" class="svg-label">मिसेल (Micelle) द्वारा कपड़ों से मैल की सफ़ाई</text>
+        <!-- बीच में तेल की बूँद -->
+        <circle cx="287" cy="232" r="36" fill="#ca8a04" stroke="#854d0e" stroke-width="2"/>
+        <text x="287" y="237" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">तेल/मैल</text>
+        <!-- चारों ओर साबुन के अणु -->
+        <g stroke="#334155" stroke-width="2.5">
+          <line x1="287" y1="196" x2="287" y2="152"/><line x1="287" y1="268" x2="287" y2="312"/>
+          <line x1="251" y1="232" x2="207" y2="232"/><line x1="323" y1="232" x2="367" y2="232"/>
+          <line x1="262" y1="206" x2="230" y2="174"/><line x1="312" y1="206" x2="344" y2="174"/>
+          <line x1="262" y1="258" x2="230" y2="290"/><line x1="312" y1="258" x2="344" y2="290"/>
+        </g>
+        <g fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5">
+          <circle cx="287" cy="146" r="10"/><circle cx="287" cy="318" r="10"/>
+          <circle cx="201" cy="232" r="10"/><circle cx="373" cy="232" r="10"/>
+          <circle cx="225" cy="169" r="10"/><circle cx="349" cy="169" r="10"/>
+          <circle cx="225" cy="295" r="10"/><circle cx="349" cy="295" r="10"/>
+        </g>
+        <text x="287" y="358" text-anchor="middle" class="svg-note">नीला सिरा (Na⁺): जलरागी (बाहर) | पूँछ (कार्बन शृंखला): तेल की ओर (अंदर)</text>
+        <text x="287" y="382" text-anchor="middle" class="svg-sub">कठोर जल (Ca²⁺/Mg²⁺) में साबुन झाग नहीं देता (स्कम बनाता है), अपमार्जक देता है!</text>
+
+        <!-- दायाँ: प्रमुख बहुलक -->
+        <rect x="565" y="80" width="490" height="328" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="810" y="108" text-anchor="middle" class="svg-label">प्रमुख बहुलक (Polymers) व उनके एकलक (Monomers)</text>
+        <rect x="590" y="128" width="440" height="44" rx="8" fill="#dbeafe"/><text x="810" y="155" text-anchor="middle" class="svg-label">पॉलिथीन ← एथीन (एथिलीन) | PVC ← विनाइल क्लोराइड</text>
+        <rect x="590" y="182" width="440" height="44" rx="8" fill="#dcfce7"/><text x="810" y="209" text-anchor="middle" class="svg-label">टेफ्लॉन (नॉन-स्टिक बर्तन) ← टेट्राफ्लोरोएथीन (PTFE)</text>
+        <rect x="590" y="236" width="440" height="44" rx="8" fill="#fef9c3"/><text x="810" y="263" text-anchor="middle" class="svg-label">प्राकृतिक रबर ← आइसोप्रीन | कृत्रिम रबर (नियोप्रीन) ← क्लोरोप्रीन</text>
+        <rect x="590" y="290" width="440" height="44" rx="8" fill="#fee2e2"/><text x="810" y="317" text-anchor="middle" class="svg-label">बेकेलाइट (थर्मोसेटिंग स्विच) ← फिनॉल + फॉर्मेल्डिहाइड</text>
+        <rect x="590" y="344" width="440" height="44" rx="8" fill="#f3e8ff"/><text x="810" y="371" text-anchor="middle" class="svg-label">केवलर (बुलेटप्रूफ जैकेट) | नायलॉन-6,6 (पहला कृत्रिम रेशा)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. कार्बन की सर्वतोमुखी प्रकृति व अपरूप</h2>
+      <div class="sub-tag">चतुःसंयोजकता + शृंखलन = लाखों कार्बनिक यौगिकों का निर्माण</div>
+      <p>प्रयोगशाला में बनाया गया <strong>पहला कार्बनिक यौगिक यूरिया (NH₂CONH₂)</strong> था, जिसे 1828 में <strong>फ्रेडरिक व्होलर (Friedrich Wöhler)</strong> ने अमोनियम सायनेट से बनाया था।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. हाइड्रोकार्बन (ऐल्केन, ऐल्कीन, ऐल्काइन व बेंजीन)</h2>
+      <div class="sub-tag">CₙH₂ₙ₊₂ (ऐल्केन) | CₙH₂ₙ (ऐल्कीन) | CₙH₂ₙ₋₂ (ऐल्काइन)</div>
+      <p>यदि कार्बन की संख्या का दोगुना + 2 हाइड्रोजन हों तो ऐल्केन, ठीक दोगुना हों तो ऐल्कीन, और दोगुने से 2 कम हों तो ऐल्काइन होता है!</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. क्रियात्मक समूह व समजातीय श्रेणी</h2>
+      <div class="sub-tag">—OH (ऐल्कोहॉल), —CHO (ऐल्डिहाइड), —CO— (कीटोन), —COOH (अम्ल)</div>
+      <p>समजातीय श्रेणी के सभी सदस्यों के <strong>रासायनिक गुण समान</strong> होते हैं, लेकिन अणुभार बढ़ने के साथ <strong>भौतिक गुण (गलनांक, क्वथनांक) बढ़ते</strong> जाते हैं।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. समावयवता (Isomerism) व 4 प्रमुख अभिक्रियाएँ</h2>
+      <div class="sub-tag">दहन, संकलन (हाइड्रोजनीकरण), प्रतिस्थापन व एस्टरीकरण</div>
+      <p>असंतृप्त हाइड्रोकार्बन (ऐल्कीन/ऐल्काइन) की पहचान <strong>ब्रोमीन जल (लाल-भूरा रंग गायब हो जाता है)</strong> से की जाती है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. साबुन, अपमार्जक (मिसेल) व प्रमुख बहुलक</h2>
+      <div class="sub-tag">थर्मोप्लास्टिक (पिघलकर दोबारा ढाले जा सकें) बनाम थर्मोसेटिंग (बेकेलाइट — नहीं पिघलते)</div>
+      <p>छोटे-छोटे अणुओं (एकलक / Monomer) के आपस में जुड़कर बड़ा अणु बनाने की प्रक्रिया <strong>बहुलकीकरण (Polymerization)</strong> कहलाती है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° MEGA DEEP DIVE NOTES (ZERO TO PRO) -->
+<section class="notes-section">
+  <h2>अध्याय 9: कार्बन तथा उसके यौगिक व हाइड्रोकार्बन — 360° शून्य-से-शिखर महा-नोट्स</h2>
+
+  <h3>1. कार्बनिक रसायन की शुरुआत: कार्बन इतना अनोखा क्यों है?</h3>
+  <p>पहले माना जाता था कि कार्बनिक यौगिक केवल जीवित प्राणियों में ही बन सकते हैं (बर्ज़ीलियस का जैव-शक्ति सिद्धांत)। लेकिन 1828 में <strong>व्होलर (Wöhler)</strong> ने प्रयोगशाला में <strong>पहला कार्बनिक यौगिक — यूरिया (NH₂CONH₂)</strong> बनाकर यह सिद्धांत गलत सिद्ध कर दिया।</p>
+  <p>कार्बन (C, परमाणु क्रमांक = 6, विन्यास = 2, 4) पृथ्वी पर 30 लाख से अधिक यौगिक बनाता है। इसके दो मुख्य कारण हैं:</p>
+  <ul>
+    <li><strong>चतुःसंयोजकता (Tetravalency):</strong> कार्बन के बाहरी कोश में 4 इलेक्ट्रॉन होते हैं। अष्टक पूरा करने के लिए यह न तो 4 इलेक्ट्रॉन त्याग सकता है (बहुत ऊर्जा चाहिए) और न ही 4 इलेक्ट्रॉन ले सकता है (6 प्रोटॉन 10 इलेक्ट्रॉन नहीं संभाल सकते)। इसलिए कार्बन हमेशा <strong>4 सहसंयोजक बंध (Covalent Bonds)</strong> बनाता है।</li>
+    <li><strong>शृंखलन (Catenation):</strong> कार्बन के परमाणु आपस में जुड़कर लंबी सीधी, शाखित या वलय (Ring) शृंखलाएँ बना सकते हैं। (सिलिकॉन में भी थोड़ा शृंखलन होता है, पर कार्बन जितना मज़बूत नहीं)।</li>
+  </ul>
+
+  <h3>2. IUPAC नामकरण — बिल्कुल शून्य (Basic) से 3 चरणों में सीखें!</h3>
+  <p>किसी भी कार्बनिक यौगिक का वैज्ञानिक नाम (IUPAC Name) लिखने के लिए केवल <strong>कार्बन की गिनती (शब्द मूल)</strong> और <strong>बंध/समूह का प्रत्यय</strong> याद रखना होता है:</p>
+  <table>
+    <thead>
+      <tr><th>कार्बन संख्या</th><th>शब्द मूल (Word Root)</th><th>ऐल्केन (CₙH₂ₙ₊₂)</th><th>ऐल्कीन (CₙH₂ₙ)</th><th>ऐल्काइन (CₙH₂ₙ₋₂)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>C₁ (1 कार्बन)</strong></td><td><strong>मेथ (Meth)</strong></td><td>मीथेन (CH₄)</td><td>संभव नहीं (2 C चाहिए)</td><td>संभव नहीं (2 C चाहिए)</td></tr>
+      <tr><td><strong>C₂ (2 कार्बन)</strong></td><td><strong>एथ (Eth)</strong></td><td>एथेन (C₂H₆)</td><td>एथीन (C₂H₄)</td><td>एथाइन (C₂H₂)</td></tr>
+      <tr><td><strong>C₃ (3 कार्बन)</strong></td><td><strong>प्रोप (Prop)</strong></td><td>प्रोपेन (C₃H₈)</td><td>प्रोपीन (C₃H₆)</td><td>प्रोपाइन (C₃H₄)</td></tr>
+      <tr><td><strong>C₄ (4 कार्बन)</strong></td><td><strong>ब्यूट (But)</strong></td><td>ब्यूटेन (C₄H₁₀)</td><td>ब्यूटीन (C₄H₈)</td><td>ब्यूटाइन (C₄H₆)</td></tr>
+      <tr><td><strong>C₅ (5 कार्बन)</strong></td><td><strong>पेंट (Pent)</strong></td><td>पेंटेन (C₅H₁₂)</td><td>पेंटीन (C₅H₁₀)</td><td>पेंटाइन (C₅H₈)</td></tr>
+      <tr><td><strong>C₆ (6 कार्बन)</strong></td><td><strong>हेक्स (Hex)</strong></td><td>हेक्सेन (C₆H₁₄)</td><td>हेक्सीन (C₆H₁₂)</td><td>हेक्साइन (C₆H₁₀)</td></tr>
+    </tbody>
+  </table>
+  <p><em>(आगे की गिनती: C₇ = हेप्ट, C₈ = ऑक्ट, C₉ = नॉन, C₁₀ = डेक)</em></p>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">IUPAC नाम बनाने का सरल अभ्यास (Solved Beginner Examples):</span>
+    <ul>
+      <li><strong>CH₃—CH₂—OH:</strong> 2 कार्बन (एथ) + एकल बंध (एन) + —OH समूह (ऑल) = <strong>एथेनॉल (Ethanol)</strong>।</li>
+      <li><strong>CH₃—COOH:</strong> 2 कार्बन (एथ) + —COOH समूह (ओइक अम्ल) = <strong>एथेनोइक अम्ल</strong> (सामान्य नाम: एसिटिक अम्ल / सिरका)।</li>
+      <li><strong>H—CHO:</strong> 1 कार्बन (मेथ) + —CHO समूह (अल) = <strong>मेथेनल</strong> (सामान्य नाम: फॉर्मेल्डिहाइड — जीवों को सुरक्षित रखने वाले फॉर्मेलिन में प्रयुक्त)।</li>
+      <li><strong>CH₃—CO—CH₃:</strong> 3 कार्बन (प्रोप) + —CO— समूह (ओन) = <strong>प्रोपेनोन</strong> (सामान्य नाम: एसीटोन — नेल पॉलिश रिमूवर!)।</li>
+      <li><strong>CH₃—CH₂—Cl:</strong> उपसर्ग क्लोरो + 2 कार्बन (एथेन) = <strong>क्लोरोएथेन</strong>।</li>
+    </ul>
+  </div>
+
+  <h3>3. दो सबसे महत्वपूर्ण कार्बनिक यौगिक: एथेनॉल व एथेनोइक अम्ल</h3>
+  <h4>(A) एथेनॉल / एथिल ऐल्कोहॉल (C₂H₅OH)</h4>
+  <ul>
+    <li>कमरे के ताप पर द्रव, जल में पूरी तरह घुलनशील (H-बंध के कारण), टिंक्चर आयोडीन, कफ सिरप व पेय पदार्थों में प्रयुक्त।</li>
+    <li><strong>निर्जलीकरण (Dehydration):</strong> 443 K पर सांद्र H₂SO₄ (निर्जलीकारक) के साथ गर्म करने पर एथीन बनता है: <span class="rxn-line">CH₃CH₂OH —[सांद्र H₂SO₄]→ CH₂=CH₂ + H₂O</span></li>
+    <li><strong>विकृत ऐल्कोहॉल (Denatured Alcohol):</strong> औद्योगिक एथेनॉल को पीने से रोकने के लिए उसमें ज़हरीला <strong>मेथेनॉल (CH₃OH)</strong> और कॉपर सल्फेट (नीला रंग) मिला देते हैं। (ज़हरीली शराब में <em>मेथेनॉल</em> ही अंधेपन व मृत्यु का कारण बनता है!)।</li>
+    <li><strong>पावर ऐल्कोहॉल:</strong> पेट्रोल + एथेनॉल (80:20) का मिश्रण — स्वच्छ ईंधन।</li>
+  </ul>
+
+  <h4>(B) एथेनोइक अम्ल / एसिटिक अम्ल (CH₃COOH)</h4>
+  <ul>
+    <li>जल में 5–8% एसिटिक अम्ल के विलयन को <strong>सिरका (Vinegar)</strong> कहते हैं (अचार परिरक्षण में)।</li>
+    <li><strong>ग्लेशियल एसिटिक अम्ल:</strong> शुद्ध एथेनोइक अम्ल का गलनांक 290 K (17°C) होता है, इसलिए सर्दी में यह बर्फ की तरह जम जाता है।</li>
+    <li><strong>एस्टरीकरण (Esterification):</strong> अम्ल की उपस्थिति में एथेनोइक अम्ल + एथेनॉल → <strong>एस्टर (मीठी फलों जैसी गंध)</strong> + जल:
+      <br><span class="rxn-line">CH₃COOH + C₂H₅OH —[अम्ल]→ CH₃COOC₂H₅ (एस्टर) + H₂O</span></li>
+    <li><strong>साबुनीकरण (Saponification):</strong> एस्टर की NaOH (क्षार) से अभिक्रिया कराने पर <strong>साबुन + ग्लिसरॉल</strong> बनता है।</li>
+  </ul>
+
+  <h3>4. साबुन (Soap) बनाम अपमार्जक (Detergent)</h3>
+  <table>
+    <thead>
+      <tr><th>विशेषता</th><th>साबुन (Soap)</th><th>अपमार्जक (Detergent)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>रासायनिक प्रकृति</strong></td><td>लंबी शृंखला वाले वसीय अम्लों के <strong>सोडियम या पोटैशियम लवण</strong> (Na = कपड़े धोने का कठोर साबुन; K = नहाने का मुलायम साबुन)।</td><td>लंबी शृंखला वाले <strong>सल्फोनिक अम्लों के सोडियम लवण</strong> (पेट्रोलियम से बने)।</td></tr>
+      <tr><td><strong>कठोर जल में व्यवहार</strong></td><td>कठोर जल (Ca²⁺/Mg²⁺) में झाग <strong>नहीं</strong> देता; सफ़ेद अघुलनशील <strong>स्कम (Scum)</strong> बनाता है।</td><td>कठोर व मृदु <strong>दोनों जल में भरपूर झाग</strong> देता है (स्कम नहीं बनाता)।</td></tr>
+      <tr><td><strong>पर्यावरण प्रभाव</strong></td><td>जैव-निम्नीकरणीय (Biodegradable — प्रदूषण नहीं फैलाता)।</td><td>कुछ अपमार्जक जैव-अनिम्नीकरणीय होते हैं (जल प्रदूषण)।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5. प्रमुख बहुलक व उनके एकलक (Polymers &amp; Monomers — SSC/रेलवे खजाना)</h3>
+  <table>
+    <thead>
+      <tr><th>बहुलक (Polymer)</th><th>एकलक (Monomer)</th><th>प्रमुख उपयोग व विशेष तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>पॉलिथीन (Polythene)</strong></td><td>एथीन (CH₂=CH₂)</td><td>थैलियाँ, बोतलें, पाइप (थर्मोप्लास्टिक)।</td></tr>
+      <tr><td><strong>PVC (पॉलीविनाइल क्लोराइड)</strong></td><td>विनाइल क्लोराइड</td><td>बिजली के तारों का आवरण, रेनकोट, पानी के पाइप।</td></tr>
+      <tr><td><strong>टेफ्लॉन (PTFE)</strong></td><td>टेट्राफ्लोरोएथीन (CF₂=CF₂)</td><td><strong>नॉन-स्टिक बर्तनों</strong> की परत (ऊष्मा-रोधी)।</td></tr>
+      <tr><td><strong>प्राकृतिक रबर</strong></td><td><strong>आइसोप्रीन (Isoprene)</strong></td><td>रबर के पेड़ के लेटेक्स से; सल्फर से वल्कनीकरण होता है।</td></tr>
+      <tr><td><strong>नियोप्रीन (कृत्रिम रबर)</strong></td><td><strong>क्लोरोप्रीन</strong></td><td>तेल-रोधी पाइप, कन्वेयर बेल्ट।</td></tr>
+      <tr><td><strong>बेकेलाइट (Bakelite)</strong></td><td><strong>फिनॉल + फॉर्मेल्डिहाइड</strong></td><td>थर्मोसेटिंग प्लास्टिक → <strong>बिजली के स्विच, कुकर के हैंडल</strong>।</td></tr>
+      <tr><td><strong>मेलामाइन (Melamine)</strong></td><td>मेलामाइन + फॉर्मेल्डिहाइड</td><td><strong>अग्निरोधी (Fireproof)</strong> कपड़े व न टूटने वाली क्रॉकरी।</td></tr>
+      <tr><td><strong>नायलॉन-6,6</strong></td><td>एडिपिक अम्ल + हेक्सामेथिलीन डाइएमीन</td><td><strong>मानव निर्मित पहला पूर्णतः संश्लेषित रेशा</strong> (रस्सी, पैराशूट, ब्रश)।</td></tr>
+      <tr><td><strong>रेयॉन (कृत्रिम रेशम)</strong></td><td><strong>सेलुलोज़</strong> (लकड़ी की लुगदी)</td><td>अर्ध-संश्लेषित रेशा — इसे 'कृत्रिम रेशम' कहते हैं।</td></tr>
+      <tr><td><strong>केवलर (Kevlar)</strong></td><td>पॉलीऐमाइड</td><td><strong>बुलेटप्रूफ जैकेट</strong> बनाने में प्रयुक्त।</td></tr>
+      <tr><td><strong>पॉलीकार्बोनेट / लेक्सान</strong></td><td>बिस्फिनॉल-A</td><td><strong>बुलेटप्रूफ काँच (शीशा)</strong> बनाने में प्रयुक्त।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>मार्श गैस (Marsh Gas):</strong> <strong>मीथेन (CH₄)</strong> को कहते हैं—यह दलदली भूमि, धान के खेतों, कोयले की खदानों (विस्फोट का कारण) और जुगाली करने वाले पशुओं (गाय-भैंस) से निकलती है।</li>
+      <li><strong>फल पकाने वाली गैसें:</strong> प्राकृतिक रूप से = <strong>एथिलीन (C₂H₄)</strong>; कृत्रिम रूप से = <strong>एसिटिलीन (C₂H₂)</strong> जो कैल्शियम कार्बाइड (CaC₂ + H₂O) से बनती है।</li>
+      <li><strong>क्लोरोफॉर्म (CHCl₃):</strong> सूर्य के प्रकाश व वायु में ऑक्सीकृत होकर अत्यंत ज़हरीली गैस <strong>फॉस्जीन (COCl₂)</strong> बना लेता है—इसलिए इसे <strong>गहरे रंग की बोतलों में ऊपर तक भरकर</strong> रखते हैं।</li>
+      <li><strong>ज़हरीली शराब:</strong> इसमें <strong>मेथेनॉल (CH₃OH / वुड स्पिरिट)</strong> की मिलावट होती है।</li>
+      <li><strong>नेल पॉलिश रिमूवर:</strong> इसमें <strong>एसीटोन (प्रोपेनोन, CH₃COCH₃)</strong> होता है।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (20 High-Yield Quiz Questions — टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: प्रयोगशाला में संश्लेषित किया गया पहला कार्बनिक यौगिक कौन-सा था?</summary><div class="quiz-ans"><strong>यूरिया (NH₂CONH₂)</strong> — 1828 में फ्रेडरिक व्होलर द्वारा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: ऐल्केन, ऐल्कीन और ऐल्काइन के सामान्य सूत्र क्रमशः क्या हैं?</summary><div class="quiz-ans">ऐल्केन: <strong>CₙH₂ₙ₊₂</strong> | ऐल्कीन: <strong>CₙH₂ₙ</strong> | ऐल्काइन: <strong>CₙH₂ₙ₋₂</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: नॉन-स्टिक खाना पकाने के बर्तनों पर किस बहुलक की परत चढ़ाई जाती है?</summary><div class="quiz-ans"><strong>टेफ्लॉन (PTFE — पॉलीटेट्राफ्लोरोएथीन)</strong> की।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: प्राकृतिक रबर किस एकलक (Monomer) का बहुलक है?</summary><div class="quiz-ans"><strong>आइसोप्रीन (Isoprene)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: बिजली के स्विच और प्रेशर कुकर के हैंडल किस थर्मोसेटिंग प्लास्टिक से बनते हैं?</summary><div class="quiz-ans"><strong>बेकेलाइट (Bakelite — फिनॉल + फॉर्मेल्डिहाइड)</strong> से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: बुलेटप्रूफ जैकेट बनाने में किस बहुलक का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>केवलर (Kevlar)</strong> का (और बुलेटप्रूफ काँच में पॉलीकार्बोनेट)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: धान के खेतों और कोयले की खदानों से निकलने वाली 'मार्श गैस' कौन-सी है?</summary><div class="quiz-ans"><strong>मीथेन (CH₄)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: समजातीय श्रेणी के दो क्रमागत सदस्यों के बीच कितने अणुभार व किस समूह का अंतर होता है?</summary><div class="quiz-ans"><strong>—CH₂— समूह</strong> और <strong>14 u अणुभार</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: फलों को प्राकृतिक व कृत्रिम रूप से पकाने में क्रमशः किन गैसों का उपयोग होता है?</summary><div class="quiz-ans">प्राकृतिक: <strong>एथिलीन (C₂H₄)</strong> | कृत्रिम: <strong>एसिटिलीन (C₂H₂)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: ज़हरीली शराब पीने से अंधापन या मृत्यु किस रसायन के कारण होती है?</summary><div class="quiz-ans"><strong>मेथेनॉल / मेथिल ऐल्कोहॉल (CH₃OH)</strong> के कारण।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: क्लोरोफॉर्म को रंगीन बोतलों में क्यों रखा जाता है?</summary><div class="quiz-ans">ताकि वह सूर्य के प्रकाश में ऑक्सीकृत होकर ज़हरीली <strong>फॉस्जीन गैस (COCl₂)</strong> न बना ले।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: किस रेशे को 'कृत्रिम रेशम (Artificial Silk)' कहा जाता है?</summary><div class="quiz-ans"><strong>रेयॉन (Rayon)</strong> को (सेलुलोज़ से निर्मित)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: ब्यूटेन (C₄H₁₀) और पेंटेन (C₅H₁₂) के कितने संरचनात्मक समावयवी होते हैं?</summary><div class="quiz-ans">ब्यूटेन के <strong>2</strong> और पेंटेन के <strong>3 समावयवी</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: नेल पॉलिश रिमूवर में मुख्य रूप से कौन-सा कार्बनिक यौगिक होता है?</summary><div class="quiz-ans"><strong>एसीटोन (प्रोपेनोन, CH₃COCH₃)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: एस्टर (Ester) की पहचान क्या है और यह किस अभिक्रिया से बनता है?</summary><div class="quiz-ans">इसकी <strong>मीठी फलों जैसी सुगंध</strong> होती है; यह कार्बोक्सिलिक अम्ल और ऐल्कोहॉल की अभिक्रिया (<strong>एस्टरीकरण</strong>) से बनता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: मानव निर्मित पहला पूर्णतः संश्लेषित रेशा कौन-सा है?</summary><div class="quiz-ans"><strong>नायलॉन (Nylon-6,6)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: ग्रेफाइट विद्युत का सुचालक क्यों होता है, जबकि हीरा कुचालक है?</summary><div class="quiz-ans">ग्रेफाइट में प्रत्येक कार्बन केवल 3 अन्य कार्बन से जुड़ता है और <strong>1 मुक्त इलेक्ट्रॉन</strong> बचता है जो विद्युत प्रवाहित करता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: फुलरीन (C₆₀) की संरचना कैसी होती है?</summary><div class="quiz-ans"><strong>फुटबॉल जैसी</strong> — इसमें <strong>20 षट्कोण और 12 पंचकोण</strong> होते हैं।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: कठोर जल में साबुन झाग क्यों नहीं देता?</summary><div class="quiz-ans">क्योंकि साबुन कठोर जल के <strong>Ca²⁺ व Mg²⁺ आयनों</strong> से क्रिया कर अघुलनशील सफ़ेद <strong>स्कम (Scum)</strong> बना लेता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: गैस वेल्डिंग में ऑक्सीजन के साथ किस हाइड्रोकार्बन गैस का उपयोग होता है?</summary><div class="quiz-ans"><strong>एसिटिलीन / एथाइन (C₂H₂)</strong> का (ऑक्सी-एसिटिलीन ज्वाला)।</div></details>
+</section>
+
+</body>
+</html>
