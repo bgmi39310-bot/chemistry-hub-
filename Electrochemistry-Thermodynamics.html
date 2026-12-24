@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 6: विद्युत रसायन व ऊष्मागतिकी (Electrochemistry &amp; Thermodynamics) — रसायन विज्ञान</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 64px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 22px; color: #38bdf8; }
+  header p { font-size: 13.5px; color: #94a3b8; margin-top: 2px; }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 { font-size: 17px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14.5px; color: #e2e8f0; line-height: 1.72; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .notes-section h2 { font-size: 21px; color: #facc15; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .notes-section h3 { font-size: 17.5px; color: #4ade80; margin-top: 30px; margin-bottom: 10px; border-left: 4px solid #4ade80; padding-left: 10px; }
+  .notes-section h4 { font-size: 15.2px; color: #7dd3fc; margin-top: 16px; margin-bottom: 6px; }
+  .notes-section p, .notes-section li { font-size: 14.5px; color: #e2e8f0; line-height: 1.82; margin-bottom: 8px; }
+  .notes-section ul, .notes-section ol { padding-left: 22px; margin-bottom: 10px; }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 2px 0;
+  }
+
+  .example-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.78; }
+  .why-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #a855f7; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.78; }
+  .trap-box { margin-top: 16px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #f87171; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.78; }
+  .calc-box { margin-top: 14px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #facc15; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.78; }
+  .box-title { font-weight: 700; display: block; margin-bottom: 6px; font-size: 15px; }
+  .t-blue { color: #38bdf8; } .t-purple { color: #c084fc; } .t-yellow { color: #facc15; } .t-red { color: #f87171; }
+
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-size: 0.9em; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 3px; }
+  .frac .bottom { border-top: 1px solid #e2e8f0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid #334155; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #162033; }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.68;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 6: विद्युत रसायन व ऊष्मागतिकी की मूल बातें</h1>
+    <p>100% Pure HTML+CSS — हर बिंदु का स्पष्ट व्याख्यात्मक SVG आरेख व 360° गहन परीक्षा नोट्स</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="ec-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="ec-tab" id="t2" class="tab-radio">
+  <input type="radio" name="ec-tab" id="t3" class="tab-radio">
+  <input type="radio" name="ec-tab" id="t4" class="tab-radio">
+  <input type="radio" name="ec-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. गैल्वेनिक (डेनियल) सेल व LOAN</label>
+    <label for="t2" class="tab-label">2. विद्युत लेपन व फैराडे नियम</label>
+    <label for="t3" class="tab-label">3. बैटरियाँ (शुष्क, लेड, Li-ion)</label>
+    <label for="t4" class="tab-label">4. ऊष्मागतिकी तंत्र व 4 नियम</label>
+    <label for="t5" class="tab-label">5. ΔH, ΔS व गिब्स ऊर्जा (ΔG)</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Galvanic / Daniel Cell (Detailed & Self-Explanatory) -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#1d4ed8"/></marker>
+          <marker id="arrRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. गैल्वेनिक / डेनियल सेल (रासायनिक ऊर्जा → विद्युत ऊर्जा, E° = 1.1 V)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">LOAN ट्रिक: Left (बायाँ) | Oxidation (ऑक्सीकरण) | Anode (एनोड) | Negative (ऋणात्मक −)</text>
+
+        <!-- बायाँ बीकर: ZnSO4 -->
+        <rect x="115" y="190" width="250" height="165" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+        <rect x="118" y="235" width="244" height="117" rx="6" fill="#cbd5e1" opacity="0.7"/>
+        <text x="240" y="338" text-anchor="middle" class="svg-label">ZnSO₄ विलयन</text>
+        <!-- Zn छड़ (एनोड) -->
+        <rect x="195" y="145" width="38" height="165" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+        <text x="214" y="220" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">Zn</text>
+        <text x="165" y="136" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="13">एनोड (−)</text>
+        <text x="240" y="382" text-anchor="middle" class="svg-note">ऑक्सीकरण: Zn → Zn²⁺ + 2e⁻</text>
+        <text x="240" y="402" text-anchor="middle" class="svg-sub">(जिंक की छड़ धीरे-धीरे पतली होती है)</text>
+
+        <!-- दायाँ बीकर: CuSO4 -->
+        <rect x="735" y="190" width="250" height="165" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+        <rect x="738" y="235" width="244" height="117" rx="6" fill="#93c5fd" opacity="0.75"/>
+        <text x="860" y="338" text-anchor="middle" class="svg-label">CuSO₄ (नीला) विलयन</text>
+        <!-- Cu छड़ (कैथोड) -->
+        <rect x="867" y="145" width="38" height="165" rx="4" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/>
+        <text x="886" y="220" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">Cu</text>
+        <text x="935" y="136" text-anchor="middle" fill="#15803d" font-weight="800" font-size="13">कैथोड (+)</text>
+        <text x="860" y="382" text-anchor="middle" class="svg-note">अपचयन: Cu²⁺ + 2e⁻ → Cu ↓</text>
+        <text x="860" y="402" text-anchor="middle" class="svg-sub">(ताँबे की छड़ धीरे-धीरे मोटी होती है)</text>
+
+        <!-- लवण सेतु (Salt Bridge) -->
+        <path d="M315,270 L315,175 Q315,155 335,155 L765,155 Q785,155 785,175 L785,270" fill="none" stroke="#eab308" stroke-width="22" stroke-linecap="round"/>
+        <path d="M315,270 L315,175 Q315,155 335,155 L765,155 Q785,155 785,175 L785,270" fill="none" stroke="#854d0e" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="550" y="159" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12.5">लवण सेतु (Salt Bridge: KCl / KNO₃ + अगर-अगर)</text>
+        <text x="550" y="218" text-anchor="middle" class="svg-sub">कार्य: 1. परिपथ पूरा करना | 2. विद्युत उदासीनता बनाए रखना</text>
+
+        <!-- बाहरी तार व वोल्टमीटर -->
+        <path d="M214,145 L214,90 L515,90" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrBlue)"/>
+        <path d="M585,90 L886,90 L886,145" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <circle cx="550" cy="90" r="26" fill="#fef08a" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="550" y="96" text-anchor="middle" font-weight="800" font-size="15">1.1 V</text>
+
+        <!-- इलेक्ट्रॉन व धारा की दिशा -->
+        <text x="360" y="80" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-size="12.5">इलेक्ट्रॉन प्रवाह (e⁻): एनोड → कैथोड →</text>
+        <text x="740" y="80" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="12.5">← विद्युत धारा (I): कैथोड → एनोड</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Electroplating & Faraday's Laws -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. विद्युत अपघटन, विद्युत लेपन (Electroplating) व फैराडे के नियम</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">विद्युत अपघटनी सेल में: विद्युत ऊर्जा → रासायनिक ऊर्जा | एनोड (+) व कैथोड (−) होता है</text>
+
+        <!-- बायाँ: विद्युत लेपन आरेख -->
+        <rect x="45" y="80" width="485" height="330" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="287" y="108" text-anchor="middle" class="svg-label">विद्युत लेपन (चम्मच पर चाँदी/ताँबे की परत चढ़ाना)</text>
+        <!-- बैटरी -->
+        <rect x="242" y="122" width="90" height="28" rx="6" fill="#0f172a"/>
+        <text x="287" y="141" text-anchor="middle" fill="#facc15" font-weight="700" font-size="12">DC बैटरी (+ | −)</text>
+        <!-- टैंक -->
+        <rect x="105" y="185" width="365" height="160" rx="10" fill="#dbeafe" stroke="#1e40af" stroke-width="2.5"/>
+        <!-- तार -->
+        <path d="M242,136 L175,136 L175,205" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <path d="M332,136 L400,136 L400,205" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <!-- एनोड (शुद्ध धातु) -->
+        <rect x="158" y="205" width="34" height="110" rx="4" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+        <text x="175" y="176" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="12.5">एनोड (+): शुद्ध धातु</text>
+        <!-- कैथोड (वस्तु जिस पर परत चढ़ेगी) -->
+        <rect x="383" y="205" width="34" height="110" rx="14" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+        <text x="400" y="176" text-anchor="middle" fill="#1d4ed8" font-weight="800" font-size="12.5">कैथोड (−): वस्तु (चम्मच)</text>
+        <text x="287" y="265" text-anchor="middle" class="svg-note">Ag⁺ / Cu²⁺ आयन → कैथोड पर जमेंगे</text>
+        <text x="287" y="372" text-anchor="middle" class="svg-label">नियम: जिस वस्तु पर परत चढ़ानी हो, उसे हमेशा कैथोड (−) बनाते हैं!</text>
+        <text x="287" y="394" text-anchor="middle" class="svg-sub">जिस धातु की परत चढ़ानी हो, उसे एनोड (+) बनाते हैं</text>
+
+        <!-- दायाँ: फैराडे के नियम -->
+        <rect x="565" y="80" width="490" height="330" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="110" text-anchor="middle" class="svg-label">माइकल फैराडे के विद्युत अपघटन नियम (1833)</text>
+
+        <rect x="590" y="130" width="440" height="105" rx="10" fill="#fef9c3" stroke="#a16207"/>
+        <text x="810" y="156" text-anchor="middle" class="svg-label">प्रथम नियम (First Law): W ∝ Q  ⇒  W = Z · I · t</text>
+        <text x="810" y="182" text-anchor="middle" class="svg-sub">इलेक्ट्रोड पर जमा पदार्थ का द्रव्यमान (W), प्रवाहित आवेश (Q = I × t)</text>
+        <text x="810" y="204" text-anchor="middle" class="svg-note">के समानुपाती होता है (Z = विद्युत रासायनिक तुल्यांक)</text>
+
+        <rect x="590" y="250" width="440" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="810" y="276" text-anchor="middle" class="svg-label">द्वितीय नियम (Second Law): W₁ / W₂ = E₁ / E₂</text>
+        <text x="810" y="300" text-anchor="middle" class="svg-sub">समान आवेश पर जमा द्रव्यमान तुल्यांकी भार (E) के समानुपाती होता है</text>
+
+        <rect x="590" y="336" width="440" height="54" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="810" y="368" text-anchor="middle" class="svg-label">1 फैराडे (1 F) = 1 मोल e⁻ का आवेश = 96,500 कूलॉम (C)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Primary & Secondary Batteries -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. प्रमुख बैटरियाँ व सेल (Primary, Secondary &amp; Fuel Cells)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">प्राथमिक सेल दोबारा चार्ज नहीं होते; द्वितीयक सेल (बैटरी) बार-बार चार्ज हो सकते हैं</text>
+
+        <!-- शुष्क सेल -->
+        <rect x="40" y="80" width="242" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="161" y="108" text-anchor="middle" class="svg-label">1. शुष्क सेल (Dry Cell)</text>
+        <text x="161" y="128" text-anchor="middle" class="svg-note">प्राथमिक सेल (1.5 V)</text>
+        <rect x="115" y="150" width="92" height="125" rx="6" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="151" y="138" width="20" height="12" fill="#ca8a04"/>
+        <rect x="155" y="152" width="12" height="112" fill="#0f172a"/>
+        <text x="161" y="302" text-anchor="middle" class="svg-sub">• एनोड (−): जिंक (Zn) का पात्र</text>
+        <text x="161" y="326" text-anchor="middle" class="svg-sub">• कैथोड (+): कार्बन (ग्रेफाइट)</text>
+        <text x="161" y="350" text-anchor="middle" class="svg-sub">• पेस्ट: NH₄Cl + ZnCl₂ + MnO₂</text>
+        <text x="161" y="378" text-anchor="middle" class="svg-note">उपयोग: घड़ी, रिमोट, टॉर्च</text>
+
+        <!-- लेड संचायक बैटरी -->
+        <rect x="300" y="80" width="242" height="325" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="421" y="108" text-anchor="middle" class="svg-label">2. लेड-एसिड बैटरी</text>
+        <text x="421" y="128" text-anchor="middle" class="svg-note">द्वितीयक (कार/इन्वर्टर — 12 V)</text>
+        <rect x="355" y="155" width="132" height="115" rx="8" fill="#fee2e2" stroke="#991b1b" stroke-width="2.5"/>
+        <rect x="380" y="170" width="16" height="82" fill="#475569"/>
+        <rect x="445" y="170" width="16" height="82" fill="#7c2d12"/>
+        <text x="421" y="218" text-anchor="middle" class="svg-label">38% H₂SO₄</text>
+        <text x="421" y="302" text-anchor="middle" class="svg-sub">• एनोड: लेड (Pb)</text>
+        <text x="421" y="326" text-anchor="middle" class="svg-sub">• कैथोड: लेड ऑक्साइड (PbO₂)</text>
+        <text x="421" y="350" text-anchor="middle" class="svg-sub">• अपघट्य: तनु H₂SO₄</text>
+        <text x="421" y="378" text-anchor="middle" class="svg-note">डिस्चार्ज पर दोनों पर PbSO₄ जमता है</text>
+
+        <!-- लिथियम आयन -->
+        <rect x="560" y="80" width="242" height="325" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="681" y="108" text-anchor="middle" class="svg-label">3. लिथियम-आयन (Li-ion)</text>
+        <text x="681" y="128" text-anchor="middle" class="svg-note">द्वितीयक (मोबाइल, EV, लैपटॉप)</text>
+        <rect x="615" y="155" width="132" height="115" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="681" y="218" text-anchor="middle" fill="#15803d" font-weight="800" font-size="22">Li⁺ ⇌</text>
+        <text x="681" y="302" text-anchor="middle" class="svg-sub">• सबसे हल्की व उच्च ऊर्जा घनत्व</text>
+        <text x="681" y="326" text-anchor="middle" class="svg-sub">• एनोड: ग्रेफाइट | कैथोड: LiCoO₂</text>
+        <text x="681" y="350" text-anchor="middle" class="svg-sub">• 'मेमोरी इफेक्ट' नहीं होता</text>
+        <text x="681" y="378" text-anchor="middle" class="svg-note">2019 का रसायन नोबेल पुरस्कार</text>
+
+        <!-- ईंधन सेल -->
+        <rect x="820" y="80" width="242" height="325" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="941" y="108" text-anchor="middle" class="svg-label">4. ईंधन सेल (H₂–O₂)</text>
+        <text x="941" y="128" text-anchor="middle" class="svg-note">प्रदूषण-मुक्त (अंतरिक्ष यान)</text>
+        <circle cx="941" cy="212" r="54" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.5"/>
+        <text x="941" y="206" text-anchor="middle" class="svg-label">2H₂ + O₂</text>
+        <text x="941" y="228" text-anchor="middle" class="svg-note">→ 2H₂O + ऊर्जा</text>
+        <text x="941" y="302" text-anchor="middle" class="svg-sub">• दक्षता लगभग 70% (अत्यधिक)</text>
+        <text x="941" y="326" text-anchor="middle" class="svg-sub">• उत्पाद केवल शुद्ध पेयजल (H₂O)</text>
+        <text x="941" y="350" text-anchor="middle" class="svg-sub">• अपोलो अंतरिक्ष अभियान में प्रयुक्त</text>
+        <text x="941" y="378" text-anchor="middle" class="svg-note">उत्प्रेरक: Pt / Pd, अपघट्य: KOH</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Thermodynamics Systems & 4 Laws -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. ऊष्मागतिकी तंत्र के 3 प्रकार (Systems) व ऊष्मागतिकी के 4 नियम</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">ब्रह्मांड (Universe) = तंत्र (System) + परिवेश (Surroundings)</text>
+
+        <!-- खुला तंत्र -->
+        <rect x="45" y="78" width="315" height="175" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="202" y="106" text-anchor="middle" class="svg-label">1. खुला तंत्र (Open System)</text>
+        <text x="202" y="136" text-anchor="middle" class="svg-note">द्रव्यमान (Mass): आदान-प्रदान ✔</text>
+        <text x="202" y="160" text-anchor="middle" class="svg-note">ऊर्जा (Energy): आदान-प्रदान ✔</text>
+        <text x="202" y="198" text-anchor="middle" class="svg-sub">उदाहरण: खुले कप में गरम चाय,</text>
+        <text x="202" y="220" text-anchor="middle" class="svg-sub">मानव शरीर, खुला बर्तन</text>
+
+        <!-- बंद तंत्र -->
+        <rect x="392" y="78" width="315" height="175" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="106" text-anchor="middle" class="svg-label">2. बंद तंत्र (Closed System)</text>
+        <text x="550" y="136" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="12">द्रव्यमान (Mass): आदान-प्रदान ✘</text>
+        <text x="550" y="160" text-anchor="middle" class="svg-note">ऊर्जा (Energy): आदान-प्रदान ✔</text>
+        <text x="550" y="198" text-anchor="middle" class="svg-sub">उदाहरण: ढके हुए स्टील के बर्तन में चाय,</text>
+        <text x="550" y="220" text-anchor="middle" class="svg-sub">बंद प्रेशर कुकर (सीटी से पहले)</text>
+
+        <!-- विलगित तंत्र -->
+        <rect x="740" y="78" width="315" height="175" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="897" y="106" text-anchor="middle" class="svg-label">3. विलगित तंत्र (Isolated System)</text>
+        <text x="897" y="136" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="12">द्रव्यमान (Mass): आदान-प्रदान ✘</text>
+        <text x="897" y="160" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="12">ऊर्जा (Energy): आदान-प्रदान ✘</text>
+        <text x="897" y="198" text-anchor="middle" class="svg-sub">उदाहरण: आदर्श थर्मस फ्लास्क,</text>
+        <text x="897" y="220" text-anchor="middle" class="svg-sub">संपूर्ण ब्रह्मांड (Universe)</text>
+
+        <!-- नीचे 4 नियम -->
+        <rect x="45" y="275" width="1010" height="135" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <text x="550" y="302" text-anchor="middle" class="svg-label">ऊष्मागतिकी के 4 मूलभूत नियम (1-लाइन परीक्षा सार)</text>
+        <text x="70" y="330" class="svg-sub">• <strong>शून्यवाँ नियम (Zeroth Law):</strong> तापीय साम्य (Thermal Equilibrium) व <strong>तापमान (Temperature)</strong> की परिभाषा देता है।</text>
+        <text x="70" y="354" class="svg-sub">• <strong>प्रथम नियम (1st Law):</strong> ऊर्जा संरक्षण (ΔU = q + w) — ऊर्जा न उत्पन्न होती है न नष्ट, केवल रूप बदलती है।</text>
+        <text x="70" y="378" class="svg-sub">• <strong>द्वितीय नियम (2nd Law):</strong> ऊष्मा स्वतः गर्म से ठंडे की ओर बहती है; ब्रह्मांड की <strong>एन्ट्रॉपी (अव्यवस्था, ΔS)</strong> सदा बढ़ती है।</text>
+        <text x="70" y="402" class="svg-sub">• <strong>तृतीय नियम (3rd Law):</strong> परम शून्य (0 K) पर किसी पूर्ण शुद्ध क्रिस्टल की एन्ट्रॉपी <strong>शून्य (S = 0)</strong> होती है।</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Enthalpy, Entropy & Gibbs Free Energy -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. एंथैल्पी (ΔH), एन्ट्रॉपी (ΔS) व गिब्स मुक्त ऊर्जा (ΔG = ΔH − TΔS)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कोई अभिक्रिया अपने आप (Spontaneous) होगी या नहीं — इसका अंतिम फैसला ΔG करता है!</text>
+
+        <!-- ΔG के 3 परिणाम -->
+        <rect x="45" y="80" width="320" height="125" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="205" y="112" text-anchor="middle" class="svg-label">ΔG &lt; 0 (ऋणात्मक / −ve)</text>
+        <text x="205" y="142" text-anchor="middle" class="svg-note">अभिक्रिया स्वतःप्रवर्तित (Spontaneous)</text>
+        <text x="205" y="172" text-anchor="middle" class="svg-sub">अपने आप आगे बढ़ेगी (जैसे जंग लगना)</text>
+
+        <rect x="390" y="80" width="320" height="125" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="550" y="112" text-anchor="middle" class="svg-label">ΔG = 0 (शून्य)</text>
+        <text x="550" y="142" text-anchor="middle" class="svg-note">साम्यावस्था (Equilibrium)</text>
+        <text x="550" y="172" text-anchor="middle" class="svg-sub">अग्र व पश्च अभिक्रिया की गति बराबर</text>
+
+        <rect x="735" y="80" width="320" height="125" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="895" y="112" text-anchor="middle" class="svg-label">ΔG &gt; 0 (धनात्मक / +ve)</text>
+        <text x="895" y="142" text-anchor="middle" class="svg-note">अस्वतःप्रवर्तित (Non-Spontaneous)</text>
+        <text x="895" y="172" text-anchor="middle" class="svg-sub">बाहरी ऊर्जा दिए बिना संभव नहीं</text>
+
+        <!-- एन्ट्रॉपी क्रम व 4 शर्तें -->
+        <rect x="45" y="230" width="1010" height="175" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="550" y="260" text-anchor="middle" class="svg-label">एन्ट्रॉपी (Entropy, S) = अणुओं की अव्यवस्था (Randomness) का माप</text>
+        <text x="550" y="288" text-anchor="middle" class="svg-note">एन्ट्रॉपी का क्रम: गैस (Gas) &gt; द्रव (Liquid) &gt; ठोस (Solid)  |  तापमान बढ़ने पर एन्ट्रॉपी बढ़ती है (ΔS &gt; 0)</text>
+        <line x1="80" y1="306" x2="1020" y2="306" stroke="#93c5fd" stroke-width="2"/>
+        <text x="550" y="334" text-anchor="middle" class="svg-sub">• यदि ΔH = −ve (ऊष्माक्षेपी) और ΔS = +ve (अव्यवस्था बढ़े) → <strong>हर तापमान पर स्वतःप्रवर्तित (ΔG सदा −ve)</strong></text>
+        <text x="550" y="360" text-anchor="middle" class="svg-sub">• यदि ΔH = +ve (ऊष्माशोषी) और ΔS = −ve (अव्यवस्था घटे) → <strong>कभी स्वतःप्रवर्तित नहीं (ΔG सदा +ve)</strong></text>
+        <text x="550" y="386" text-anchor="middle" class="svg-note">• बर्फ का पिघलना (ΔH=+ve, ΔS=+ve) उच्च ताप पर स्वतः होता है; पानी का जमना (ΔH=−ve, ΔS=−ve) निम्न ताप पर!</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. गैल्वेनिक (डेनियल) सेल व LOAN ट्रिक</h2>
+      <div class="sub-tag">रासायनिक ऊर्जा → विद्युत ऊर्जा | Zn (एनोड −) व Cu (कैथोड +)</div>
+      <p><strong>लवण सेतु (Salt Bridge)</strong> हटाते ही परिपथ टूट जाता है और वोल्टेज शून्य (0 V) हो जाता है। इसमें अक्रिय विद्युत अपघट्य (KCl, KNO₃ या NH₄NO₃) भरा होता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. विद्युत अपघटन, विद्युत लेपन व फैराडे के नियम</h2>
+      <div class="sub-tag">1 फैराडे (1 F) = 96,500 कूलॉम | W = Z · I · t</div>
+      <p><strong>याद रखें:</strong> चाहे गैल्वेनिक सेल हो या विद्युत अपघटनी सेल — <strong>एनोड पर हमेशा ऑक्सीकरण</strong> और <strong>कैथोड पर हमेशा अपचयन</strong> होता है (केवल +/− चिह्न बदलते हैं)।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. प्राथमिक, द्वितीयक व ईंधन सेल (Batteries)</h2>
+      <div class="sub-tag">शुष्क सेल (1.5V) | लेड-एसिड (H₂SO₄) | Li-ion (मोबाइल/EV) | ईंधन सेल (H₂+O₂)</div>
+      <p>घड़ियों और कैलकुलेटर में प्रयुक्त <strong>बटन सेल (मर्करी सेल)</strong> का वोल्टेज पूरे जीवनकाल में स्थिर (1.35 V) रहता है क्योंकि इसमें कोई आयन सांद्रता नहीं बदलती।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. ऊष्मागतिकी तंत्र व 4 मूलभूत नियम</h2>
+      <div class="sub-tag">खुला, बंद व विलगित तंत्र | शून्यवाँ, प्रथम, द्वितीय व तृतीय नियम</div>
+      <p>ऊष्मागतिकी का प्रथम नियम ऊर्जा की मात्रा (संरक्षण) बताता है, जबकि द्वितीय नियम यह बताता है कि प्रक्रिया किस <strong>दिशा</strong> में होगी।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. एंथैल्पी (ΔH), एन्ट्रॉपी (ΔS) व गिब्स ऊर्जा (ΔG)</h2>
+      <div class="sub-tag">ΔG = ΔH − TΔS | स्वतःप्रवर्तिता की शर्त: ΔG &lt; 0</div>
+      <p>गैस के अणु सबसे अधिक स्वतंत्र होते हैं, इसलिए उनकी एन्ट्रॉपी (अव्यवस्था) सबसे अधिक होती है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° DEEP DIVE NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 6: विद्युत रसायन व ऊष्मागतिकी — 360° गहन परीक्षा नोट्स</h2>
+
+  <h3>1. विद्युत अपघट्य (Electrolytes) व गैल्वेनिक बनाम विद्युत अपघटनी सेल</h3>
+  <p>वे पदार्थ जो गलित अवस्था या जलीय विलयन में आयनों में टूटकर विद्युत धारा प्रवाहित करते हैं, <strong>विद्युत अपघट्य</strong> कहलाते हैं (प्रबल: NaCl, HCl, NaOH; दुर्बल: CH₃COOH, NH₄OH)। जो आयन नहीं बनाते वे <strong>विद्युत अनपघट्य</strong> कहलाते हैं (जैसे चीनी, ग्लूकोज़, यूरिया, शुद्ध आसुत जल)।</p>
+  <table>
+    <thead>
+      <tr><th>विशेषता</th><th>गैल्वेनिक / वोल्टीय सेल (Galvanic Cell)</th><th>विद्युत अपघटनी सेल (Electrolytic Cell)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>ऊर्जा रूपांतरण</strong></td><td><strong>रासायनिक ऊर्जा → विद्युत ऊर्जा</strong></td><td><strong>विद्युत ऊर्जा → रासायनिक ऊर्जा</strong></td></tr>
+      <tr><td><strong>अभिक्रिया की प्रकृति</strong></td><td>स्वतःप्रवर्तित (Spontaneous, <strong>ΔG &lt; 0</strong>)</td><td>अस्वतःप्रवर्तित (Non-spontaneous, <strong>ΔG &gt; 0</strong>)</td></tr>
+      <tr><td><strong>एनोड (Anode)</strong></td><td><strong>ऋणात्मक (−)</strong> — यहाँ ऑक्सीकरण होता है।</td><td><strong>धनात्मक (+)</strong> — यहाँ भी ऑक्सीकरण होता है।</td></tr>
+      <tr><td><strong>कैथोड (Cathode)</strong></td><td><strong>धनात्मक (+)</strong> — यहाँ अपचयन होता है।</td><td><strong>ऋणात्मक (−)</strong> — यहाँ भी अपचयन होता है।</td></tr>
+      <tr><td><strong>लवण सेतु (Salt Bridge)</strong></td><td>आवश्यक है (दो अलग बीकर जोड़ने को)।</td><td>आवश्यक नहीं (एक ही टैंक में दोनों इलेक्ट्रोड)।</td></tr>
+      <tr><td><strong>उदाहरण</strong></td><td>डेनियल सेल, शुष्क सेल, कार बैटरी (डिस्चार्ज होते समय)।</td><td>विद्युत लेपन, जल का अपघटन, बैटरी चार्ज करना।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. मानक हाइड्रोजन इलेक्ट्रोड (SHE) व विद्युत रासायनिक श्रेणी</h3>
+  <ul>
+    <li><strong>मानक हाइड्रोजन इलेक्ट्रोड (SHE):</strong> इसका मानक इलेक्ट्रोड विभव (E°) सभी तापों पर <strong>0.00 वोल्ट (शून्य)</strong> माना जाता है। अन्य सभी धातुओं का विभव इसी के सापेक्ष मापा जाता है।</li>
+    <li><strong>विद्युत रासायनिक श्रेणी के 2 चरम बिंदु (अति-महत्वपूर्ण):</strong>
+      <br>• <strong>लिथियम (Li):</strong> सबसे कम अपचयन विभव (−3.05 V) → <strong>प्रबलतम अपचायक (Strongest Reducing Agent)</strong>।
+      <br>• <strong>फ्लोरीन (F₂):</strong> सबसे अधिक अपचयन विभव (+2.87 V) → <strong>प्रबलतम ऑक्सीकारक (Strongest Oxidizing Agent)</strong>।</li>
+  </ul>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">3. फैराडे के नियम व उलझाने वाली गणनाएँ (Solved Numericals):</span>
+    <ul>
+      <li><strong>मूल सूत्र:</strong> <strong>Q = I × t</strong> (आवेश = धारा × समय सेकंड में) | <strong>1 फैराडे (1 F) = 96,500 कूलॉम</strong> (1 मोल इलेक्ट्रॉन का आवेश)।</li>
+      <li><strong>उदाहरण 1:</strong> CuSO₄ विलयन से <strong>1 मोल ताँबा (Cu, 63.5 g)</strong> जमा करने के लिए कितने फैराडे आवेश चाहिए?
+        <br><em>हल:</em> <span class="rxn-line">Cu²⁺ + 2e⁻ → Cu</span> — यहाँ 2 मोल इलेक्ट्रॉन लग रहे हैं, इसलिए <strong>2 फैराडे (2 × 96,500 C)</strong> आवेश चाहिए।</li>
+      <li><strong>उदाहरण 2:</strong> Al₂O₃ से <strong>1 मोल ऐलुमिनियम (Al, 27 g)</strong> निकालने के लिए कितने फैराडे चाहिए?
+        <br><em>हल:</em> <span class="rxn-line">Al³⁺ + 3e⁻ → Al</span> → <strong>3 फैराडे</strong>। (इसी तरह Na⁺ से Na के लिए <strong>1 फैराडे</strong>)।</li>
+      <li><strong>उदाहरण 3:</strong> यदि किसी परिपथ में <strong>2 एम्पियर (I)</strong> धारा <strong>10 मिनट (600 s)</strong> तक प्रवाहित हो, तो कुल आवेश (Q) कितना होगा?
+        <br><em>हल:</em> Q = 2 × 600 = <strong>1200 कूलॉम</strong> (ध्यान रखें: समय हमेशा <em>सेकंड</em> में बदलना है!)।</li>
+    </ul>
+  </div>
+
+  <h3>4. ऊष्मागतिकी प्रक्रम (Thermodynamic Processes) व अवस्था फलन</h3>
+  <p><strong>अवस्था फलन (State Functions):</strong> वे गुण जो केवल प्रारंभिक व अंतिम अवस्था पर निर्भर करते हैं, पथ पर नहीं—जैसे <strong>दाब (P), आयतन (V), ताप (T), आंतरिक ऊर्जा (U), एंथैल्पी (H), एन्ट्रॉपी (S), गिब्स ऊर्जा (G)</strong>। इसके विपरीत <strong>ऊष्मा (q) और कार्य (w) पथ फलन (Path Functions)</strong> हैं।</p>
+  <table>
+    <thead>
+      <tr><th>प्रक्रम (Process)</th><th>क्या स्थिर रहता है?</th><th>मुख्य सूत्र / उदाहरण</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>समतापी (Isothermal)</strong></td><td>तापमान स्थिर (<strong>ΔT = 0</strong>)</td><td>आदर्श गैस के लिए ΔU = 0; बॉयल का नियम (PV = नियतांक)।</td></tr>
+      <tr><td><strong>रुद्धोष्म (Adiabatic)</strong></td><td>ऊष्मा का आदान-प्रदान नहीं (<strong>q = 0</strong>)</td><td><strong>साइकिल के टायर का अचानक फटना</strong> (तेज़ी से होने पर ठंडा महसूस होता है)।</td></tr>
+      <tr><td><strong>समदाबी (Isobaric)</strong></td><td>दाब स्थिर (<strong>ΔP = 0</strong>)</td><td>खुले बर्तन में पानी का उबलना (वायुमंडलीय दाब स्थिर)।</td></tr>
+      <tr><td><strong>समआयतनी (Isochoric)</strong></td><td>आयतन स्थिर (<strong>ΔV = 0</strong>)</td><td>बंद कठोर सिलेंडर में गैस गर्म करना; किया गया कार्य <strong>w = 0</strong>।</td></tr>
+      <tr><td><strong>चक्रीय (Cyclic)</strong></td><td>प्रारंभिक व अंतिम अवस्था समान</td><td>कुल <strong>ΔU = 0</strong> और <strong>ΔH = 0</strong>।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5. गहन व विस्तीर्ण गुण (Intensive vs Extensive) और हेस का नियम</h3>
+  <ul>
+    <li><strong>गहन गुण (Intensive Properties — मात्रा पर निर्भर नहीं):</strong> तापमान, दाब, घनत्व, क्वथनांक, गलनांक, pH, श्यानता, पृष्ठ तनाव, अपवर्तनांक। (जैसे: 1 गिलास पानी और 1 बाल्टी पानी दोनों का क्वथनांक 100°C ही होता है)।</li>
+    <li><strong>विस्तीर्ण गुण (Extensive Properties — पदार्थ की मात्रा पर निर्भर):</strong> द्रव्यमान, आयतन, आंतरिक ऊर्जा (U), एंथैल्पी (H), एन्ट्रॉपी (S), ऊष्मा धारिता।</li>
+    <li><strong>हेस का नियम (Hess's Law):</strong> किसी रासायनिक अभिक्रिया में कुल एंथैल्पी परिवर्तन (ΔH) हमेशा समान रहता है, चाहे वह अभिक्रिया <strong>एक चरण में हो या अनेक चरणों में</strong>।</li>
+  </ul>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>शुद्ध आसुत जल (Distilled Water):</strong> विद्युत का <strong>कुचालक</strong> होता है क्योंकि इसमें मुक्त आयन नहीं होते (नल का पानी लवणों के कारण सुचालक है)।</li>
+      <li><strong>एनोड पर हमेशा ऑक्सीकरण:</strong> सेल चाहे कोई भी हो, एनोड पर ऑक्सीकरण और कैथोड पर अपचयन ही होता है—छात्र अक्सर चिह्न (+/−) से भ्रमित हो जाते हैं।</li>
+      <li><strong>कार बैटरी में एसिड:</strong> लेड-एसिड बैटरी में लगभग <strong>38% सल्फ्यूरिक अम्ल (H₂SO₄)</strong> होता है।</li>
+      <li><strong>टायर का अचानक फटना:</strong> यह <strong>रुद्धोष्म प्रक्रम (Adiabatic Process)</strong> है, समतापी नहीं!</li>
+      <li><strong>ऊष्मा (q) और कार्य (w):</strong> ये दोनों <em>अवस्था फलन नहीं</em>, बल्कि <strong>पथ फलन (Path Functions)</strong> हैं।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (15 High-Yield Quiz Questions — टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: गैल्वेनिक (डेनियल) सेल किस ऊर्जा को किस ऊर्जा में बदलता है?</summary><div class="quiz-ans"><strong>रासायनिक ऊर्जा को विद्युत ऊर्जा में</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: कार व इन्वर्टर की लेड संचायक बैटरी में किस अम्ल का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>सल्फ्यूरिक अम्ल (H₂SO₄, ~38%)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: 1 फैराडे (1 F) कितने कूलॉम आवेश के बराबर होता है?</summary><div class="quiz-ans"><strong>96,500 कूलॉम</strong> (1 मोल इलेक्ट्रॉनों का कुल आवेश)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: विद्युत लेपन (Electroplating) में जिस वस्तु पर परत चढ़ानी होती है, उसे कौन-सा इलेक्ट्रोड बनाते हैं?</summary><div class="quiz-ans"><strong>कैथोड (ऋणात्मक इलेक्ट्रोड, −)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: शुष्क सेल (Dry Cell) में एनोड और कैथोड किसके बने होते हैं?</summary><div class="quiz-ans">एनोड (−): <strong>जिंक (Zn)</strong> का पात्र | कैथोड (+): <strong>कार्बन (ग्रेफाइट)</strong> की छड़।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: विद्युत रासायनिक श्रेणी में प्रबलतम अपचायक और प्रबलतम ऑक्सीकारक कौन हैं?</summary><div class="quiz-ans">प्रबलतम अपचायक: <strong>लिथियम (Li)</strong> | प्रबलतम ऑक्सीकारक: <strong>फ्लोरीन (F₂)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: अंतरिक्ष यानों (अपोलो अभियान) में प्रयुक्त H₂–O₂ ईंधन सेल का उप-उत्पाद क्या होता है?</summary><div class="quiz-ans"><strong>शुद्ध पेयजल (H₂O)</strong> — यह पूरी तरह प्रदूषण-मुक्त होता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: मानक हाइड्रोजन इलेक्ट्रोड (SHE) का विभव कितना माना जाता है?</summary><div class="quiz-ans"><strong>शून्य (0.00 वोल्ट)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: थर्मस फ्लास्क किस प्रकार के ऊष्मागतिकी तंत्र का उदाहरण है?</summary><div class="quiz-ans"><strong>विलगित तंत्र (Isolated System)</strong> — न द्रव्यमान बाहर जाता है न ऊष्मा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: ऊष्मागतिकी का कौन-सा नियम 'तापमान (Temperature)' की अवधारणा देता है?</summary><div class="quiz-ans"><strong>शून्यवाँ नियम (Zeroth Law of Thermodynamics)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: किसी अभिक्रिया के स्वतःप्रवर्तित (Spontaneous) होने के लिए गिब्स मुक्त ऊर्जा (ΔG) का मान कैसा होना चाहिए?</summary><div class="quiz-ans"><strong>ऋणात्मक (ΔG &lt; 0)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: साइकिल के टायर का अचानक फटना किस ऊष्मागतिकी प्रक्रम का उदाहरण है?</summary><div class="quiz-ans"><strong>रुद्धोष्म प्रक्रम (Adiabatic Process, q = 0)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: ठोस, द्रव और गैस में किसकी एन्ट्रॉपी (अव्यवस्था) सर्वाधिक होती है?</summary><div class="quiz-ans"><strong>गैस (Gas)</strong> की।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: Cu²⁺ से 1 मोल ताँबा (Cu) जमा करने के लिए कितने फैराडे आवेश की आवश्यकता होगी?</summary><div class="quiz-ans"><strong>2 फैराडे</strong> (क्योंकि Cu²⁺ + 2e⁻ → Cu)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: तापमान और घनत्व गहन (Intensive) गुण हैं या विस्तीर्ण (Extensive) गुण?</summary><div class="quiz-ans"><strong>गहन गुण (Intensive Properties)</strong> — क्योंकि ये पदार्थ की मात्रा पर निर्भर नहीं करते।</div></details>
+</section>
+
+</body>
+</html>
