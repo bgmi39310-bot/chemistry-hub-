@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 14: पर्यावरणीय रसायन व प्रदूषण (Environmental Chemistry) — महा-विज़ुअल एडिशन</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 80px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #0c4a6e 100%);
+    border: 1px solid #34d399;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.22);
+  }
+  header .badge {
+    display: inline-block;
+    background: #34d399;
+    color: #022c22;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #a7f3d0; }
+
+  /* Pure CSS Tabs */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #059669, #0284c7);
+    border-color: #6ee7b7;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(52, 211, 153, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #34d399;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #34d399; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #34d399;
+    color: #022c22;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.82;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 7px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #34d399;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-blue { border-top-color: #38bdf8; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #6ee7b7;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p, .trick-banner li { font-size: 14.2px; color: #e0e7ff; line-height: 1.78; }
+  .trick-banner ul { padding-left: 20px; margin-top: 6px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #047857; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #059669;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #0284c7; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">FINAL CHAPTER • MEGA VISUAL EDITION • CHAPTER 14</span>
+  <h1>अध्याय 14: पर्यावरणीय रसायन व प्रदूषण (Environmental Chemistry &amp; Pollution)</h1>
+  <p>ग्रीनहाउस प्रभाव, ओज़ोन छिद्र, अम्ल वर्षा, जल प्रदूषण (BOD) व स्मॉग — 100% Pure HTML+CSS</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="env-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="env-tab" id="t2" class="tab-radio">
+  <input type="radio" name="env-tab" id="t3" class="tab-radio">
+  <input type="radio" name="env-tab" id="t4" class="tab-radio">
+  <input type="radio" name="env-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. हरितगृह प्रभाव (Greenhouse)</label>
+    <label for="t2" class="tab-label">2. ओज़ोन परत क्षरण (CFC)</label>
+    <label for="t3" class="tab-label">3. अम्ल वर्षा (Acid Rain)</label>
+    <label for="t4" class="tab-label">4. जल प्रदूषण, सुपोषण व BOD</label>
+    <label for="t5" class="tab-label">5. स्मॉग व भोपाल गैस त्रासदी</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Greenhouse Effect Visual -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrSun" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/></marker>
+          <marker id="arrHeat" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#dc2626"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. हरितगृह प्रभाव (Greenhouse Effect) व वैश्विक तापन (Global Warming)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">ग्रीनहाउस गैसें सूर्य की किरणों को पृथ्वी पर आने देती हैं, पर वापस जाने वाली अवरक्त (IR) ऊष्मा को रोक लेती हैं</text>
+
+        <!-- सूर्य -->
+        <circle cx="120" cy="125" r="42" fill="#facc15" stroke="#ea580c" stroke-width="3"/>
+        <text x="120" y="130" text-anchor="middle" fill="#7c2d12" font-weight="900" font-size="14">सूर्य</text>
+
+        <!-- ग्रीनहाउस गैस परत (कंबल) -->
+        <path d="M40,210 Q320,165 620,210" fill="none" stroke="#94a3b8" stroke-width="26" opacity="0.55" stroke-linecap="round"/>
+        <text x="340" y="198" text-anchor="middle" fill="#0f172a" font-weight="800" font-size="12.5">ग्रीनहाउस गैसों की परत (CO₂, CH₄, N₂O, जलवाष्प, CFC)</text>
+
+        <!-- पृथ्वी की सतह -->
+        <path d="M40,360 Q320,315 620,360 L620,405 L40,405 Z" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>
+        <text x="330" y="382" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="15">पृथ्वी की सतह (तापमान ↑ → ग्लोबल वार्मिंग)</text>
+
+        <!-- आने वाली किरण -->
+        <line x1="155" y1="155" x2="275" y2="330" stroke="#f59e0b" stroke-width="4" marker-end="url(#arrSun)"/>
+        <text x="180" y="275" fill="#b45309" font-weight="800" font-size="12">सूर्य प्रकाश</text>
+
+        <!-- परावर्तित अवरक्त ऊष्मा (वापस टकराकर नीचे) -->
+        <line x1="305" y1="330" x2="400" y2="215" stroke="#dc2626" stroke-width="4" marker-end="url(#arrHeat)"/>
+        <line x1="415" y1="215" x2="500" y2="335" stroke="#dc2626" stroke-width="4" stroke-dasharray="6 4" marker-end="url(#arrHeat)"/>
+        <text x="485" y="265" fill="#dc2626" font-weight="800" font-size="12">फँसी हुई IR ऊष्मा</text>
+
+        <!-- दायाँ बॉक्स: प्रमुख गैसें -->
+        <rect x="655" y="82" width="405" height="320" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="857" y="112" text-anchor="middle" class="svg-label">प्रमुख ग्रीनहाउस गैसें (ट्रिक: "मीना का जलवा")</text>
+        <text x="680" y="150" class="svg-sub">• <strong>मी</strong> — मीथेन (CH₄) — ~20% योगदान</text>
+        <text x="680" y="182" class="svg-sub">• <strong>ना</strong> — नाइट्रस ऑक्साइड (N₂O) — ~6%</text>
+        <text x="680" y="214" class="svg-sub">• <strong>का</strong> — कार्बन डाइऑक्साइड (CO₂) — <strong>~60% (सर्वाधिक!)</strong></text>
+        <text x="680" y="246" class="svg-sub">• <strong>जलवा</strong> — जलवाष्प (H₂O) — प्राकृतिक रूप से सर्वाधिक</text>
+        <text x="680" y="278" class="svg-sub">• <strong>CFC (क्लोरोफ्लोरोकार्बन)</strong> — ~14% योगदान</text>
+        <rect x="680" y="305" width="355" height="72" rx="8" fill="#fee2e2"/>
+        <text x="857" y="332" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13">ग्लोबल वार्मिंग रोकने का समझौता:</text>
+        <text x="857" y="356" text-anchor="middle" class="svg-note">क्योटो प्रोटोकॉल (1997, जापान) व पेरिस समझौता (2015)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Ozone Layer Depletion -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. ओज़ोन परत क्षरण (Ozone Layer Depletion) — समतापमंडल (Stratosphere)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">ओज़ोन परत (O₃) सूर्य की घातक पराबैंगनी (UV-B) किरणों को रोककर हमें त्वचा कैंसर व मोतियाबिंद से बचाती है</text>
+
+        <!-- समतापमंडल ओज़ोन पट्टी -->
+        <rect x="55" y="135" width="520" height="58" rx="14" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+        <text x="190" y="169" text-anchor="middle" fill="#fff" font-weight="800" font-size="14">ओज़ोन परत (O₃)</text>
+        <!-- ओज़ोन छिद्र -->
+        <ellipse cx="430" cy="164" rx="58" ry="26" fill="#fef2f2" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 3"/>
+        <text x="430" y="169" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="12">ओज़ोन छिद्र</text>
+
+        <!-- UV किरणें -->
+        <line x1="180" y1="75" x2="180" y2="132" stroke="#7c3aed" stroke-width="4"/>
+        <text x="180" y="112" text-anchor="middle" fill="#7c3aed" font-weight="800" font-size="12">UV रुकी ✔</text>
+        <line x1="430" y1="75" x2="430" y2="335" stroke="#dc2626" stroke-width="5" stroke-dasharray="8 4"/>
+        <text x="488" y="260" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="12.5">UV किरणें नीचे आईं!</text>
+
+        <!-- नीचे AC/फ्रिज -->
+        <rect x="85" y="325" width="175" height="65" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="172" y="352" text-anchor="middle" class="svg-label">AC, फ्रिज, एयरोसोल</text>
+        <text x="172" y="374" text-anchor="middle" class="svg-note">CFC (फ्रीऑन) उत्सर्जन ↑</text>
+        <path d="M260,340 Q340,260 395,192" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="5 3"/>
+
+        <!-- दायाँ बॉक्स: तथ्य -->
+        <rect x="615" y="82" width="440" height="320" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="835" y="112" text-anchor="middle" class="svg-label">ओज़ोन परत के 6 महत्वपूर्ण परीक्षा तथ्य</text>
+        <text x="640" y="150" class="svg-sub">• <strong>कहाँ पाई जाती है:</strong> समतापमंडल (Stratosphere, 15–35 km)</text>
+        <text x="640" y="182" class="svg-sub">• <strong>मोटाई मापने की इकाई:</strong> <strong>डॉब्सन इकाई (Dobson Unit — DU)</strong></text>
+        <text x="640" y="214" class="svg-sub">• <strong>मुख्य अपराधी:</strong> <strong>CFC</strong> का एक क्लोरीन (Cl•) मूलक 1 लाख O₃</text>
+        <text x="640" y="236" class="svg-sub">  अणुओं को नष्ट कर देता है (Cl• + O₃ → ClO• + O₂)</text>
+        <text x="640" y="270" class="svg-sub">• <strong>पहला ओज़ोन छिद्र:</strong> 1985 में <strong>अंटार्कटिका</strong> के ऊपर देखा गया</text>
+        <text x="640" y="302" class="svg-sub">• <strong>अंतर्राष्ट्रीय समझौता:</strong> <strong>मॉन्ट्रियल प्रोटोकॉल (16 सितं. 1987)</strong></text>
+        <text x="640" y="336" class="svg-note">• <strong>विश्व ओज़ोन दिवस:</strong> प्रतिवर्ष <strong>16 सितंबर</strong> को मनाया जाता है!</text>
+        <text x="640" y="368" class="svg-sub">• क्षोभमंडल की O₃ 'खराब ओज़ोन' (प्रदूषक) कहलाती है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Acid Rain Cycle -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. अम्ल वर्षा (Acid Rain — pH &lt; 5.6) व ताजमहल पर प्रभाव</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कारखानों व वाहनों से निकली SO₂ व NO₂ गैसें वर्षा के जल से क्रिया कर H₂SO₄ व HNO₃ बनाती हैं</text>
+
+        <!-- बादल -->
+        <ellipse cx="320" cy="135" rx="145" ry="44" fill="#64748b" stroke="#334155" stroke-width="2.5"/>
+        <text x="320" y="130" text-anchor="middle" fill="#fff" font-weight="800" font-size="13.5">SO₂ + NO₂ + वर्षा जल (H₂O)</text>
+        <text x="320" y="152" text-anchor="middle" fill="#fde047" font-weight="800" font-size="13">→ H₂SO₄ (~70%) + HNO₃ (~30%)</text>
+
+        <!-- अम्लीय बूँदें -->
+        <g stroke="#dc2626" stroke-width="3" stroke-dasharray="6 5">
+          <line x1="230" y1="185" x2="210" y2="300"/>
+          <line x1="310" y1="185" x2="290" y2="300"/>
+          <line x1="390" y1="185" x2="370" y2="300"/>
+        </g>
+
+        <!-- कारखाना -->
+        <rect x="65" y="315" width="110" height="75" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+        <rect x="85" y="265" width="22" height="50" fill="#334155"/>
+        <text x="120" y="358" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">चिमनी (SO₂)</text>
+
+        <!-- ताजमहल प्रतीक -->
+        <path d="M320,390 L320,335 Q375,285 430,335 L430,390 Z" fill="#fef3c7" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="375" y="368" text-anchor="middle" class="svg-label">ताजमहल (पीला)</text>
+
+        <!-- दायाँ बॉक्स -->
+        <rect x="545" y="82" width="510" height="320" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="800" y="112" text-anchor="middle" class="svg-label">अम्ल वर्षा के मुख्य परीक्षा बिंदु</text>
+        <text x="570" y="150" class="svg-sub">• <strong>pH मान:</strong> सामान्य वर्षा ≈ 5.6; अम्ल वर्षा = <strong>5.6 से कम</strong></text>
+        <text x="570" y="184" class="svg-sub">• <strong>मुख्य गैसें:</strong> सल्फर डाइऑक्साइड (SO₂) व नाइट्रोजन ऑक्साइड (NO₂)</text>
+        <text x="570" y="218" class="svg-sub">• <strong>ताजमहल का पीला पड़ना ('स्टोन कैंसर / मार्बल कैंसर'):</strong></text>
+        <text x="570" y="242" class="svg-note">  CaCO₃ (संगमरमर) + H₂SO₄ → CaSO₄ + H₂O + CO₂</text>
+        <text x="570" y="274" class="svg-sub">  (मथुरा तेल रिफ़ाइनरी से निकलने वाली SO₂ प्रमुख कारण)</text>
+        <text x="570" y="308" class="svg-sub">• <strong>अम्ल वर्षा का पहला देश:</strong> नॉर्वे व स्वीडन (झीलें मृत हो गईं)</text>
+        <text x="570" y="342" class="svg-note">• <strong>वायु प्रदूषण (SO₂) का प्राकृतिक सूचक:</strong> <strong>लाइकेन (Lichen)</strong></text>
+        <text x="570" y="372" class="svg-sub">  (जहाँ SO₂ प्रदूषण अधिक होता है, वहाँ लाइकेन नहीं उगते!)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Water Pollution, Eutrophication & BOD -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. जल प्रदूषण: सुपोषण (Eutrophication), शैवाल प्रस्फुटन व BOD</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">तालाब में नाइट्रेट/फॉस्फेट खाद मिलने से शैवाल बढ़ते हैं → घुली ऑक्सीजन (DO) घटती है → मछलियाँ मर जाती हैं</text>
+
+        <!-- तालाब -->
+        <rect x="55" y="135" width="465" height="245" rx="14" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+        <!-- ऊपर हरी शैवाल की परत -->
+        <rect x="58" y="138" width="459" height="44" rx="10" fill="#16a34a"/>
+        <text x="287" y="165" text-anchor="middle" fill="#fff" font-weight="800" font-size="13.5">शैवाल प्रस्फुटन (Algal Bloom — सूर्य प्रकाश रुका)</text>
+        <text x="287" y="235" text-anchor="middle" class="svg-label">बैक्टीरिया द्वारा अपघटन → घुली ऑक्सीजन (DO) ↓</text>
+        <text x="287" y="270" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="14">BOD ↑ (अधिक प्रदूषण) → मछलियाँ मरने लगती हैं!</text>
+        <text x="287" y="335" text-anchor="middle" class="svg-note">स्रोत: खेतों से बहकर आए नाइट्रेट (NO₃⁻) व फॉस्फेट (PO₄³⁻) उर्वरक</text>
+
+        <!-- दायाँ: BOD स्केल -->
+        <rect x="555" y="82" width="500" height="320" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="805" y="114" text-anchor="middle" class="svg-label">BOD (Biochemical Oxygen Demand) क्या है?</text>
+        <text x="805" y="146" text-anchor="middle" class="svg-sub">जल में मौजूद कार्बनिक कचरे को सड़ाने के लिए जीवाणुओं द्वारा</text>
+        <text x="805" y="168" text-anchor="middle" class="svg-sub">आवश्यक ऑक्सीजन की मात्रा को BOD कहते हैं (इकाई: ppm / mg/L)।</text>
+
+        <rect x="585" y="195" width="440" height="58" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="805" y="220" text-anchor="middle" class="svg-label">स्वच्छ जल (Clean Water): BOD &lt; 5 ppm</text>
+        <text x="805" y="242" text-anchor="middle" class="svg-sub">(घुली ऑक्सीजन DO अधिक होती है)</text>
+
+        <rect x="585" y="268" width="440" height="58" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="805" y="293" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13.5">अत्यधिक प्रदूषित जल: BOD ≥ 17 ppm</text>
+        <text x="805" y="315" text-anchor="middle" class="svg-sub">(BOD जितना अधिक, पानी उतना ही अधिक गंदा!)</text>
+
+        <text x="805" y="366" text-anchor="middle" class="svg-note">COD (Chemical Oxygen Demand) सदैव BOD से अधिक होता है (COD &gt; BOD)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Smog & Bhopal Gas Tragedy -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. स्मॉग (Smog = Smoke + Fog) के 2 प्रकार व भोपाल गैस त्रासदी</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">सामान्य स्मॉग (लंदन) ठंडे मौसम में SO₂ से बनता है; प्रकाश-रासायनिक स्मॉग (लॉस एंजिल्स) धूप में NO₂ + हाइड्रोकार्बन से</text>
+
+        <!-- लंदन स्मॉग -->
+        <rect x="45" y="82" width="490" height="190" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">1. सामान्य / लंदन स्मॉग (Classical Smog)</text>
+        <text x="290" y="140" text-anchor="middle" class="svg-note">मौसम: ठंडी व नम जलवायु (सुबह-शाम)</text>
+        <text x="290" y="168" text-anchor="middle" class="svg-sub">• घटक: धुआँ + कोहरा + <strong>सल्फर डाइऑक्साइड (SO₂)</strong></text>
+        <text x="290" y="196" text-anchor="middle" class="svg-sub">• रासायनिक प्रकृति: <strong>अपचायक स्मॉग (Reducing Smog)</strong></text>
+        <text x="290" y="226" text-anchor="middle" class="svg-sub">• मुख्य स्रोत: कोयले का दहन</text>
+
+        <!-- लॉस एंजिल्स स्मॉग -->
+        <rect x="565" y="82" width="490" height="190" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">2. प्रकाश-रासायनिक / लॉस एंजिल्स स्मॉग</text>
+        <text x="810" y="140" text-anchor="middle" class="svg-note">मौसम: गर्म, शुष्क व तेज़ धूप (सूर्य प्रकाश)</text>
+        <text x="810" y="168" text-anchor="middle" class="svg-sub">• घटक: <strong>O₃ + PAN (पेरॉक्सीएसिटिल नाइट्रेट)</strong> + NO₂</text>
+        <text x="810" y="196" text-anchor="middle" class="svg-sub">• रासायनिक प्रकृति: <strong>ऑक्सीकारक स्मॉग (Oxidizing Smog)</strong></text>
+        <text x="810" y="226" text-anchor="middle" class="svg-sub">• प्रभाव: आँखों में तेज़ जलन (PAN व एक्रोलीन के कारण)</text>
+
+        <!-- भोपाल गैस त्रासदी -->
+        <rect x="45" y="294" width="1010" height="108" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+        <text x="550" y="324" text-anchor="middle" fill="#b91c1c" font-weight="900" font-size="16">भोपाल गैस त्रासदी (2–3 दिसंबर 1984 — यूनियन कार्बाइड इंडिया लिमिटेड)</text>
+        <text x="550" y="352" text-anchor="middle" class="svg-label">रिसाव हुई विषैली गैस: मिथाइल आइसोसायनेट (MIC — CH₃NCO)</text>
+        <text x="550" y="378" text-anchor="middle" class="svg-sub">याद रखें: यह 'मिथाइल आइसोसायनेट (Isocyanate)' है, 'साइनाइड' नहीं! (कीटनाशक सेविन बनाने में प्रयुक्त)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. हरितगृह प्रभाव व ग्लोबल वार्मिंग</h2>
+      <p><strong>CO₂</strong> ग्लोबल वार्मिंग के लिए सर्वाधिक ज़िम्मेदार गैस है। बिना प्राकृतिक ग्रीनहाउस प्रभाव के पृथ्वी का औसत तापमान −18°C होता (अभी +15°C है)।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. ओज़ोन परत क्षरण</h2>
+      <p>16 सितंबर 1987 को कनाडा में <strong>मॉन्ट्रियल प्रोटोकॉल</strong> पर हस्ताक्षर हुए थे—इसे इतिहास का सबसे सफल पर्यावरणीय समझौता माना जाता है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. अम्ल वर्षा (Acid Rain)</h2>
+      <p>अम्ल वर्षा शब्द का सबसे पहले प्रयोग <strong>रॉबर्ट एंगस स्मिथ (1872)</strong> ने किया था।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. जल प्रदूषण व BOD</h2>
+      <p><strong>याद रखें:</strong> प्रदूषित पानी का <strong>BOD अधिक</strong> होता है और <strong>घुली ऑक्सीजन (DO) कम</strong> होती है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. स्मॉग व भोपाल गैस त्रासदी</h2>
+      <p>प्रकाश-रासायनिक स्मॉग में बनने वाला <strong>PAN (Peroxyacetyl Nitrate)</strong> और ओज़ोन (O₃) <strong>द्वितीयक प्रदूषक (Secondary Pollutants)</strong> हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- MEGA DEEP-DIVE NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: DISEASES CAUSED BY WATER/HEAVY METAL POLLUTION -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>जल प्रदूषण व भारी धातुओं से होने वाले प्रमुख रोग (100% Exam Table)</h2></div>
+  <table>
+    <thead>
+      <tr><th>रोग का नाम</th><th>ज़िम्मेदार प्रदूषक / धातु</th><th>मुख्य लक्षण व तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>मिनामाता रोग (Minamata)</strong></td><td><strong>पारा (Mercury, Hg)</strong></td><td>जापान की मिनामाता खाड़ी से शुरू; तंत्रिका तंत्र को नुकसान।</td></tr>
+      <tr><td><strong>इटाई-इटाई रोग (Itai-Itai)</strong></td><td><strong>कैडमियम (Cadmium, Cd)</strong></td><td>हड्डियों व जोड़ों में असहनीय दर्द ("आउच-आउच" रोग, जापान)।</td></tr>
+      <tr><td><strong>ब्लू बेबी सिंड्रोम (Blue Baby)</strong></td><td><strong>नाइट्रेट (NO₃⁻)</strong> की अधिकता</td><td>शिशुओं के रक्त में हीमोग्लोबिन O₂ नहीं ले जा पाता → शरीर नीला पड़ना।</td></tr>
+      <tr><td><strong>ब्लैक फुट रोग (Black Foot)</strong></td><td><strong>आर्सेनिक (Arsenic, As)</strong></td><td>भूमिगत जल (प. बंगाल/बिहार) में आर्सेनिक से त्वचा व पैरों पर धब्बे।</td></tr>
+      <tr><td><strong>फ्लोरोसिस (नॉक-नी सिंड्रोम)</strong></td><td><strong>फ्लोराइड (F⁻)</strong> की अधिकता</td><td>दाँतों का पीला पड़ना व हड्डियों/घुटनों का मुड़ना।</td></tr>
+      <tr><td><strong>प्लम्बिज्म (Plumbism)</strong></td><td><strong>सीसा (Lead, Pb)</strong></td><td>मस्तिष्क व गुर्दों को क्षति (पुराने पेंट व पेट्रोल से)।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2: PRIMARY VS SECONDARY POLLUTANTS & CARBON MONOXIDE -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>प्राथमिक बनाम द्वितीयक प्रदूषक व 'साइलेंट किलर' CO</h2></div>
+  <div class="card-grid">
+    <div class="f-card c-blue">
+      <span class="tag">सीधे स्रोत से निकलें</span>
+      <h3>प्राथमिक प्रदूषक (Primary)</h3>
+      <p>जो सीधे कारखानों या वाहनों से उसी रूप में निकलते हैं — <strong>CO, CO₂, SO₂, NO, प्लास्टिक, धूलकण (PM2.5, PM10)</strong>।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">वायुमंडल में क्रिया से बनें</span>
+      <h3>द्वितीयक प्रदूषक (Secondary)</h3>
+      <p>जो प्राथमिक प्रदूषकों की आपसी क्रिया से बनते हैं — <strong>ओज़ोन (O₃), PAN, H₂SO₄, HNO₃, स्मॉग</strong>।</p>
+    </div>
+    <div class="f-card c-rose">
+      <span class="tag">दम घोंटू गैस (Silent Killer)</span>
+      <h3>कार्बन मोनोऑक्साइड (CO)</h3>
+      <p>बंद कमरे में कोयला/अंगीठी जलाने से बनती है। यह हीमोग्लोबिन से ऑक्सीजन की तुलना में <strong>200–300 गुना तेज़ी से जुड़कर कार्बोक्सी-हीमोग्लोबिन</strong> बनाती है, जिससे दम घुटकर मृत्यु हो जाती है।</p>
+    </div>
+    <div class="f-card">
+      <span class="tag">प्रदूषण-मुक्त रसायन</span>
+      <h3>हरित रसायन (Green Chemistry)</h3>
+      <p>रासायनिक प्रक्रियाओं को इस तरह डिज़ाइन करना कि विषैला कचरा न बने। जैसे: ड्राई क्लीनिंग में विषैले टेट्राक्लोरोएथीन की जगह <strong>द्रवित CO₂</strong> का उपयोग; कागज़ ब्लीचिंग में Cl₂ की जगह <strong>H₂O₂</strong>।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: INTERNATIONAL ENVIRONMENTAL TREATIES -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>प्रमुख अंतर्राष्ट्रीय पर्यावरणीय समझौते व दिवस</h2></div>
+  <table>
+    <thead>
+      <tr><th>समझौता / प्रोटोकॉल</th><th>वर्ष</th><th>किस विषय से संबंधित है?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>मॉन्ट्रियल प्रोटोकॉल</strong></td><td>1987</td><td><strong>ओज़ोन परत</strong> का संरक्षण (CFC पर प्रतिबंध)।</td></tr>
+      <tr><td><strong>क्योटो प्रोटोकॉल (जापान)</strong></td><td>1997</td><td><strong>ग्रीनहाउस गैसों</strong> के उत्सर्जन में कमी (ग्लोबल वार्मिंग)।</td></tr>
+      <tr><td><strong>पेरिस जलवायु समझौता</strong></td><td>2015</td><td>वैश्विक तापमान वृद्धि को <strong>2°C (लक्ष्य 1.5°C)</strong> से नीचे रखना।</td></tr>
+      <tr><td><strong>स्टॉकहोम सम्मेलन</strong></td><td>1972</td><td>पहला विश्व पर्यावरण सम्मेलन (5 जून को <strong>विश्व पर्यावरण दिवस</strong> की शुरुआत)।</td></tr>
+      <tr><td><strong>रियो पृथ्वी सम्मेलन</strong></td><td>1992</td><td>सतत विकास (एजेंडा-21) और जैव विविधता।</td></tr>
+      <tr><td><strong>मिनामाता कन्वेंशन</strong></td><td>2013</td><td><strong>पारा (Mercury)</strong> के उपयोग व प्रदूषण पर नियंत्रण।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>अच्छी ओज़ोन बनाम खराब ओज़ोन:</strong> समतापमंडल (Stratosphere) की ओज़ोन <strong>अच्छी</strong> है (UV रोकती है), जबकि क्षोभमंडल (Troposphere) की ओज़ोन <strong>खराब</strong> है (वायु प्रदूषक व स्मॉग का घटक)।</li>
+      <li><strong>वायु प्रदूषण का प्राकृतिक सूचक:</strong> <strong>लाइकेन (Lichen)</strong> — SO₂ प्रदूषण के प्रति अत्यंत संवेदनशील।</li>
+      <li><strong>जैविक आवर्धन (Biomagnification):</strong> खाद्य श्रृंखला में ऊपर जाने पर विषैले रसायनों (जैसे <strong>DDT</strong> या पारा) की सांद्रता का लगातार बढ़ना (इसी से गिद्धों/पक्षियों के अंडों के छिलके पतले हुए)।</li>
+      <li><strong>ध्वनि प्रदूषण का मात्रक:</strong> <strong>डेसिबल (dB)</strong> — WHO के अनुसार 45 dB सुरक्षित, 80 dB से ऊपर हानिकारक।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 4: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: भोपाल गैस त्रासदी (1984) में किस विषैली गैस का रिसाव हुआ था?</summary><div class="quiz-ans"><strong>मिथाइल आइसोसायनेट (MIC — CH₃NCO)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: ग्लोबल वार्मिंग (हरितगृह प्रभाव) के लिए सर्वाधिक ज़िम्मेदार गैस कौन-सी है?</summary><div class="quiz-ans"><strong>कार्बन डाइऑक्साइड (CO₂)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: ओज़ोन परत वायुमंडल की किस परत में पाई जाती है और इसकी मोटाई किस इकाई में मापी जाती है?</summary><div class="quiz-ans"><strong>समतापमंडल (Stratosphere)</strong> में | इकाई: <strong>डॉब्सन इकाई (Dobson Unit)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: मॉन्ट्रियल प्रोटोकॉल (1987) किसके संरक्षण से संबंधित है?</summary><div class="quiz-ans"><strong>ओज़ोन परत</strong> के संरक्षण (CFC पर रोक) से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: मिनामाता रोग और इटाई-इटाई रोग क्रमशः किन भारी धातुओं के प्रदूषण से होते हैं?</summary><div class="quiz-ans">मिनामाता: <strong>पारा (Hg)</strong> | इटाई-इटाई: <strong>कैडमियम (Cd)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: शिशुओं में 'ब्लू बेबी सिंड्रोम' पीने के पानी में किसकी अधिकता से होता है?</summary><div class="quiz-ans"><strong>नाइट्रेट (NO₃⁻)</strong> की अधिकता से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: अम्ल वर्षा (Acid Rain) के लिए मुख्य रूप से कौन-सी दो गैसें उत्तरदायी हैं?</summary><div class="quiz-ans"><strong>सल्फर डाइऑक्साइड (SO₂)</strong> और <strong>नाइट्रोजन डाइऑक्साइड (NO₂)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: किस पौधे/जीव को वायु प्रदूषण (SO₂) का प्राकृतिक सूचक (Natural Indicator) कहा जाता है?</summary><div class="quiz-ans"><strong>लाइकेन (Lichen)</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: विश्व ओज़ोन दिवस और विश्व पर्यावरण दिवस कब मनाए जाते हैं?</summary><div class="quiz-ans">ओज़ोन दिवस: <strong>16 सितंबर</strong> | पर्यावरण दिवस: <strong>5 जून</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: बंद कमरे में कोयला जलाने पर कौन-सी 'साइलेंट किलर' गैस बनती है?</summary><div class="quiz-ans"><strong>कार्बन मोनोऑक्साइड (CO)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: प्रकाश-रासायनिक स्मॉग (लॉस एंजिल्स स्मॉग) में आँखों में जलन किस रसायन के कारण होती है?</summary><div class="quiz-ans"><strong>PAN (पेरॉक्सीएसिटिल नाइट्रेट)</strong> के कारण।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: स्वच्छ पेयजल का BOD मान कितना होना चाहिए?</summary><div class="quiz-ans"><strong>5 ppm से कम</strong> (17 ppm या अधिक = अत्यधिक प्रदूषित जल)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: क्योटो प्रोटोकॉल (1997) किस समस्या को रोकने के लिए बनाया गया था?</summary><div class="quiz-ans"><strong>ग्रीनहाउस गैसों के उत्सर्जन व ग्लोबल वार्मिंग</strong> को रोकने के लिए।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: 'ब्लैक फुट रोग' (Black Foot Disease) जल में किस तत्व की अधिकता से होता है?</summary><div class="quiz-ans"><strong>आर्सेनिक (Arsenic, As)</strong> की अधिकता से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: ताजमहल के पीले पड़ने ('स्टोन कैंसर') का मुख्य कारण क्या है?</summary><div class="quiz-ans"><strong>अम्ल वर्षा (H₂SO₄)</strong> — जो संगमरमर (CaCO₃) से क्रिया करती है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: तालाब में शैवाल प्रस्फुटन (Algal Bloom) से घुली हुई ऑक्सीजन (DO) पर क्या असर होता है?</summary><div class="quiz-ans">घुली हुई ऑक्सीजन (DO) <strong>कम हो जाती है</strong> (और BOD बढ़ जाता है)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: निम्नलिखित में से कौन-सा एक द्वितीयक प्रदूषक (Secondary Pollutant) है — CO, SO₂, PAN या CO₂?</summary><div class="quiz-ans"><strong>PAN (पेरॉक्सीएसिटिल नाइट्रेट)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: 'नॉक-नी सिंड्रोम' (फ्लोरोसिस) जल में किस आयन की अधिकता से होता है?</summary><div class="quiz-ans"><strong>फ्लोराइड (F⁻)</strong> आयन की अधिकता से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: हरित रसायन (Green Chemistry) में कपड़ों की ड्राई क्लीनिंग के लिए किस सुरक्षित पदार्थ का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>द्रवित कार्बन डाइऑक्साइड (Liquid CO₂)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: खाद्य श्रृंखला में DDT जैसे विषैले रसायनों की सांद्रता का बढ़ते जाना क्या कहलाता है?</summary><div class="quiz-ans"><strong>जैविक आवर्धन (Biomagnification)</strong>।</div></details>
+</div>
+
+</body>
+</html>
