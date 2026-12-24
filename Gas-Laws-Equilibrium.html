@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 12: गैस नियम व रासायनिक साम्य (Gas Laws &amp; Chemical Equilibrium) — महा-विज़ुअल एडिशन</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #090d16;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 80px;
+  }
+
+  /* Hero Header */
+  header {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+    border: 1px solid #38bdf8;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 30px rgba(2, 132, 199, 0.2);
+  }
+  header .badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #0f172a;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 24px; color: #ffffff; margin-bottom: 5px; }
+  header p { font-size: 13.8px; color: #bae6fd; }
+
+  /* Pure CSS Tabs */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13.2px;
+    font-weight: 700;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.55);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 840px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 700; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .info-panel h2 { font-size: 16.5px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel p { font-size: 14.2px; color: #e2e8f0; line-height: 1.72; }
+
+  /* Mega Visual Notes Layout */
+  .notes-wrap { width: 100%; max-width: 1180px; margin-top: 22px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #1e293b;
+  }
+  .sec-num {
+    background: #38bdf8;
+    color: #090d16;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .sec-head h2 { font-size: 20px; color: #f8fafc; }
+
+  .deep-box {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    line-height: 1.82;
+    font-size: 14.4px;
+    color: #e2e8f0;
+  }
+  .deep-box h3 { font-size: 16.5px; color: #4ade80; margin-bottom: 8px; }
+  .deep-box ul, .deep-box ol { padding-left: 22px; margin-top: 8px; }
+  .deep-box li { margin-bottom: 7px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+  .f-card {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-top: 4px solid #38bdf8;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  }
+  .f-card.c-green { border-top-color: #22c55e; }
+  .f-card.c-amber { border-top-color: #f59e0b; }
+  .f-card.c-rose { border-top-color: #f43f5e; }
+  .f-card.c-purple { border-top-color: #a855f7; }
+  .f-card h3 { font-size: 15.5px; color: #ffffff; margin-bottom: 7px; }
+  .f-card .tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+  }
+  .f-card p, .f-card li { font-size: 13.8px; color: #cbd5e1; line-height: 1.75; }
+  .f-card ul { padding-left: 18px; margin-top: 6px; }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 3px 0;
+  }
+
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-size: 0.9em; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 3px; }
+  .frac .bottom { border-top: 1px solid #f1f5f9; }
+
+  .trick-banner {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border: 1px solid #818cf8;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trick-banner .b-title { color: #fde047; font-weight: 800; font-size: 15px; margin-bottom: 6px; display: block; }
+  .trick-banner p, .trick-banner li { font-size: 14.2px; color: #e0e7ff; line-height: 1.78; }
+  .trick-banner ul { padding-left: 20px; margin-top: 6px; }
+
+  .calc-banner {
+    background: linear-gradient(135deg, #1c1917, #292524);
+    border: 1px solid #facc15;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .calc-banner .b-title { color: #facc15; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .calc-banner li { font-size: 14.2px; color: #fef3c7; line-height: 1.8; margin-bottom: 8px; }
+  .calc-banner ul { padding-left: 20px; }
+
+  .trap-banner {
+    background: linear-gradient(135deg, #2a1215, #450a0a);
+    border: 1px solid #f87171;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+  }
+  .trap-banner .b-title { color: #fca5a5; font-weight: 800; font-size: 15px; margin-bottom: 8px; display: block; }
+  .trap-banner li { font-size: 14.2px; color: #fee2e2; line-height: 1.8; margin-bottom: 7px; }
+  .trap-banner ul { padding-left: 20px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #131c31;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #263554;
+  }
+  th, td { border: 1px solid #263554; padding: 11px 13px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #0f172a; }
+
+  /* Quiz */
+  details.quiz-item {
+    background: #131c31;
+    border: 1px solid #263554;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after { content: "उत्तर छिपाएँ ▲"; background: #16a34a; }
+  .quiz-ans { color: #4ade80; font-size: 13.8px; line-height: 1.72; padding-top: 9px; border-top: 1px dashed #334155; margin-top: 9px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">MEGA DEEP-DIVE VISUAL EDITION • CHAPTER 12</span>
+  <h1>अध्याय 12: गैस नियम व रासायनिक साम्य (Gas Laws &amp; Chemical Equilibrium)</h1>
+  <p>असली विज़ुअल SVG चित्र (पिस्टन, हॉट-एयर बलून, ग्राफ़, तराज़ू) + भरपूर 360° गहन नोट्स, Numericals व 20 प्रश्न</p>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="gas-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="gas-tab" id="t2" class="tab-radio">
+  <input type="radio" name="gas-tab" id="t3" class="tab-radio">
+  <input type="radio" name="gas-tab" id="t4" class="tab-radio">
+  <input type="radio" name="gas-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. बॉयल का नियम (पिस्टन व ग्राफ़)</label>
+    <label for="t2" class="tab-label">2. चार्ल्स नियम (हॉट-एयर बलून)</label>
+    <label for="t3" class="tab-label">3. डाल्टन व ग्राहम विसरण</label>
+    <label for="t4" class="tab-label">4. रासायनिक साम्य (ग्राफ़)</label>
+    <label for="t5" class="tab-label">5. ला-शातेलिए तराज़ू मॉडल</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: Boyle's Law Piston & Graph -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. बॉयल का नियम (Boyle's Law, 1662) — स्थिर तापमान (T = नियतांक)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">दाब (P) बढ़ाने पर गैस का आयतन (V) घटता है: P ∝ 1/V  ⇒  P₁V₁ = P₂V₂ (समतापी प्रक्रम)</text>
+
+        <!-- सिलेंडर 1: कम दाब, बड़ा आयतन -->
+        <rect x="85" y="125" width="140" height="230" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="88" y="135" width="134" height="22" fill="#475569"/>
+        <rect x="148" y="88" width="14" height="47" fill="#334155"/>
+        <rect x="125" y="78" width="60" height="14" rx="4" fill="#ca8a04"/>
+        <text x="155" y="114" text-anchor="middle" class="svg-note">1 भार (कम P)</text>
+        <!-- दूर-दूर गैस कण -->
+        <g fill="#2563eb">
+          <circle cx="115" cy="190" r="6"/><circle cx="185" cy="210" r="6"/><circle cx="145" cy="245" r="6"/>
+          <circle cx="195" cy="290" r="6"/><circle cx="118" cy="315" r="6"/><circle cx="165" cy="330" r="6"/>
+        </g>
+        <text x="155" y="382" text-anchor="middle" class="svg-label">P = 1 atm, V = 4 L</text>
+        <text x="155" y="402" text-anchor="middle" class="svg-sub">P × V = 4</text>
+
+        <!-- तीर -->
+        <text x="275" y="245" text-anchor="middle" fill="#dc2626" font-weight="900" font-size="28">→</text>
+        <text x="275" y="270" text-anchor="middle" class="svg-note">दाब दोगुना</text>
+
+        <!-- सिलेंडर 2: अधिक दाब, आधा आयतन -->
+        <rect x="330" y="125" width="140" height="230" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>
+        <rect x="333" y="242" width="134" height="110" fill="#93c5fd"/>
+        <rect x="333" y="220" width="134" height="22" fill="#475569"/>
+        <rect x="393" y="115" width="14" height="105" fill="#334155"/>
+        <rect x="360" y="95" width="80" height="22" rx="4" fill="#dc2626"/>
+        <text x="400" y="110" text-anchor="middle" fill="#fff" font-weight="800" font-size="11">2 भार (अधिक P)</text>
+        <!-- पास-पास गैस कण -->
+        <g fill="#1e3a8a">
+          <circle cx="355" cy="265" r="6"/><circle cx="395" cy="268" r="6"/><circle cx="435" cy="264" r="6"/>
+          <circle cx="370" cy="305" r="6"/><circle cx="415" cy="310" r="6"/><circle cx="445" cy="332" r="6"/>
+        </g>
+        <text x="400" y="382" text-anchor="middle" class="svg-label">P = 2 atm, V = 2 L</text>
+        <text x="400" y="402" text-anchor="middle" class="svg-sub">P × V = 4 (नियतांक)</text>
+
+        <!-- दायाँ: P बनाम V ग्राफ़ (अतिपरवलय / Hyperbola) -->
+        <rect x="550" y="80" width="500" height="325" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="800" y="108" text-anchor="middle" class="svg-label">बॉयल का समतापी ग्राफ़ (P बनाम V = अतिपरवलय / Hyperbola)</text>
+        <line x1="620" y1="340" x2="990" y2="340" stroke="#0f172a" stroke-width="3"/>
+        <line x1="620" y1="340" x2="620" y2="135" stroke="#0f172a" stroke-width="3"/>
+        <text x="805" y="370" text-anchor="middle" class="svg-label">आयतन (Volume, V) →</text>
+        <text x="588" y="235" text-anchor="middle" transform="rotate(-90 588 235)" class="svg-label">दाब (Pressure, P) →</text>
+        <!-- हाइपरबोला वक्र -->
+        <path d="M650,155 Q685,305 955,320" fill="none" stroke="#dc2626" stroke-width="4"/>
+        <text x="835" y="245" fill="#dc2626" font-weight="800" font-size="13.5">PV = नियतांक (T स्थिर)</text>
+        <text x="800" y="392" text-anchor="middle" class="svg-note">दैनिक उदाहरण: सिरिंज का पिस्टन दबाना, गहरे पानी में बुलबुला ऊपर आते ही बड़ा होना</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Charles's Law (Hot Air Balloon & Absolute Zero) -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. चार्ल्स का नियम (Charles's Law) — स्थिर दाब (P = नियतांक)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">ताप (T केल्विन में) बढ़ाने पर गैस का आयतन (V) बढ़ता है: V ∝ T  ⇒  V₁/T₁ = V₂/T₂ (समदाबी प्रक्रम)</text>
+
+        <!-- हॉट एयर बलून (बायाँ) -->
+        <rect x="45" y="80" width="445" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="267" y="108" text-anchor="middle" class="svg-label">दैनिक उदाहरण: हॉट एयर बलून (Hot Air Balloon)</text>
+        <!-- गुब्बारा -->
+        <path d="M267,130 C340,130 355,215 292,275 L242,275 C180,215 195,130 267,130 Z" fill="#f97316" stroke="#9a3412" stroke-width="3"/>
+        <path d="M267,130 C305,130 315,215 280,275 L254,275 C220,215 230,130 267,130 Z" fill="#facc15"/>
+        <!-- आग की लौ -->
+        <polygon points="267,278 276,296 258,296" fill="#dc2626"/>
+        <!-- टोकरी -->
+        <rect x="247" y="302" width="40" height="28" rx="4" fill="#78350f"/>
+        <line x1="250" y1="275" x2="252" y2="302" stroke="#334155" stroke-width="2"/>
+        <line x1="284" y1="275" x2="282" y2="302" stroke="#334155" stroke-width="2"/>
+        <text x="267" y="356" text-anchor="middle" class="svg-note">हवा गर्म करने पर फैलती है (V ↑) → घनत्व घटता है → गुब्बारा ऊपर उठता है!</text>
+        <text x="267" y="382" text-anchor="middle" class="svg-sub">इसी कारण गर्मियों में टायर के फटने की संभावना बढ़ जाती है</text>
+
+        <!-- दायाँ: V बनाम T ग्राफ़ (परम शून्य -273.15°C) -->
+        <rect x="520" y="80" width="535" height="325" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <text x="787" y="108" text-anchor="middle" class="svg-label">चार्ल्स का ग्राफ़ व परम शून्य ताप (−273.15°C = 0 K)</text>
+        <line x1="560" y1="325" x2="1020" y2="325" stroke="#0f172a" stroke-width="3"/>
+        <line x1="740" y1="325" x2="740" y2="135" stroke="#0f172a" stroke-width="3"/>
+        <text x="740" y="346" text-anchor="middle" class="svg-label">0°C</text>
+        <text x="590" y="346" text-anchor="middle" fill="#dc2626" font-weight="800" font-size="12.5">−273.15°C (0 K)</text>
+        <text x="930" y="346" text-anchor="middle" class="svg-label">ताप (°C) →</text>
+        <text x="720" y="155" text-anchor="end" class="svg-label">V ↑</text>
+        <!-- सीधी रेखा -->
+        <line x1="590" y1="325" x2="740" y2="245" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
+        <line x1="740" y1="245" x2="980" y2="145" stroke="#16a34a" stroke-width="4"/>
+        <circle cx="590" cy="325" r="6" fill="#dc2626"/>
+        <text x="800" y="382" text-anchor="middle" class="svg-note">परम शून्य (0 K) पर किसी आदर्श गैस का सैद्धांतिक आयतन शून्य (V = 0) हो जाता है!</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Dalton & Graham's Law -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. डाल्टन का आंशिक दाब नियम व ग्राहम का विसरण नियम</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">हल्की गैसें तेज़ी से फैलती हैं (ग्राहम); अक्रिय गैसों के मिश्रण का कुल दाब उनके आंशिक दाबों का योग होता है (डाल्टन)</text>
+
+        <!-- डाल्टन का नियम (बायाँ) -->
+        <rect x="45" y="80" width="490" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="110" text-anchor="middle" class="svg-label">डाल्टन का आंशिक दाब नियम (P_कुल = P₁ + P₂ + P₃)</text>
+        <circle cx="135" cy="220" r="46" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="135" y="216" text-anchor="middle" class="svg-label">गैस A</text>
+        <text x="135" y="236" text-anchor="middle" class="svg-note">2 atm</text>
+        <text x="200" y="228" text-anchor="middle" font-weight="900" font-size="22">+</text>
+        <circle cx="265" cy="220" r="46" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="265" y="216" text-anchor="middle" class="svg-label">गैस B</text>
+        <text x="265" y="236" text-anchor="middle" class="svg-note">3 atm</text>
+        <text x="330" y="228" text-anchor="middle" font-weight="900" font-size="22">=</text>
+        <circle cx="420" cy="220" r="54" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+        <text x="420" y="216" text-anchor="middle" class="svg-label">मिश्रण (A+B)</text>
+        <text x="420" y="238" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="15">5 atm</text>
+        <text x="290" y="325" text-anchor="middle" class="svg-sub">शर्त: दोनों गैसें आपस में रासायनिक अभिक्रिया न करें!</text>
+        <text x="290" y="352" text-anchor="middle" class="svg-note">ट्रैप: NH₃ + HCl पर डाल्टन का नियम लागू नहीं होता (वे NH₄Cl बना लेती हैं)</text>
+
+        <!-- ग्राहम का विसरण नियम (दायाँ) -->
+        <rect x="565" y="80" width="490" height="325" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="810" y="110" text-anchor="middle" class="svg-label">ग्राहम का विसरण नियम: r ∝ 1 / √M (अणुभार)</text>
+        <text x="810" y="136" text-anchor="middle" class="svg-note">जितनी हल्की गैस (कम अणुभार M), उतनी तेज़ विसरण गति (r)!</text>
+
+        <!-- रेस ट्रैक: H2 बनाम O2 -->
+        <rect x="595" y="162" width="430" height="58" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <circle cx="965" cy="191" r="16" fill="#2563eb"/>
+        <text x="965" y="196" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">H₂</text>
+        <line x1="615" y1="191" x2="940" y2="191" stroke="#2563eb" stroke-width="4" stroke-dasharray="8 4"/>
+        <text x="760" y="182" text-anchor="middle" class="svg-label">H₂ (M = 2) → 4 गुना तेज़!</text>
+
+        <rect x="595" y="238" width="430" height="58" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+        <circle cx="715" cy="267" r="20" fill="#dc2626"/>
+        <text x="715" y="272" text-anchor="middle" fill="#fff" font-weight="800" font-size="12">O₂</text>
+        <line x1="615" y1="267" x2="690" y2="267" stroke="#dc2626" stroke-width="4" stroke-dasharray="8 4"/>
+        <text x="855" y="272" text-anchor="middle" class="svg-sub">O₂ (M = 32) → धीमी गति</text>
+
+        <text x="810" y="340" text-anchor="middle" class="svg-label">r(H₂) / r(O₂) = √(32 / 2) = √16 = 4 : 1</text>
+        <text x="810" y="368" text-anchor="middle" class="svg-note">उपयोग: यूरेनियम के समस्थानिकों (U-235 व U-238) को अलग करने में</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Dynamic Chemical Equilibrium Graph -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. रासायनिक साम्य (Dynamic Chemical Equilibrium) — गति बनाम समय ग्राफ़</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">साम्यावस्था पर अभिक्रिया रुकती नहीं है, बल्कि अग्र (Forward) और पश्च (Backward) अभिक्रिया की गति बराबर हो जाती है</text>
+
+        <!-- ग्राफ़ बॉक्स -->
+        <rect x="55" y="80" width="530" height="325" rx="14" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+        <line x1="120" y1="340" x2="545" y2="340" stroke="#0f172a" stroke-width="3"/>
+        <line x1="120" y1="340" x2="120" y2="110" stroke="#0f172a" stroke-width="3"/>
+        <text x="330" y="372" text-anchor="middle" class="svg-label">समय (Time) →</text>
+        <text x="88" y="225" text-anchor="middle" transform="rotate(-90 88 225)" class="svg-label">अभिक्रिया की गति (Rate) →</text>
+
+        <!-- अग्र अभिक्रिया वक्र (ऊपर से नीचे आकर स्थिर) -->
+        <path d="M122,130 Q220,225 320,225 L535,225" fill="none" stroke="#2563eb" stroke-width="4"/>
+        <text x="200" y="150" fill="#1d4ed8" font-weight="800" font-size="12.5">अग्र गति (r_f) ↓</text>
+
+        <!-- पश्च अभिक्रिया वक्र (नीचे से ऊपर आकर स्थिर) -->
+        <path d="M122,338 Q220,225 320,225 L535,225" fill="none" stroke="#dc2626" stroke-width="4"/>
+        <text x="200" y="318" fill="#dc2626" font-weight="800" font-size="12.5">पश्च गति (r_b) ↑</text>
+
+        <!-- साम्य बिंदु रेखा -->
+        <line x1="320" y1="115" x2="320" y2="340" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <text x="425" y="208" text-anchor="middle" fill="#15803d" font-weight="800" font-size="13.5">साम्यावस्था: r_f = r_b</text>
+        <text x="320" y="392" text-anchor="middle" class="svg-note">साम्य केवल 'बंद पात्र (Closed Vessel)' में ही स्थापित होता है</text>
+
+        <!-- दायाँ: Kc व Kp संबंध -->
+        <rect x="615" y="80" width="440" height="325" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="835" y="112" text-anchor="middle" class="svg-label">साम्य स्थिरांक (K_c व K_p) के मुख्य नियम</text>
+        <rect x="640" y="135" width="390" height="62" rx="10" fill="#f3e8ff" stroke="#7e22ce"/>
+        <text x="835" y="162" text-anchor="middle" class="svg-label">समीकरण: aA + bB ⇌ cC + dD</text>
+        <text x="835" y="184" text-anchor="middle" class="svg-note">K_c = [C]^c [D]^d / [A]^a [B]^b</text>
+
+        <rect x="640" y="212" width="390" height="62" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="835" y="238" text-anchor="middle" class="svg-label">K_p व K_c में संबंध: K_p = K_c (RT)^Δn</text>
+        <text x="835" y="260" text-anchor="middle" class="svg-sub">जहाँ Δn = (गैसीय उत्पाद मोल) − (गैसीय अभिकारक मोल)</text>
+
+        <text x="835" y="308" text-anchor="middle" class="svg-sub">• यदि Δn = 0 (जैसे H₂ + I₂ ⇌ 2HI) → K_p = K_c</text>
+        <text x="835" y="336" text-anchor="middle" class="svg-sub">• K का मान केवल 'तापमान (Temperature)' पर निर्भर करता है!</text>
+        <text x="835" y="364" text-anchor="middle" class="svg-note">• उत्प्रेरक (Catalyst) साम्य स्थिरांक K को नहीं बदलता</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Le Chatelier's Principle Seesaw -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. ला-शातेलिए का सिद्धांत (Le Chatelier's Principle) — तराज़ू मॉडल</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">यदि साम्यावस्था पर कोई बाहरी बदलाव (ताप, दाब, सांद्रता) किया जाए, तो साम्य उस दिशा में खिसकता है जो उस बदलाव का विरोध करे!</text>
+
+        <!-- तराज़ू (ऊपर बीच में) -->
+        <polygon points="550,185 520,235 580,235" fill="#475569"/>
+        <line x1="330" y1="185" x2="770" y2="185" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+        <rect x="335" y="132" width="160" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="415" y="161" text-anchor="middle" class="svg-label">अभिकारक (N₂ + 3H₂)</text>
+        <rect x="605" y="132" width="160" height="48" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="685" y="161" text-anchor="middle" class="svg-label">उत्पाद (2NH₃ + ऊष्मा)</text>
+        <text x="550" y="112" text-anchor="middle" class="svg-note">उदाहरण: हैबर विधि — 4 मोल गैस ⇌ 2 मोल गैस (ऊष्माक्षेपी)</text>
+
+        <!-- 4 प्रभाव कार्ड्स -->
+        <rect x="45" y="262" width="240" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="165" y="290" text-anchor="middle" class="svg-label">1. सांद्रता (Conc.) ↑</text>
+        <text x="165" y="318" text-anchor="middle" class="svg-sub">अभिकारक (N₂/H₂) बढ़ाने पर</text>
+        <text x="165" y="342" text-anchor="middle" class="svg-note">साम्य आगे (NH₃ की ओर)</text>
+        <text x="165" y="366" text-anchor="middle" class="svg-sub">खिसकता है।</text>
+
+        <rect x="303" y="262" width="240" height="145" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="423" y="290" text-anchor="middle" class="svg-label">2. दाब (Pressure) ↑</text>
+        <text x="423" y="318" text-anchor="middle" class="svg-sub">दाब बढ़ाने पर साम्य</text>
+        <text x="423" y="342" text-anchor="middle" class="svg-note">कम मोल (4 → 2) की ओर</text>
+        <text x="423" y="366" text-anchor="middle" class="svg-sub">खिसकता है (अधिक NH₃!)।</text>
+
+        <rect x="562" y="262" width="240" height="145" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="682" y="290" text-anchor="middle" class="svg-label">3. तापमान (Temp.) ↑</text>
+        <text x="682" y="318" text-anchor="middle" class="svg-sub">ताप बढ़ाने पर साम्य सदा</text>
+        <text x="682" y="342" text-anchor="middle" class="svg-note">ऊष्माशोषी दिशा में जाता है</text>
+        <text x="682" y="366" text-anchor="middle" class="svg-sub">(अधिक NH₃ हेतु कम ताप चाहिए)</text>
+
+        <rect x="820" y="262" width="240" height="145" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="940" y="290" text-anchor="middle" class="svg-label">4. उत्प्रेरक (Catalyst)</text>
+        <text x="940" y="318" text-anchor="middle" class="svg-sub">साम्य की स्थिति पर</text>
+        <text x="940" y="342" text-anchor="middle" fill="#b91c1c" font-weight="800" font-size="13">कोई प्रभाव नहीं!</text>
+        <text x="940" y="366" text-anchor="middle" class="svg-sub">(केवल साम्य जल्दी आता है)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. बॉयल का नियम (Boyle's Law)</h2>
+      <p>स्थिर ताप पर दाब दोगुना करने से आयतन आधा हो जाता है। गहरे समुद्र में गोताखोर के मुँह से निकला हवा का बुलबुला ऊपर सतह पर आते-आते दाब कम होने के कारण बड़ा हो जाता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. चार्ल्स का नियम (Charles's Law)</h2>
+      <p>स्थिर दाब पर किसी गैस का ताप 1°C बढ़ाने पर उसका आयतन 0°C के आयतन का <strong>1/273.15</strong> भाग बढ़ जाता है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. डाल्टन व ग्राहम का नियम</h2>
+      <p>हाइड्रोजन (H₂) सबसे हल्की गैस है, इसलिए इसकी विसरण दर (Diffusion Rate) सभी गैसों में सर्वाधिक होती है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. रासायनिक साम्य (Chemical Equilibrium)</h2>
+      <p>साम्यावस्था पर अभिकारकों व उत्पादों की सांद्रता <strong>स्थिर (Constant)</strong> हो जाती है—जरूरी नहीं कि वे आपस में बराबर हों!</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. ला-शातेलिए का सिद्धांत (Le Chatelier's Principle)</h2>
+      <p>हैबर विधि से सर्वाधिक अमोनिया (NH₃) पाने के लिए <strong>उच्च दाब (~200 atm), निम्न/इष्टतम ताप (~700 K) और लोहा (Fe) उत्प्रेरक</strong> का उपयोग किया जाता है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- MEGA DEEP-DIVE NOTES -->
+<div class="notes-wrap">
+
+  <!-- SECTION 1: KINETIC MOLECULAR THEORY & IDEAL VS REAL GAS -->
+  <div class="sec-head"><span class="sec-num">01</span><h2>गैसों का अणुगति सिद्धांत (KMT) व आदर्श बनाम वास्तविक गैस</h2></div>
+  <div class="deep-box">
+    <h3>अणुगति सिद्धांत (Kinetic Molecular Theory of Gases) के 5 मुख्य बिंदु:</h3>
+    <ul>
+      <li>प्रत्येक गैस अत्यंत सूक्ष्म कणों (अणुओं) से बनी होती है जो सभी दिशाओं में लगातार तेज़ सीधी गति करते हैं।</li>
+      <li>गैस के अणुओं का स्वयं का आयतन, बर्तन के कुल आयतन की तुलना में <strong>नगण्य</strong> माना जाता है।</li>
+      <li>आदर्श गैस के अणुओं के बीच कोई <strong>आकर्षण या प्रतिकर्षण बल नहीं</strong> होता।</li>
+      <li>अणुओं की टक्करें पूर्णतः <strong>प्रत्यास्थ (Elastic)</strong> होती हैं (ऊर्जा का कोई ह्रास नहीं)।</li>
+      <li>गैस के अणुओं की औसत <strong>गतिज ऊर्जा केवल परम ताप (T, केल्विन) के समानुपाती</strong> होती है (K.E. ∝ T)।</li>
+    </ul>
+  </div>
+
+  <div class="card-grid">
+    <div class="f-card c-green">
+      <span class="tag">100% Exam Question</span>
+      <h3>वास्तविक गैस आदर्श कब बनती है?</h3>
+      <p>कोई भी वास्तविक गैस (O₂, N₂, CO₂) <strong>उच्च तापमान (High Temperature) और निम्न दाब (Low Pressure)</strong> पर आदर्श गैस जैसा व्यवहार करती है! (याद रखने की ट्रिक: <strong>उच्च ताप, निम्न दाब</strong>)।</p>
+    </div>
+    <div class="f-card c-amber">
+      <span class="tag">वांडरवाल्स समीकरण</span>
+      <h3>वास्तविक गैस समीकरण</h3>
+      <p><span class="rxn-line">(P + an²/V²)(V − nb) = nRT</span><br>यहाँ <strong>'a'</strong> अणुओं के बीच आकर्षण बल को और <strong>'b'</strong> अणुओं के वास्तविक आयतन को दर्शाता है।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ALL 5 GAS LAWS MASTER TABLE -->
+  <div class="sec-head"><span class="sec-num">02</span><h2>सभी 5 गैस नियमों की महा-तालिका (All Gas Laws Master Table)</h2></div>
+  <table>
+    <thead>
+      <tr><th>गैस नियम</th><th>क्या स्थिर (Constant)?</th><th>सूत्र व संबंध</th><th>दैनिक जीवन व परीक्षा उदाहरण</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. बॉयल का नियम (Boyle)</strong></td><td>तापमान (T) व मोल (n)</td><td><strong>P ∝ 1/V</strong> या P₁V₁ = P₂V₂</td><td>सिरिंज दबाना; पानी के अंदर बुलबुले का ऊपर आकर बड़ा होना; फेफड़ों से साँस लेना।</td></tr>
+      <tr><td><strong>2. चार्ल्स का नियम (Charles)</strong></td><td>दाब (P) व मोल (n)</td><td><strong>V ∝ T</strong> या V₁/T₁ = V₂/T₂</td><td>हॉट एयर बलून का उड़ना; गर्मियों में गुब्बारे/टायर का फूलना।</td></tr>
+      <tr><td><strong>3. गे-लुसैक का नियम (Gay-Lussac)</strong></td><td>आयतन (V) व मोल (n)</td><td><strong>P ∝ T</strong> या P₁/T₁ = P₂/T₂</td><td>प्रेशर कुकर में ताप बढ़ने पर दाब बढ़ना; धूप में बंद गैस सिलेंडर का दाब बढ़ना।</td></tr>
+      <tr><td><strong>4. आवोगाद्रो का नियम (Avogadro)</strong></td><td>ताप (T) व दाब (P)</td><td><strong>V ∝ n</strong> (अणुओं की संख्या)</td><td>समान ताप-दाब पर समान आयतन की सभी गैसों में <strong>अणुओं की संख्या समान</strong> होती है।</td></tr>
+      <tr><td><strong>5. आदर्श गैस समीकरण</strong></td><td>तीनों का संयुक्त रूप</td><td><strong>PV = nRT</strong></td><td>जहाँ R = सार्वत्रिक गैस नियतांक (8.314 J/mol·K या 0.0821 L·atm/mol·K)।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trick-banner">
+    <span class="b-title">देसी ट्रिक — किस नियम में क्या स्थिर रहता है? ("B-T, C-P, G-V")</span>
+    <ul>
+      <li><strong>B-T (बॉयज़-टीचर):</strong> <strong>B</strong>oyle में <strong>T</strong>emperature स्थिर।</li>
+      <li><strong>C-P (कनॉट प्लेस):</strong> <strong>C</strong>harles में <strong>P</strong>ressure स्थिर।</li>
+      <li><strong>G-V (गॉड-विष्णु):</strong> <strong>G</strong>ay-Lussac में <strong>V</strong>olume स्थिर।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 3: STP, NTP & AVOGADRO NUMBER -->
+  <div class="sec-head"><span class="sec-num">03</span><h2>मोल अवधारणा, STP/NTP व आवोगाद्रो संख्या</h2></div>
+  <div class="card-grid">
+    <div class="f-card">
+      <span class="tag">आवोगाद्रो संख्या (N_A)</span>
+      <h3>1 मोल = 6.022 × 10²³ कण</h3>
+      <p>किसी भी पदार्थ के 1 मोल में ठीक <strong>6.022 × 10²³</strong> परमाणु, अणु या आयन होते हैं (चाहे वह H₂ हो या CO₂)।</p>
+    </div>
+    <div class="f-card c-purple">
+      <span class="tag">मोलर आयतन (Exam Direct)</span>
+      <h3>STP / NTP पर 1 मोल गैस = 22.4 लीटर</h3>
+      <p>मानक ताप (<strong>0°C या 273 K</strong>) व मानक दाब (<strong>1 atm या 760 mm Hg</strong>) पर किसी भी आदर्श गैस के 1 मोल का आयतन <strong>22.4 लीटर</strong> होता है।</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: CHEMICAL EQUILIBRIUM & LE CHATELIER -->
+  <div class="sec-head"><span class="sec-num">04</span><h2>रासायनिक साम्य व ला-शातेलिए सिद्धांत के औद्योगिक अनुप्रयोग</h2></div>
+  <div class="deep-box">
+    <h3>उत्क्रमणीय (Reversible) बनाम अनुत्क्रमणीय (Irreversible) अभिक्रिया:</h3>
+    <ul>
+      <li><strong>उत्क्रमणीय (⇌):</strong> जो दोनों दिशाओं (अग्र व पश्च) में चलती है और कभी 100% पूर्ण नहीं होती (जैसे: <span class="rxn-line">N₂ + 3H₂ ⇌ 2NH₃</span>)। रासायनिक साम्य केवल उत्क्रमणीय अभिक्रियाओं में ही होता है।</li>
+      <li><strong>अनुत्क्रमणीय (→):</strong> जो केवल एक दिशा में चलती है और पूर्ण हो जाती है (जैसे: <span class="rxn-line">NaOH + HCl → NaCl + H₂O</span> या कोयले का जलना)।</li>
+      <li><strong>द्रव्य अनुपाती क्रिया का नियम (गुल्डबर्ग व वागे, 1864):</strong> किसी अभिक्रिया की गति अभिकारकों के सक्रिय द्रव्यमानों (सांद्रता) के गुणनफल के समानुपाती होती है।</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>औद्योगिक प्रक्रिया</th><th>समीकरण व प्रकृति</th><th>अधिक उत्पाद पाने की अनुकूल शर्तें (ला-शातेलिए)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>हैबर विधि (अमोनिया)</strong></td><td>N₂ + 3H₂ ⇌ 2NH₃ (ऊष्माक्षेपी, Δn = −2)</td><td><strong>उच्च दाब</strong> (कम मोल की ओर), <strong>निम्न/इष्टतम ताप</strong>, Fe उत्प्रेरक + Mo वर्धक।</td></tr>
+      <tr><td><strong>संपर्क विधि (SO₃ → H₂SO₄)</strong></td><td>2SO₂ + O₂ ⇌ 2SO₃ (ऊष्माक्षेपी, Δn = −1)</td><td><strong>उच्च दाब</strong>, <strong>निम्न ताप</strong> (~720 K), V₂O₅ उत्प्रेरक।</td></tr>
+      <tr><td><strong>नाइट्रिक ऑक्साइड निर्माण</strong></td><td>N₂ + O₂ ⇌ 2NO (ऊष्माशोषी, Δn = 0)</td><td><strong>उच्च ताप</strong> (ऊष्माशोषी होने से); <strong>दाब का कोई प्रभाव नहीं</strong> (क्योंकि Δn = 0)।</td></tr>
+      <tr><td><strong>बर्फ का पिघलना</strong></td><td>बर्फ (अधिक आयतन) ⇌ जल (कम आयतन)</td><td>दाब बढ़ाने पर बर्फ <strong>कम ताप पर पिघलती है</strong> (कम आयतन की ओर खिसकती है)।</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5: SOLVED NUMERICALS -->
+  <div class="calc-banner">
+    <span class="b-title">उलझाने वाली गणनाएँ व हल किए गए Numericals (Solved Examples):</span>
+    <ul>
+      <li><strong>उदाहरण 1 (बॉयल का नियम):</strong> 2 atm दाब पर किसी गैस का आयतन 10 L है। स्थिर ताप पर दाब 5 atm करने पर नया आयतन क्या होगा?
+        <br><em>हल:</em> P₁V₁ = P₂V₂ ⇒ 2 × 10 = 5 × V₂ ⇒ V₂ = 20 / 5 = <strong>4 लीटर</strong>।</li>
+      <li><strong>उदाहरण 2 (चार्ल्स का नियम — केल्विन ट्रैप!):</strong> 27°C पर एक गैस का आयतन 300 mL है। 327°C पर उसका आयतन क्या होगा?
+        <br><em>हल:</em> पहले केल्विन में बदलें: T₁ = 27 + 273 = 300 K, T₂ = 327 + 273 = 600 K।
+        <br>V₁/T₁ = V₂/T₂ ⇒ 300/300 = V₂/600 ⇒ V₂ = <strong>600 mL</strong> (यदि सीधे °C रख देते तो गलत उत्तर आता!)।</li>
+      <li><strong>उदाहरण 3 (ग्राहम का विसरण नियम):</strong> मीथेन (CH₄, M=16) और सल्फर डाइऑक्साइड (SO₂, M=64) की विसरण दरों का अनुपात क्या होगा?
+        <br><em>हल:</em> r₁/r₂ = √(64 / 16) = √4 = <strong>2 : 1</strong> (मीथेन दोगुनी तेज़ी से फैलेगी)।</li>
+      <li><strong>उदाहरण 4 (K_p व K_c):</strong> अभिक्रिया PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) के लिए Δn = 2 − 1 = +1 ⇒ अतः <strong>K_p = K_c (RT)¹</strong> (यहाँ K_p &gt; K_c)।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 6: EXAM TRAPS -->
+  <div class="trap-banner">
+    <span class="b-title">परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>गैस नियमों में तापमान:</strong> चार्ल्स, गे-लुसैक और PV = nRT में तापमान हमेशा <strong>केल्विन (K)</strong> में रखा जाता है, डिग्री सेल्सियस (°C) में कभी नहीं!</li>
+      <li><strong>साम्य स्थिरांक (K) किस पर निर्भर करता है?</strong> केवल <strong>तापमान (Temperature)</strong> पर—दाब, सांद्रता या उत्प्रेरक बदलने से K का मान नहीं बदलता।</li>
+      <li><strong>उत्प्रेरक (Catalyst) का साम्य पर असर:</strong> उत्प्रेरक अग्र व पश्च दोनों अभिक्रियाओं की गति को <strong>समान रूप से बढ़ाता है</strong>, इसलिए साम्य की स्थिति नहीं बदलती—केवल साम्य जल्दी प्राप्त होता है।</li>
+      <li><strong>गैसीय मिश्रण में अक्रिय गैस मिलाना:</strong> स्थिर आयतन पर अक्रिय गैस (He/Ar) मिलाने से साम्य पर <strong>कोई प्रभाव नहीं पड़ता</strong>।</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 7: 20 INTERACTIVE QUIZ -->
+  <div class="sec-head"><span class="sec-num">05</span><h2>360° रैपिड-फायर प्रश्नोत्तरी (20 High-Yield Questions)</h2></div>
+  <details class="quiz-item"><summary>प्रश्न 1: बॉयल के नियम (P ∝ 1/V) में कौन-सी भौतिक राशि स्थिर रखी जाती है?</summary><div class="quiz-ans"><strong>तापमान (Temperature)</strong> और गैस की मात्रा।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: चार्ल्स के नियम (V ∝ T) में क्या स्थिर रहता है?</summary><div class="quiz-ans"><strong>दाब (Pressure)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: कोई वास्तविक गैस किन परिस्थितियों में आदर्श गैस जैसा व्यवहार करती है?</summary><div class="quiz-ans"><strong>उच्च तापमान (High T) और निम्न दाब (Low P)</strong> पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: STP (0°C व 1 atm) पर किसी भी आदर्श गैस के 1 मोल का आयतन कितना होता है?</summary><div class="quiz-ans"><strong>22.4 लीटर</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: हाइड्रोजन (H₂) की विसरण दर ऑक्सीजन (O₂) की तुलना में कितने गुना अधिक होती है?</summary><div class="quiz-ans"><strong>4 गुना</strong> (√(32/2) = √16 = 4)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: परम शून्य ताप (Absolute Zero) का मान सेल्सियस व केल्विन में कितना होता है?</summary><div class="quiz-ans"><strong>−273.15°C</strong> या <strong>0 K</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: आदर्श गैस समीकरण क्या है और इसमें R का SI मान कितना होता है?</summary><div class="quiz-ans"><strong>PV = nRT</strong> | R = <strong>8.314 J mol⁻¹ K⁻¹</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: आवोगाद्रो संख्या (N_A) का मान कितना होता है?</summary><div class="quiz-ans"><strong>6.022 × 10²³</strong> कण प्रति मोल।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: डाल्टन का आंशिक दाब नियम किन गैसों के मिश्रण पर लागू नहीं होता?</summary><div class="quiz-ans">उन गैसों पर जो आपस में <strong>रासायनिक अभिक्रिया</strong> कर लेती हैं (जैसे NH₃ + HCl या H₂ + Cl₂)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: रासायनिक साम्यावस्था पर उत्प्रेरक (Catalyst) मिलाने का क्या प्रभाव पड़ता है?</summary><div class="quiz-ans">साम्य की स्थिति व साम्य स्थिरांक (K) पर <strong>कोई प्रभाव नहीं पड़ता</strong>; केवल साम्य जल्दी स्थापित होता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: साम्य स्थिरांक (K_c या K_p) का मान केवल किस कारक के बदलने पर बदलता है?</summary><div class="quiz-ans">केवल <strong>तापमान (Temperature)</strong> बदलने पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: किस अभिक्रिया के लिए K_p और K_c का मान बराबर (K_p = K_c) होता है?</summary><div class="quiz-ans">जिसमें गैसीय मोलों का अंतर <strong>Δn = 0</strong> हो — जैसे: <strong>H₂(g) + I₂(g) ⇌ 2HI(g)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: हैबर विधि (N₂ + 3H₂ ⇌ 2NH₃ + ऊष्मा) में अधिक अमोनिया पाने के लिए दाब कैसा होना चाहिए?</summary><div class="quiz-ans"><strong>उच्च दाब (High Pressure)</strong> — क्योंकि दाब बढ़ाने पर साम्य कम मोल (4 → 2) की ओर खिसकता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: दाब बढ़ाने पर बर्फ के गलनांक पर क्या प्रभाव पड़ता है?</summary><div class="quiz-ans">बर्फ का गलनांक <strong>घट जाता है</strong> (ला-शातेलिए सिद्धांत के अनुसार बर्फ कम आयतन वाले जल में बदलती है)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: द्रव्य अनुपाती क्रिया का नियम (Law of Mass Action) किसने प्रतिपादित किया था?</summary><div class="quiz-ans"><strong>गुल्डबर्ग और वागे (Guldberg &amp; Waage, 1864)</strong> ने।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: हॉट एयर बलून (Hot Air Balloon) का ऊपर उठना किस गैस नियम का उदाहरण है?</summary><div class="quiz-ans"><strong>चार्ल्स का नियम (Charles's Law)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: यदि किसी गैस का दाब स्थिर ताप पर 3 गुना कर दिया जाए, तो उसका आयतन कितना हो जाएगा?</summary><div class="quiz-ans"><strong>एक-तिहाई (1/3)</strong> — बॉयल के नियम के अनुसार।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: रासायनिक साम्य की प्रकृति कैसी होती है—स्थैतिक (Static) या गतिक (Dynamic)?</summary><div class="quiz-ans"><strong>गतिक (Dynamic)</strong> — क्योंकि अग्र व पश्च दोनों अभिक्रियाएँ समान गति से लगातार चलती रहती हैं।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: गैसों के अणुओं की औसत गतिज ऊर्जा किस पर निर्भर करती है?</summary><div class="quiz-ans">केवल <strong>परम ताप (Absolute Temperature, T)</strong> पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: ऊष्माशोषी (Endothermic) उत्क्रमणीय अभिक्रिया में तापमान बढ़ाने पर साम्य किस दिशा में खिसकता है?</summary><div class="quiz-ans"><strong>अग्र दिशा (उत्पाद की ओर)</strong> में।</div></details>
+</div>
+
+</body>
+</html>
