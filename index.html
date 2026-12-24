@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>संपूर्ण रसायन विज्ञान (Complete Chemistry Hub) — 15 अध्याय</title>
+<title>संपूर्ण रसायन विज्ञान (Complete Chemistry Hub) — 15 अध्याय + 118 तत्व आवर्त सारणी</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -25,7 +25,7 @@
     border: 1px solid #38bdf8;
     border-radius: 20px;
     padding: 28px 26px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     box-shadow: 0 14px 36px rgba(2, 132, 199, 0.22);
     text-align: center;
   }
@@ -69,6 +69,61 @@
   }
   .stat-pill span { color: #38bdf8; }
 
+  /* Featured Periodic Table Banner */
+  .featured-tool {
+    width: 100%;
+    max-width: 1180px;
+    background: linear-gradient(135deg, #312e81 0%, #1e1b4b 55%, #064e3b 100%);
+    border: 2px solid #facc15;
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 10px 30px rgba(250, 204, 21, 0.16);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .featured-tool:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(250, 204, 21, 0.28);
+  }
+  .ft-left .ft-badge {
+    display: inline-block;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .ft-left h2 {
+    font-size: 21px;
+    color: #ffffff;
+    margin-bottom: 5px;
+  }
+  .ft-left p {
+    font-size: 13.8px;
+    color: #e0e7ff;
+    line-height: 1.6;
+    max-width: 740px;
+  }
+  .ft-btn {
+    background: #facc15;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+  }
+
   /* Pure CSS Category Filter */
   .hub-wrapper {
     width: 100%;
@@ -95,6 +150,7 @@
     user-select: none;
   }
   #f-all:checked ~ .filter-bar label[for="f-all"],
+  #f-tool:checked ~ .filter-bar label[for="f-tool"],
   #f-phy:checked ~ .filter-bar label[for="f-phy"],
   #f-ino:checked ~ .filter-bar label[for="f-ino"],
   #f-org:checked ~ .filter-bar label[for="f-org"] {
@@ -105,6 +161,7 @@
   }
 
   /* Filter Logic */
+  #f-tool:checked ~ .chapter-grid .ch-card:not(.cat-tool) { display: none; }
   #f-phy:checked ~ .chapter-grid .ch-card:not(.cat-phy) { display: none; }
   #f-ino:checked ~ .chapter-grid .ch-card:not(.cat-ino) { display: none; }
   #f-org:checked ~ .chapter-grid .ch-card:not(.cat-org) { display: none; }
@@ -134,6 +191,7 @@
     border-color: #7dd3fc;
     box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28);
   }
+  .ch-card.cat-tool { border-top-color: #a855f7; }
   .ch-card.cat-ino { border-top-color: #22c55e; }
   .ch-card.cat-org { border-top-color: #f59e0b; }
 
@@ -152,6 +210,7 @@
     padding: 3px 10px;
     border-radius: 8px;
   }
+  .cat-tool .ch-num { color: #c084fc; }
   .cat-ino .ch-num { color: #4ade80; }
   .cat-org .ch-num { color: #facc15; }
 
@@ -191,6 +250,7 @@
     font-weight: 700;
     color: #38bdf8;
   }
+  .cat-tool .ch-footer { color: #c084fc; }
   .cat-ino .ch-footer { color: #4ade80; }
   .cat-org .ch-footer { color: #facc15; }
 
@@ -209,30 +269,54 @@
 <body>
 
 <header>
-  <span class="badge">100% PURE HTML + CSS • ZERO JAVASCRIPT • OFFLINE READY</span>
+  <span class="badge">COMPLETE CHEMISTRY DIGITAL TEXTBOOK • OFFLINE READY</span>
   <h1>संपूर्ण रसायन विज्ञान — डिजिटल स्टडी हब (Chemistry Hub)</h1>
-  <p>SSC CGL, रेलवे, पुलिस व प्रतियोगी परीक्षाओं के लिए 15 अध्यायों का संपूर्ण संग्रह — हर अध्याय में 5 इंटरैक्टिव SVG आरेख, 360° गहन हिंदी नोट्स, ट्रिक्स व प्रश्नोत्तरी।</p>
+  <p>SSC CGL, रेलवे, पुलिस व प्रतियोगी परीक्षाओं के लिए 15 अध्यायों और 118 तत्वों की इंटरैक्टिव आवर्त सारणी का संपूर्ण संग्रह।</p>
   <div class="stats-row">
     <div class="stat-pill">कुल अध्याय: <span>15</span></div>
+    <div class="stat-pill">आवर्त सारणी: <span>118 तत्व</span></div>
     <div class="stat-pill">विज़ुअल SVG आरेख: <span>75</span></div>
     <div class="stat-pill">अभ्यास प्रश्नोत्तरी: <span>240+</span></div>
   </div>
 </header>
 
+<!-- Featured Interactive Periodic Table Link -->
+<a href="Periodic-Table-Master.html" class="featured-tool">
+  <div class="ft-left">
+    <span class="ft-badge">★ स्पेशल इंटरैक्टिव टूल • 118 तत्व</span>
+    <h2>संपूर्ण इंटरैक्टिव आवर्त सारणी (Periodic Table Master)</h2>
+    <p>किसी भी तत्व पर टच करें और तुरंत उसकी पूरी जानकारी देखें — ब्लॉक, वर्ग-आवर्त, अवस्था (105 ठोस, 11 गैस, 2 द्रव), परमाणु क्रमांक, भार, आवेश, विन्यास, खोजकर्ता व उपयोग + 360° नोट्स।</p>
+  </div>
+  <div class="ft-btn">आवर्त सारणी खोलें →</div>
+</a>
+
 <div class="hub-wrapper">
   <input type="radio" name="cat-filter" id="f-all" class="filter-radio" checked>
+  <input type="radio" name="cat-filter" id="f-tool" class="filter-radio">
   <input type="radio" name="cat-filter" id="f-phy" class="filter-radio">
   <input type="radio" name="cat-filter" id="f-ino" class="filter-radio">
   <input type="radio" name="cat-filter" id="f-org" class="filter-radio">
 
   <div class="filter-bar">
-    <label for="f-all" class="filter-btn">सभी अध्याय (15)</label>
+    <label for="f-all" class="filter-btn">सभी (16)</label>
+    <label for="f-tool" class="filter-btn">इंटरैक्टिव टूल (1)</label>
     <label for="f-phy" class="filter-btn">भौतिक रसायन (8)</label>
     <label for="f-ino" class="filter-btn">अकार्बनिक रसायन (3)</label>
     <label for="f-org" class="filter-btn">कार्बनिक व व्यावहारिक (4)</label>
   </div>
 
   <div class="chapter-grid">
+    <!-- Special Tool: Periodic Table -->
+    <a href="Periodic-Table-Master.html" class="ch-card cat-tool">
+      <div>
+        <div class="ch-top"><span class="ch-num">स्पेशल टूल</span><span class="ch-tag">इंटरैक्टिव सारणी</span></div>
+        <h2>संपूर्ण आवर्त सारणी (118 तत्व)</h2>
+        <div class="ch-en">Interactive Modern Periodic Table</div>
+        <p class="ch-desc">टच-टू-इंस्पेक्ट आवर्त सारणी — सर्च, कैटेगरी फिल्टर, सभी 118 तत्वों की खोज, विन्यास, संयोजकता, भार व 360° नोट्स।</p>
+      </div>
+      <div class="ch-footer"><span>118 तत्व • सर्च + फिल्टर</span><span>सारणी खोलें →</span></div>
+    </a>
+
     <!-- Chapter 1 -->
     <a href="Matter-States.html" class="ch-card cat-phy">
       <div>
@@ -401,7 +485,7 @@
 </div>
 
 <footer>
-  संपूर्ण रसायन विज्ञान डिजिटल नोट्स — 100% Pure HTML &amp; CSS (Zero JavaScript) • सभी ब्राउज़र व GitHub Pages पर पूर्णतः समर्थित
+  संपूर्ण रसायन विज्ञान डिजिटल स्टडी हब — 15 अध्याय + 118 तत्व इंटरैक्टिव आवर्त सारणी • GitHub Pages व Vercel पर पूर्णतः समर्थित
 </footer>
 
 </body>
