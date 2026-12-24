@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 7: तत्वों का आवर्ती वर्गीकरण (Periodic Classification) — रसायन विज्ञान</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 72px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+  }
+  header h1 {
+    font-size: 23px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: #94a3b8;
+  }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper {
+    width: 100%;
+    max-width: 1180px;
+  }
+  .tab-radio {
+    display: none;
+  }
+  .point-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view,
+  .info-view {
+    display: none;
+  }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 {
+    display: block;
+  }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 {
+    display: block;
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    fill: #0f172a;
+  }
+  .svg-sub {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: #475569;
+  }
+  .svg-label {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: #0f172a;
+  }
+  .svg-note {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: #0369a1;
+  }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 {
+    font-size: 17px;
+    color: #38bdf8;
+    margin-bottom: 4px;
+  }
+  .info-panel .sub-tag {
+    font-size: 13px;
+    color: #facc15;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .info-panel p {
+    font-size: 14.5px;
+    color: #e2e8f0;
+    line-height: 1.75;
+  }
+
+  /* Deep Dive Notes Styling */
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 26px 28px;
+  }
+  .notes-section h2 {
+    font-size: 22px;
+    color: #facc15;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #334155;
+    padding-bottom: 10px;
+  }
+  .notes-section h3 {
+    font-size: 18px;
+    color: #4ade80;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    border-left: 4px solid #4ade80;
+    padding-left: 12px;
+  }
+  .notes-section h4 {
+    font-size: 15.5px;
+    color: #7dd3fc;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  .notes-section p,
+  .notes-section li {
+    font-size: 14.6px;
+    color: #e2e8f0;
+    line-height: 1.85;
+    margin-bottom: 9px;
+  }
+  .notes-section ul,
+  .notes-section ol {
+    padding-left: 24px;
+    margin-bottom: 12px;
+  }
+
+  .code-tag {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  .example-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .why-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #a855f7;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .trap-box {
+    margin-top: 18px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #f87171;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .calc-box {
+    margin-top: 16px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #facc15;
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.2px;
+    line-height: 1.8;
+  }
+  .box-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15.5px;
+  }
+  .t-blue { color: #38bdf8; }
+  .t-purple { color: #c084fc; }
+  .t-yellow { color: #facc15; }
+  .t-red { color: #f87171; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 13.8px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid #334155;
+    padding: 11px 13px;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.68;
+  }
+  th {
+    background: #0369a1;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: #162033;
+  }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.7;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 7: तत्वों का आवर्ती वर्गीकरण (Periodic Classification of Elements)</h1>
+    <p>100% Pure HTML+CSS (Zero JS) — 5 व्याख्यात्मक SVG आरेख + संपूर्ण 360° परीक्षा नोट्स, सभी अपवाद, विश्व रिकॉर्ड व 20 प्रश्न</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="pt-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="pt-tab" id="t2" class="tab-radio">
+  <input type="radio" name="pt-tab" id="t3" class="tab-radio">
+  <input type="radio" name="pt-tab" id="t4" class="tab-radio">
+  <input type="radio" name="pt-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. आवर्त सारणी का इतिहास (4 चरण)</label>
+    <label for="t2" class="tab-label">2. आधुनिक आवर्त सारणी (s, p, d, f ब्लॉक)</label>
+    <label for="t3" class="tab-label">3. आवर्ती गुणों के तीर (Trends Map)</label>
+    <label for="t4" class="tab-label">4. प्रमुख अपवाद (Cl&gt;F, N&gt;O, Be&gt;B)</label>
+    <label for="t5" class="tab-label">5. विकर्ण संबंध व लैंथेनाइड संकुचन</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: History of Periodic Table -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrDark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0369a1"/>
+          </marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">1. आवर्त सारणी के विकास के 4 ऐतिहासिक चरण (1817 से 1913)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">परमाणु भार (Atomic Mass) से परमाणु क्रमांक (Atomic Number) तक की यात्रा</text>
+
+        <!-- 1. डोबेराइनर -->
+        <rect x="35" y="82" width="235" height="320" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="152" y="110" text-anchor="middle" class="svg-label">1. डोबेराइनर (1817)</text>
+        <text x="152" y="130" text-anchor="middle" class="svg-note">त्रिक नियम (Law of Triads)</text>
+        <rect x="52" y="148" width="201" height="82" rx="8" fill="#dbeafe"/>
+        <text x="152" y="172" text-anchor="middle" class="svg-label">Li (7), Na (23), K (39)</text>
+        <text x="152" y="196" text-anchor="middle" class="svg-sub">(7 + 39) / 2 = 23 (Na)</text>
+        <text x="152" y="218" text-anchor="middle" class="svg-note">अन्य: (Ca, Sr, Ba) | (Cl, Br, I)</text>
+        <text x="152" y="264" text-anchor="middle" class="svg-sub">आधार: बढ़ता परमाणु भार</text>
+        <text x="152" y="294" text-anchor="middle" class="svg-sub">कमी: केवल 3 ही त्रिक</text>
+        <text x="152" y="316" text-anchor="middle" class="svg-sub">बना सके (सभी पर लागू नहीं)</text>
+        <text x="152" y="366" text-anchor="middle" class="svg-note">प्रथम वर्गीकरण प्रयास</text>
+
+        <line x1="272" y1="240" x2="294" y2="240" stroke="#0369a1" stroke-width="3" marker-end="url(#arrDark)"/>
+
+        <!-- 2. न्यूलैंड्स -->
+        <rect x="300" y="82" width="235" height="320" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="417" y="110" text-anchor="middle" class="svg-label">2. न्यूलैंड्स (1866)</text>
+        <text x="417" y="130" text-anchor="middle" class="svg-note">अष्टक नियम (Law of Octaves)</text>
+        <rect x="317" y="148" width="201" height="82" rx="8" fill="#dcfce7"/>
+        <text x="417" y="174" text-anchor="middle" class="svg-label">सा, रे, ग, म, प, ध, नि, सा</text>
+        <text x="417" y="198" text-anchor="middle" class="svg-sub">हर 8वें तत्व का गुण 1ले जैसा</text>
+        <text x="417" y="218" text-anchor="middle" class="svg-note">कुल ज्ञात तत्व: 56 (H से Th)</text>
+        <text x="417" y="264" text-anchor="middle" class="svg-sub">आधार: बढ़ता परमाणु भार</text>
+        <text x="417" y="294" text-anchor="middle" class="svg-sub">कमी: केवल कैल्शियम (Ca, 20)</text>
+        <text x="417" y="316" text-anchor="middle" class="svg-sub">तक ही सही लागू हुआ!</text>
+        <text x="417" y="366" text-anchor="middle" class="svg-note">अक्रिय गैसों के बाद असफल</text>
+
+        <line x1="537" y1="240" x2="559" y2="240" stroke="#0369a1" stroke-width="3" marker-end="url(#arrDark)"/>
+
+        <!-- 3. मेंडलीफ -->
+        <rect x="565" y="82" width="235" height="320" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="682" y="110" text-anchor="middle" class="svg-label">3. मेंडलीफ (1869)</text>
+        <text x="682" y="130" text-anchor="middle" class="svg-note">आवर्त सारणी के जनक</text>
+        <rect x="582" y="148" width="201" height="82" rx="8" fill="#fef9c3"/>
+        <text x="682" y="174" text-anchor="middle" class="svg-label">63 तत्व | 8 वर्ग, 7 आवर्त</text>
+        <text x="682" y="198" text-anchor="middle" class="svg-sub">अज्ञात तत्वों हेतु खाली स्थान:</text>
+        <text x="682" y="218" text-anchor="middle" class="svg-note">एका-बोरॉन(Sc), Al(Ga), Si(Ge)</text>
+        <text x="682" y="264" text-anchor="middle" class="svg-sub">आधार: बढ़ता परमाणु भार</text>
+        <text x="682" y="294" text-anchor="middle" class="svg-sub">कमी: हाइड्रोजन की अनिश्चित स्थिति</text>
+        <text x="682" y="316" text-anchor="middle" class="svg-sub">व समस्थानिकों को स्थान नहीं</text>
+        <text x="682" y="366" text-anchor="middle" class="svg-note">Co (58.9) को Ni (58.7) से पहले</text>
+
+        <line x1="802" y1="240" x2="824" y2="240" stroke="#0369a1" stroke-width="3" marker-end="url(#arrDark)"/>
+
+        <!-- 4. हेनरी मोज़ले -->
+        <rect x="830" y="82" width="235" height="320" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="947" y="110" text-anchor="middle" class="svg-label">4. हेनरी मोज़ले (1913)</text>
+        <text x="947" y="130" text-anchor="middle" class="svg-note">आधुनिक आवर्त सारणी</text>
+        <rect x="847" y="148" width="201" height="82" rx="8" fill="#f3e8ff"/>
+        <text x="947" y="174" text-anchor="middle" class="svg-label">118 तत्व | 18 वर्ग, 7 आवर्त</text>
+        <text x="947" y="198" text-anchor="middle" class="svg-sub">आधार: परमाणु क्रमांक (Z)</text>
+        <text x="947" y="218" text-anchor="middle" class="svg-note">X-किरण स्पेक्ट्रम प्रयोग द्वारा</text>
+        <text x="947" y="264" text-anchor="middle" class="svg-sub">सभी समस्थानिक एक ही स्थान पर</text>
+        <text x="947" y="294" text-anchor="middle" class="svg-sub">Co (27) → Ni (28) समस्या हल!</text>
+        <text x="947" y="316" text-anchor="middle" class="svg-sub">4 ब्लॉक: s, p, d, f</text>
+        <text x="947" y="366" text-anchor="middle" class="svg-note">आज भी यही सर्वमान्य है</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Modern Periodic Table Blocks (s, p, d, f) -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">2. आधुनिक आवर्त सारणी के 4 ब्लॉक (s, p, d, f Block Architecture)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">कुल तत्व = 118 (94 प्राकृतिक + 24 कृत्रिम) | धातु ≈ 91, अधातु ≈ 20, उपधातु (Metalloids) = 7</text>
+
+        <!-- s-ब्लॉक -->
+        <rect x="65" y="85" width="145" height="215" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="137" y="122" text-anchor="middle" class="svg-label">s-ब्लॉक</text>
+        <text x="137" y="146" text-anchor="middle" class="svg-note">वर्ग 1 व 2</text>
+        <text x="137" y="176" text-anchor="middle" class="svg-sub">1: क्षार धातु</text>
+        <text x="137" y="198" text-anchor="middle" class="svg-sub">2: क्षारीय मृदा</text>
+        <text x="137" y="232" text-anchor="middle" class="svg-sub">प्रबल धात्विक</text>
+        <text x="137" y="256" text-anchor="middle" class="svg-note">अंतिम e⁻: ns¹⁻²</text>
+
+        <!-- d-ब्लॉक -->
+        <rect x="225" y="145" width="490" height="155" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="470" y="182" text-anchor="middle" class="svg-label">d-ब्लॉक (संक्रमण तत्व / Transition Elements)</text>
+        <text x="470" y="206" text-anchor="middle" class="svg-note">वर्ग 3 से 12 (कुल 10 वर्ग | 4 श्रेणियाँ: 3d, 4d, 5d, 6d)</text>
+        <text x="470" y="236" text-anchor="middle" class="svg-sub">• परिवर्ती संयोजकता, रंगीन आयन, अच्छे उत्प्रेरक (Fe, Ni, Pt, Cu, Cr, Zn)</text>
+        <text x="470" y="260" text-anchor="middle" class="svg-note">• अपवाद: Zn, Cd, Hg पूर्णतः भरे d¹⁰ के कारण वास्तविक संक्रमण तत्व नहीं हैं!</text>
+
+        <!-- p-ब्लॉक -->
+        <rect x="730" y="85" width="305" height="215" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="882" y="122" text-anchor="middle" class="svg-label">p-ब्लॉक (वर्ग 13 से 18)</text>
+        <text x="882" y="146" text-anchor="middle" class="svg-note">एकमात्र ब्लॉक जिसमें धातु, अधातु व उपधातु तीनों हैं</text>
+        <text x="882" y="178" text-anchor="middle" class="svg-sub">• 15: निक्टोजन | 16: चैल्कोजन</text>
+        <text x="882" y="202" text-anchor="middle" class="svg-sub">• 17: हैलोजन (F, Cl, Br, I, At)</text>
+        <text x="882" y="226" text-anchor="middle" class="svg-sub">• 18: अक्रिय / उत्कृष्ट गैसें (He–Og)</text>
+        <text x="882" y="256" text-anchor="middle" class="svg-note">टेढ़ी-मेढ़ी (Zig-Zag) रेखा = 7 उपधातु</text>
+
+        <!-- f-ब्लॉक (नीचे अलग) -->
+        <rect x="195" y="322" width="710" height="92" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="550" y="350" text-anchor="middle" class="svg-label">f-ब्लॉक (अंतः-संक्रमण तत्व / Inner-Transition Elements — वर्ग 3 से संबंधित)</text>
+        <text x="550" y="374" text-anchor="middle" class="svg-sub">• 4f श्रेणी: लैंथेनाइड्स (Z = 58 Ce से 71 Lu — 14 तत्व, आवर्त 6) — दुर्लभ मृदा तत्व (Rare Earth)</text>
+        <text x="550" y="398" text-anchor="middle" class="svg-note">• 5f श्रेणी: ऐक्टिनाइड्स (Z = 90 Th से 103 Lr — 14 तत्व, आवर्त 7) — सभी रेडियोधर्मी (U-92 के बाद मानव निर्मित)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Periodic Trends Map -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrUp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/></marker>
+          <marker id="arrDown" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#dc2626"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">3. आवर्ती गुणधर्मों के परिवर्तन का मास्टर चार्ट (Periodic Trends)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">आवर्त में बाएँ → दाएँ जाने पर प्रभावी नाभिकीय आवेश (Z_eff) बढ़ता है; वर्ग में ऊपर → नीचे कोशों की संख्या बढ़ती है</text>
+
+        <!-- ऊपरी तीर: बाएँ से दाएँ -->
+        <rect x="180" y="75" width="760" height="72" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="560" y="102" text-anchor="middle" class="svg-label">आवर्त में बाएँ से दाएँ (Left → Right) जाने पर:</text>
+        <text x="560" y="128" text-anchor="middle" class="svg-note">बढ़ते हैं ↑: आयनन ऊर्जा (IE), इलेक्ट्रॉन बंधुता (EA), विद्युत ऋणात्मकता (EN), अधात्विक गुण, अम्लीय ऑक्साइड</text>
+
+        <!-- मध्य बॉक्स: आवर्त सारणी प्रतीक -->
+        <rect x="260" y="172" width="600" height="150" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/>
+        <text x="560" y="205" text-anchor="middle" class="svg-label">आवर्त सारणी के दो विपरीत कोने (याद रखें!)</text>
+        <rect x="285" y="222" width="250" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="410" y="248" text-anchor="middle" class="svg-label">नीचे-बाएँ: सीज़ियम (Cs / Fr)</text>
+        <text x="410" y="272" text-anchor="middle" class="svg-sub">सबसे बड़ा आकार, सर्वाधिक धात्विक,</text>
+        <text x="410" y="292" text-anchor="middle" class="svg-note">सबसे कम आयनन ऊर्जा</text>
+
+        <rect x="585" y="222" width="250" height="80" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="710" y="248" text-anchor="middle" class="svg-label">ऊपर-दाएँ: फ्लोरीन (F) / He</text>
+        <text x="710" y="272" text-anchor="middle" class="svg-sub">F: सर्वाधिक विद्युत ऋणात्मक (4.0)</text>
+        <text x="710" y="292" text-anchor="middle" class="svg-note">He: सर्वाधिक आयनन ऊर्जा</text>
+
+        <!-- बायाँ तीर: ऊपर से नीचे -->
+        <rect x="35" y="172" width="205" height="150" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="137" y="202" text-anchor="middle" class="svg-label">वर्ग में ऊपर ↓ नीचे</text>
+        <text x="137" y="232" text-anchor="middle" class="svg-note">बढ़ते हैं ↑:</text>
+        <text x="137" y="256" text-anchor="middle" class="svg-sub">• परमाणु आकार</text>
+        <text x="137" y="278" text-anchor="middle" class="svg-sub">• धात्विक गुण</text>
+        <text x="137" y="300" text-anchor="middle" class="svg-sub">• क्षारीय ऑक्साइड</text>
+
+        <!-- दायाँ बॉक्स: घटते हैं -->
+        <rect x="880" y="172" width="185" height="150" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="972" y="202" text-anchor="middle" class="svg-label">वर्ग में ऊपर ↓ नीचे</text>
+        <text x="972" y="232" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="12">घटते हैं ↓:</text>
+        <text x="972" y="256" text-anchor="middle" class="svg-sub">• आयनन ऊर्जा (IE)</text>
+        <text x="972" y="278" text-anchor="middle" class="svg-sub">• इलेक्ट्रॉन बंधुता</text>
+        <text x="972" y="300" text-anchor="middle" class="svg-sub">• विद्युत ऋणात्मकता</text>
+
+        <!-- निचली पट्टी -->
+        <rect x="180" y="346" width="760" height="68" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="560" y="374" text-anchor="middle" class="svg-label">आवर्त में बाएँ से दाएँ (Left → Right) जाने पर घटते हैं ↓:</text>
+        <text x="560" y="398" text-anchor="middle" class="svg-sub">परमाणु त्रिज्या (आकार), धात्विक गुण, ऑक्साइड की क्षारीय प्रकृति, अपचायक क्षमता</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Most Famous Exam Exceptions -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="32" text-anchor="middle" class="svg-title">4. आवर्त सारणी के 4 सबसे प्रसिद्ध अपवाद (SSC/रेलवे के फँसाने वाले प्रश्न)</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">सीधे नियम से उल्टा उत्तर आने वाले यही 4 बिंदु परीक्षा में सबसे ज़्यादा पूछे जाते हैं</text>
+
+        <!-- अपवाद 1 -->
+        <rect x="45" y="82" width="490" height="150" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="290" y="112" text-anchor="middle" class="svg-label">अपवाद 1: इलेक्ट्रॉन बंधुता (Electron Affinity) — Cl &gt; F</text>
+        <text x="290" y="142" text-anchor="middle" class="svg-note">सामान्य नियम से F ज़्यादा होना चाहिए, पर वास्तव में क्लोरीन (Cl) सर्वाधिक है!</text>
+        <text x="290" y="172" text-anchor="middle" class="svg-sub">कारण: फ्लोरीन (2p) का आकार अत्यंत छोटा होने से पहले से मौजूद इलेक्ट्रॉनों में</text>
+        <text x="290" y="194" text-anchor="middle" class="svg-sub">प्रबल प्रतिकर्षण (Repulsion) होता है। सही क्रम: Cl &gt; F &gt; Br &gt; I</text>
+
+        <!-- अपवाद 2 -->
+        <rect x="565" y="82" width="490" height="150" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="810" y="112" text-anchor="middle" class="svg-label">अपवाद 2: प्रथम आयनन ऊर्जा (IE₁) — N &gt; O और Be &gt; B</text>
+        <text x="810" y="142" text-anchor="middle" class="svg-note">बाएँ से दाएँ IE बढ़ती है, फिर भी नाइट्रोजन (N) की IE ऑक्सीजन (O) से अधिक है!</text>
+        <text x="810" y="172" text-anchor="middle" class="svg-sub">कारण: N (2p³) का उपकोश अर्ध-भरा (Half-filled) व अत्यंत स्थायी है।</text>
+        <text x="810" y="194" text-anchor="middle" class="svg-sub">इसी तरह Be (2s²) पूर्ण-भरा स्थायी होने से B (2p¹) से अधिक IE रखता है।</text>
+
+        <!-- अपवाद 3 -->
+        <rect x="45" y="256" width="490" height="150" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="290" y="286" text-anchor="middle" class="svg-label">अपवाद 3: अक्रिय गैसों (वर्ग 18) का परमाणु आकार</text>
+        <text x="290" y="316" text-anchor="middle" class="svg-note">आवर्त में दाएँ जाने पर आकार घटता है, पर वर्ग 18 (Ne, Ar) का आकार अचानक बड़ा होता है!</text>
+        <text x="290" y="346" text-anchor="middle" class="svg-sub">कारण: अक्रिय गैसें बंध नहीं बनातीं, इसलिए इनकी वांडरवाल्स त्रिज्या मापी जाती है,</text>
+        <text x="290" y="368" text-anchor="middle" class="svg-sub">जो सहसंयोजक त्रिज्या से हमेशा बड़ी होती है।</text>
+
+        <!-- अपवाद 4 -->
+        <rect x="565" y="256" width="490" height="150" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="810" y="286" text-anchor="middle" class="svg-label">अपवाद 4: धनायन व ऋणायन का आकार (Ionic Radius)</text>
+        <text x="810" y="316" text-anchor="middle" class="svg-note">धनायन (Cation) अपने मूल परमाणु से छोटा: Na⁺ &lt; Na</text>
+        <text x="810" y="346" text-anchor="middle" class="svg-note">ऋणायन (Anion) अपने मूल परमाणु से बड़ा: Cl⁻ &gt; Cl</text>
+        <text x="810" y="376" text-anchor="middle" class="svg-sub">समइलेक्ट्रॉनिक क्रम: N³⁻ &gt; O²⁻ &gt; F⁻ &gt; Na⁺ &gt; Mg²⁺ &gt; Al³⁺</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Diagonal Relationship & Lanthanide Contraction -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrDiag" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/></marker>
+        </defs>
+        <text x="550" y="32" text-anchor="middle" class="svg-title">5. विकर्ण संबंध (Diagonal Relationship) व लैंथेनाइड संकुचन</text>
+        <text x="550" y="52" text-anchor="middle" class="svg-sub">आवर्त 2 के हल्के तत्व आवर्त 3 के तिरछे (विकर्ण) तत्वों से गुणों में समानता दिखाते हैं</text>
+
+        <!-- बायाँ: विकर्ण संबंध आरेख -->
+        <rect x="45" y="80" width="510" height="325" rx="14" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.5"/>
+        <text x="300" y="110" text-anchor="middle" class="svg-label">विकर्ण संबंध (Diagonal Relationship)</text>
+        <text x="300" y="132" text-anchor="middle" class="svg-note">कारण: समान आवेश/त्रिज्या अनुपात (ध्रुवण क्षमता समान)</text>
+
+        <!-- आवर्त 2 -->
+        <text x="85" y="185" class="svg-sub">आवर्त 2:</text>
+        <rect x="145" y="158" width="76" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="183" y="186" text-anchor="middle" class="svg-label">Li (3)</text>
+        <rect x="265" y="158" width="76" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="303" y="186" text-anchor="middle" class="svg-label">Be (4)</text>
+        <rect x="385" y="158" width="76" height="44" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><text x="423" y="186" text-anchor="middle" class="svg-label">B (5)</text>
+
+        <!-- तिरछे तीर -->
+        <line x1="210" y1="205" x2="275" y2="255" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrDiag)"/>
+        <line x1="330" y1="205" x2="395" y2="255" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrDiag)"/>
+        <line x1="450" y1="205" x2="500" y2="255" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrDiag)"/>
+
+        <!-- आवर्त 3 -->
+        <text x="85" y="288" class="svg-sub">आवर्त 3:</text>
+        <rect x="265" y="260" width="76" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="303" y="288" text-anchor="middle" class="svg-label">Mg (12)</text>
+        <rect x="385" y="260" width="76" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="423" y="288" text-anchor="middle" class="svg-label">Al (13)</text>
+        <rect x="480" y="260" width="62" height="44" rx="8" fill="#fef9c3" stroke="#a16207" stroke-width="2"/><text x="511" y="288" text-anchor="middle" class="svg-label">Si (14)</text>
+
+        <text x="300" y="346" text-anchor="middle" class="svg-label">जोड़े याद रखें: Li ↔ Mg  |  Be ↔ Al  |  B ↔ Si</text>
+        <text x="300" y="372" text-anchor="middle" class="svg-sub">(दोनों BeO व Al₂O₃ उभयधर्मी हैं; Li व Mg दोनों नाइट्राइड बनाते हैं)</text>
+
+        <!-- दायाँ: लैंथेनाइड संकुचन -->
+        <rect x="580" y="80" width="475" height="325" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="817" y="110" text-anchor="middle" class="svg-label">लैंथेनाइड संकुचन (Lanthanide Contraction)</text>
+        <text x="817" y="134" text-anchor="middle" class="svg-note">Ce (58) से Lu (71) तक परमाणु आकार में लगातार कमी</text>
+        <text x="817" y="174" text-anchor="middle" class="svg-sub">• कारण: 4f-कक्षकों का अत्यंत दुर्बल परिरक्षण प्रभाव (Poor Shielding)</text>
+        <text x="817" y="200" text-anchor="middle" class="svg-sub">  जिससे बाहरी इलेक्ट्रॉनों पर नाभिक का आकर्षण बहुत बढ़ जाता है।</text>
+        <rect x="605" y="226" width="425" height="82" rx="10" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="817" y="254" text-anchor="middle" class="svg-label">सबसे बड़ा परिणाम (Exam Favorite):</text>
+        <text x="817" y="280" text-anchor="middle" class="svg-note">4d व 5d श्रेणी के तत्वों का आकार लगभग बराबर हो जाता है!</text>
+        <text x="817" y="300" text-anchor="middle" class="svg-sub">जैसे: जिरकोनियम (Zr) और हैफनियम (Hf) — 'रासायनिक जुड़वाँ'</text>
+        <text x="817" y="352" text-anchor="middle" class="svg-sub">• इसी कारण लैंथेनाइड्स को आपस में अलग करना कठिन होता है।</text>
+        <text x="817" y="378" text-anchor="middle" class="svg-note">• ऑस्मियम (Os) व इरीडियम (Ir) का घनत्व इसी संकुचन से सर्वाधिक है!</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. आवर्त सारणी का ऐतिहासिक विकास</h2>
+      <div class="sub-tag">डोबेराइनर (त्रिक) → न्यूलैंड्स (अष्टक) → मेंडलीफ (परमाणु भार) → मोज़ले (परमाणु क्रमांक)</div>
+      <p>मेंडलीफ ने 3 अज्ञात तत्वों की भविष्यवाणी की थी: <strong>एका-बोरॉन → स्कैंडियम (Sc)</strong>, <strong>एका-ऐलुमिनियम → गैलियम (Ga)</strong> और <strong>एका-सिलिकॉन → जर्मेनियम (Ge)</strong>।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. आधुनिक आवर्त सारणी के 4 ब्लॉक (s, p, d, f)</h2>
+      <div class="sub-tag">7 आवर्त (Periods) और 18 वर्ग (Groups) | कुल 118 तत्व</div>
+      <p>अंतिम इलेक्ट्रॉन जिस उपकोश (s, p, d या f) में प्रवेश करता है, वह तत्व उसी ब्लॉक का कहलाता है। (अपवाद: हीलियम का अंतिम e⁻ 1s² में है, पर अक्रिय गुण के कारण इसे p-ब्लॉक के वर्ग 18 में रखा गया है)।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. आवर्ती गुणधर्मों के परिवर्तन (Periodic Trends)</h2>
+      <div class="sub-tag">आकार व धात्विक गुण एक दिशा में | IE, EA, EN व अधात्विक गुण विपरीत दिशा में</div>
+      <p>एक ही ट्रिक से सब याद रखें: <strong>परमाणु आकार (Radius)</strong> जितना बड़ा होगा, बाहरी इलेक्ट्रॉन निकालना उतना आसान होगा → यानी <strong>आयनन ऊर्जा कम</strong> और <strong>धात्विक गुण अधिक</strong>!</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. आवर्त सारणी के सबसे प्रसिद्ध अपवाद (Exceptions)</h2>
+      <div class="sub-tag">इलेक्ट्रॉन बंधुता: Cl &gt; F | आयनन ऊर्जा: N &gt; O तथा Be &gt; B</div>
+      <p>परीक्षा में छात्र अक्सर 'फ्लोरीन' को सर्वाधिक इलेक्ट्रॉन बंधुता वाला तत्व टिक कर देते हैं—जबकि सही उत्तर <strong>क्लोरीन (Cl)</strong> है। फ्लोरीन सर्वाधिक <strong>विद्युत ऋणात्मक (Electronegative)</strong> है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. विकर्ण संबंध व लैंथेनाइड संकुचन</h2>
+      <div class="sub-tag">Li–Mg, Be–Al, B–Si | Zr और Hf का आकार समान</div>
+      <p>लैंथेनाइड संकुचन के कारण ही 5d श्रेणी की धातुओं (जैसे ऑस्मियम, इरीडियम, प्लैटिनम, सोना) का घनत्व बहुत अधिक होता है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° MEGA DEEP DIVE NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 7: तत्वों का आवर्ती वर्गीकरण — 360° संपूर्ण महा-नोट्स</h2>
+
+  <h3>1. आवर्त सारणी के विकास का विस्तृत इतिहास (हर वैज्ञानिक के मुख्य तथ्य)</h3>
+  <h4>(A) डोबेराइनर का त्रिक नियम (Dobereiner's Triads, 1817)</h4>
+  <p>जर्मन रसायनज्ञ जोहान वुल्फगैंग डोबेराइनर ने समान गुण वाले तीन-तीन तत्वों के समूह (त्रिक) बनाए। उनके अनुसार <strong>बीच वाले तत्व का परमाणु भार, पहले और तीसरे तत्व के परमाणु भार के औसत (Arithmetic Mean) के लगभग बराबर</strong> होता है।</p>
+  <div class="example-box">
+    <span class="box-title t-blue">डोबेराइनर के 3 प्रसिद्ध त्रिक (सीधे परीक्षा में पूछे जाते हैं):</span>
+    <ul>
+      <li><strong>त्रिक 1 (क्षार धातु):</strong> Li (7), Na (23), K (39) → औसत = (7 + 39) / 2 = <strong>23</strong> (Na के बराबर)।</li>
+      <li><strong>त्रिक 2 (क्षारीय मृदा धातु):</strong> Ca (40), Sr (88), Ba (137) → औसत = (40 + 137) / 2 = <strong>88.5</strong> (Sr के लगभग बराबर)।</li>
+      <li><strong>त्रिक 3 (हैलोजन):</strong> Cl (35.5), Br (80), I (127) → औसत = (35.5 + 127) / 2 = <strong>81.25</strong> (Br के लगभग बराबर)।</li>
+    </ul>
+  </div>
+
+  <h4>(B) न्यूलैंड्स का अष्टक नियम (Newlands' Law of Octaves, 1866)</h4>
+  <p>अंग्रेज वैज्ञानिक जॉन न्यूलैंड्स ने उस समय ज्ञात <strong>56 तत्वों</strong> (पहला तत्व: हाइड्रोजन, अंतिम तत्व: थोरियम) को बढ़ते परमाणु भार में रखा और पाया कि <strong>प्रत्येक आठवें तत्व के गुण पहले तत्व के समान</strong> होते हैं—जैसे संगीत के आठ सुर (सा, रे, ग, म, प, ध, नि, सा)।</p>
+  <ul>
+    <li><strong>मुख्य सीमाएँ:</strong> (1) यह नियम केवल हल्के तत्वों — <strong>कैल्शियम (Ca, Z=20)</strong> तक ही लागू हुआ। (2) उन्होंने मान लिया कि प्रकृति में केवल 56 ही तत्व हैं। (3) एक ही स्लॉट में दो तत्व (जैसे Co और Ni) रख दिए और लोहे (Fe) को उनसे दूर रखा।</li>
+  </ul>
+
+  <h4>(C) मेंडलीफ की आवर्त सारणी (Mendeleev's Periodic Table, 1869)</h4>
+  <p>रूसी वैज्ञानिक <strong>दिमित्री मेंडलीफ</strong> को <strong>आवर्त सारणी का जनक (Father of Periodic Table)</strong> कहा जाता है। उनका नियम: <em>"तत्वों के भौतिक एवं रासायनिक गुण उनके <strong>परमाणु भारों</strong> के आवर्ती फलन होते हैं।"</em></p>
+  <ul>
+    <li>उनके समय <strong>63 तत्व</strong> ज्ञात थे। उनकी मूल सारणी में <strong>8 वर्ग (ऊर्ध्वाधर स्तंभ) और 7 आवर्त (क्षैतिज पंक्तियाँ)</strong> थे। बाद में अक्रिय गैसों की खोज के बाद एक <strong>शून्य वर्ग (Zero Group)</strong> जोड़ा गया।</li>
+    <li><strong>सबसे बड़ी उपलब्धि (भविष्यवाणी):</strong> उन्होंने खाली स्थान छोड़कर 3 अज्ञात तत्वों के गुण पहले ही बता दिए:
+      <br>• <strong>एका-बोरॉन (Eka-Boron)</strong> → बाद में खोजा गया: <strong>स्कैंडियम (Sc)</strong>
+      <br>• <strong>एका-ऐलुमिनियम (Eka-Aluminium)</strong> → बाद में खोजा गया: <strong>गैलियम (Ga)</strong>
+      <br>• <strong>एका-सिलिकॉन (Eka-Silicon)</strong> → बाद में खोजा गया: <strong>जर्मेनियम (Ge)</strong></li>
+  </ul>
+
+  <h4>(D) आधुनिक आवर्त सारणी (Modern Periodic Table — हेनरी मोज़ले, 1913)</h4>
+  <p>अंग्रेज भौतिक विज्ञानी <strong>हेनरी मोज़ले</strong> ने X-किरण स्पेक्ट्रम प्रयोग से सिद्ध किया कि तत्व का मूलभूत गुण परमाणु भार नहीं, बल्कि <strong>परमाणु क्रमांक (Atomic Number, Z)</strong> है। आधुनिक आवर्त नियम: <em>"तत्वों के भौतिक एवं रासायनिक गुण उनके <strong>परमाणु क्रमांकों</strong> के आवर्ती फलन होते हैं।"</em></p>
+
+  <h3>2. आधुनिक आवर्त सारणी के 7 आवर्त (Periods) व जादुई संख्याएँ (Magic Numbers)</h3>
+  <p>किसी तत्व की आवर्त संख्या उसके परमाणु में उपस्थित <strong>कोशों (Shells) की कुल संख्या</strong> के बराबर होती है। आवर्त में तत्वों की संख्या <strong>2, 8, 8, 18, 18, 32, 32</strong> (जादुई संख्याएँ) होती है:</p>
+  <table>
+    <thead>
+      <tr><th>आवर्त (Period)</th><th>नाम / प्रकार</th><th>कुल तत्व</th><th>कहाँ से कहाँ तक</th><th>कोश (Shell)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>आवर्त 1</strong></td><td>अति लघु आवर्त (Shortest)</td><td><strong>2</strong></td><td>H (1) से He (2)</td><td>K (n=1)</td></tr>
+      <tr><td><strong>आवर्त 2</strong></td><td>लघु आवर्त (Short)</td><td><strong>8</strong></td><td>Li (3) से Ne (10)</td><td>L (n=2)</td></tr>
+      <tr><td><strong>आवर्त 3</strong></td><td>लघु आवर्त (Short)</td><td><strong>8</strong></td><td>Na (11) से Ar (18)</td><td>M (n=3)</td></tr>
+      <tr><td><strong>आवर्त 4</strong></td><td>दीर्घ आवर्त (Long)</td><td><strong>18</strong></td><td>K (19) से Kr (36)</td><td>N (n=4)</td></tr>
+      <tr><td><strong>आवर्त 5</strong></td><td>दीर्घ आवर्त (Long)</td><td><strong>18</strong></td><td>Rb (37) से Xe (54)</td><td>O (n=5)</td></tr>
+      <tr><td><strong>आवर्त 6</strong></td><td>अति दीर्घ आवर्त (Longest)</td><td><strong>32</strong></td><td>Cs (55) से Rn (86) [लैंथेनाइड सहित]</td><td>P (n=6)</td></tr>
+      <tr><td><strong>आवर्त 7</strong></td><td>अति दीर्घ आवर्त (अब पूर्ण)</td><td><strong>32</strong></td><td>Fr (87) से Og (118) [ऐक्टिनाइड सहित]</td><td>Q (n=7)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. प्रमुख वर्गों (Groups) के विशेष नाम व परीक्षा-उपयोगी गुण</h3>
+  <table>
+    <thead>
+      <tr><th>वर्ग संख्या</th><th>परिवार का विशेष नाम</th><th>प्रमुख तत्व</th><th>संयोजी e⁻ व मुख्य विशेषताएँ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>वर्ग 1 (IA)</strong></td><td><strong>क्षार धातुएँ (Alkali Metals)</strong></td><td>Li, Na, K, Rb, Cs, Fr (H अपवाद)</td><td>1 संयोजी e⁻ | संयोजकता +1 | चाकू से कटने वाली मुलायम धातुएँ | जल से तीव्र क्रिया कर क्षार बनाती हैं।</td></tr>
+      <tr><td><strong>वर्ग 2 (IIA)</strong></td><td><strong>क्षारीय मृदा धातुएँ (Alkaline Earth)</strong></td><td>Be, Mg, Ca, Sr, Ba, Ra</td><td>2 संयोजी e⁻ | संयोजकता +2 | इनके ऑक्साइड भूपर्पटी में पाए जाते हैं व क्षारीय होते हैं।</td></tr>
+      <tr><td><strong>वर्ग 11 (IB)</strong></td><td><strong>सिक्का धातुएँ (Coinage Metals)</strong></td><td>Cu (ताँबा), Ag (चाँदी), Au (सोना)</td><td>प्राचीन काल से सिक्के व आभूषण बनाने में प्रयुक्त; उत्कृष्ट विद्युत चालक।</td></tr>
+      <tr><td><strong>वर्ग 13 (IIIA)</strong></td><td><strong>बोरॉन परिवार</strong></td><td>B, Al, Ga, In, Tl</td><td>3 संयोजी e⁻ | Al भूपर्पटी में सर्वाधिक पाई जाने वाली धातु है।</td></tr>
+      <tr><td><strong>वर्ग 14 (IVA)</strong></td><td><strong>कार्बन परिवार</strong></td><td>C, Si, Ge, Sn, Pb</td><td>4 संयोजी e⁻ | कार्बन में सर्वाधिक शृंखलन (Catenation) का गुण; Si व Ge अर्धचालक हैं।</td></tr>
+      <tr><td><strong>वर्ग 15 (VA)</strong></td><td><strong>निक्टोजन (Pnictogens)</strong></td><td>N, P, As, Sb, Bi</td><td>5 संयोजी e⁻ | दम घोंटने वाली गैसें बनाने वाला परिवार।</td></tr>
+      <tr><td><strong>वर्ग 16 (VIA)</strong></td><td><strong>चैल्कोजन (Chalcogens)</strong></td><td>O, S, Se, Te, Po</td><td>6 संयोजी e⁻ | 'अयस्क बनाने वाले' (Ore-forming) तत्व। O भूपर्पटी में सर्वाधिक तत्व है।</td></tr>
+      <tr><td><strong>वर्ग 17 (VIIA)</strong></td><td><strong>हैलोजन (Halogens)</strong></td><td>F, Cl, Br, I, At, Ts</td><td>7 संयोजी e⁻ | 'लवण बनाने वाले' (Salt-forming) | F, Cl गैस; Br द्रव; I ठोस।</td></tr>
+      <tr><td><strong>वर्ग 18 (Zero)</strong></td><td><strong>अक्रिय / उत्कृष्ट गैसें (Noble Gases)</strong></td><td>He, Ne, Ar, Kr, Xe, Rn, Og</td><td>संयोजकता 0 | अष्टक पूर्ण | Ar वायुमंडल में सर्वाधिक अक्रिय गैस (~0.93%); Rn रेडियोधर्मी है।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4. उपधातु (Metalloids) — 7 तत्वों की ट्रिक</h3>
+  <p>वे तत्व जो धातु और अधातु दोनों के गुण दिखाते हैं, <strong>उपधातु (Metalloids)</strong> कहलाते हैं। ये p-ब्लॉक में एक टेढ़ी-मेढ़ी (Zig-Zag) सीढ़ी बनाते हैं। इनकी संख्या <strong>7</strong> है:</p>
+  <div class="example-box">
+    <span class="box-title t-blue">7 उपधातुएँ: बोरॉन (B), सिलिकॉन (Si), जर्मेनियम (Ge), आर्सेनिक (As), एंटीमनी (Sb), टेल्यूरियम (Te), पोलोनियम (Po)</span>
+    <strong>याद रखने की ट्रिक:</strong> <em>"बोली शिव जी ऐसी सब तेरी पोल"</em> (B, Si, Ge, As, Sb, Te, Po)।
+  </div>
+
+  <h3>5. सभी आवर्ती गुणधर्म (Periodic Properties) — परिभाषा, प्रवृत्ति व कारण</h3>
+  <ul>
+    <li><strong>1. परमाणु त्रिज्या (Atomic Radius):</strong> नाभिक के केंद्र से सबसे बाहरी कोश के बीच की दूरी। बाएँ से दाएँ <strong>घटती है</strong> (प्रभावी नाभिकीय आवेश बढ़ने से खींचता है); ऊपर से नीचे <strong>बढ़ती है</strong> (नया कोश जुड़ता है)।</li>
+    <li><strong>2. आयनन ऊर्जा / विभव (Ionization Energy, IE):</strong> किसी विलगित गैसीय परमाणु के बाहरी कोश से 1 इलेक्ट्रॉन निकालने के लिए आवश्यक न्यूनतम ऊर्जा। बाएँ से दाएँ <strong>बढ़ती है</strong>; ऊपर से नीचे <strong>घटती है</strong>।
+      <br>• <strong>सर्वाधिक IE:</strong> हीलियम (He) | <strong>न्यूनतम IE:</strong> सीज़ियम (Cs — इसलिए फोटोइलेक्ट्रिक सेल में प्रयुक्त)।</li>
+    <li><strong>3. इलेक्ट्रॉन बंधुता (Electron Affinity, EA):</strong> किसी उदासीन गैसीय परमाणु में 1 इलेक्ट्रॉन जोड़ने पर मुक्त होने वाली ऊर्जा। बाएँ से दाएँ <strong>बढ़ती है</strong>; ऊपर से नीचे <strong>घटती है</strong>।
+      <br>• <strong>सर्वाधिक EA:</strong> <strong>क्लोरीन (Cl)</strong> (अपवाद: Cl &gt; F)। अक्रिय गैसों की EA लगभग शून्य होती है।</li>
+    <li><strong>4. विद्युत ऋणात्मकता (Electronegativity, EN — पॉलिंग स्केल):</strong> सहसंयोजक बंध में साझे के इलेक्ट्रॉन युग्म को अपनी ओर खींचने की क्षमता। इसका कोई मात्रक (Unit) नहीं होता।
+      <br>• <strong>सर्वाधिक EN (टॉप 3 ट्रिक: FON):</strong> फ्लोरीन <strong>F (4.0) &gt; O (3.5) &gt; N (3.0) ≈ Cl (3.0)</strong>। सबसे कम: Cs/Fr (0.7)।</li>
+    <li><strong>5. ऑक्साइडों की प्रकृति:</strong> बाएँ से दाएँ जाने पर ऑक्साइड <strong>क्षारीय → उभयधर्मी → अम्लीय</strong> होते जाते हैं।
+      <br>• जैसे आवर्त 3 में: Na₂O, MgO (क्षारीय) → <strong>Al₂O₃ (उभयधर्मी)</strong> → SiO₂, P₄O₁₀, SO₃, <strong>Cl₂O₇ (प्रबलतम अम्लीय)</strong>।
+      <br>• <strong>उदासीन ऑक्साइड (Neutral Oxides — याद रखें!):</strong> केवल 3 मुख्य हैं — <strong>CO, NO, N₂O</strong> (और H₂O)।</li>
+  </ul>
+
+  <h3>6. आवर्त सारणी के विश्व रिकॉर्ड (Superlatives — 1-लाइनर खजाना)</h3>
+  <table>
+    <thead>
+      <tr><th>विशेषता / रिकॉर्ड</th><th>तत्व का नाम</th><th>प्रमुख तथ्य / कारण</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>सबसे हल्का तत्व (अधातु)</strong></td><td>हाइड्रोजन (H)</td><td>परमाणु भार 1.008 u; भविष्य का ईंधन।</td></tr>
+      <tr><td><strong>सबसे हल्की धातु</strong></td><td>लिथियम (Li)</td><td>घनत्व 0.53 g/cm³; प्रबलतम अपचायक।</td></tr>
+      <tr><td><strong>सबसे भारी प्राकृतिक तत्व</strong></td><td>यूरेनियम (U, Z=92)</td><td>परमाणु द्रव्यमान 238 u।</td></tr>
+      <tr><td><strong>सर्वाधिक घनत्व वाली धातु</strong></td><td>ऑस्मियम (Os) / इरीडियम (Ir)</td><td>घनत्व ≈ 22.59 g/cm³ (सबसे भारी धातु)।</td></tr>
+      <tr><td><strong>कमरे के ताप पर द्रव धातु / अधातु</strong></td><td>पारा (Hg) / ब्रोमीन (Br)</td><td>हथेली पर पिघलने वाली धातुएँ: गैलियम (Ga) व सीज़ियम (Cs)।</td></tr>
+      <tr><td><strong>सर्वाधिक गलनांक वाली धातु / अधातु</strong></td><td>टंगस्टन (W, 3422°C) / कार्बन (हीरा)</td><td>बल्ब का फिलामेंट टंगस्टन का बनता है।</td></tr>
+      <tr><td><strong>सर्वाधिक विद्युत व ऊष्मा चालक</strong></td><td>चाँदी (Ag) &gt; ताँबा (Cu) &gt; सोना (Au)</td><td>अधातु में एकमात्र चालक: ग्रेफाइट (कार्बन)।</td></tr>
+      <tr><td><strong>सर्वाधिक आघातवर्ध्य व तन्य धातु</strong></td><td>सोना (Au)</td><td>1 ग्राम सोने से लगभग 2 किमी लंबा तार खींचा जा सकता है।</td></tr>
+      <tr><td><strong>भूपर्पटी में सर्वाधिक तत्व / धातु</strong></td><td>ऑक्सीजन (46.6%) / ऐलुमिनियम (8.1%)</td><td>दूसरा तत्व: सिलिकॉन (Si); दूसरी धातु: लोहा (Fe)।</td></tr>
+      <tr><td><strong>मानव शरीर में सर्वाधिक तत्व</strong></td><td>ऑक्सीजन (65%) &gt; कार्बन (18%)</td><td>अस्थियों में सर्वाधिक खनिज: कैल्शियम (Ca)।</td></tr>
+      <tr><td><strong>ब्रह्मांड में सर्वाधिक तत्व</strong></td><td>हाइड्रोजन (~75%) &gt; हीलियम (~23%)</td><td>तारों में नाभिकीय संलयन का मुख्य ईंधन।</td></tr>
+      <tr><td><strong>सर्वाधिक समस्थानिक वाला तत्व</strong></td><td>पोलोनियम (Po)</td><td>लगभग 27–33 समस्थानिक (सभी रेडियोधर्मी)।</td></tr>
+      <tr><td><strong>मिट्टी के तेल / जल में सुरक्षित</strong></td><td>Na, K (केरोसिन) / सफ़ेद फॉस्फोरस (जल)</td><td>वायु में स्वतः आग पकड़ने से बचाने हेतु।</td></tr>
+      <tr><td><strong>क्विक सिल्वर / भविष्य की धातु</strong></td><td>पारा (Hg) / टाइटेनियम (Ti)</td><td>टाइटेनियम को 'रणनीतिक धातु' भी कहते हैं।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">7. गणनाएँ व शॉर्टकट: किसी तत्व का आवर्त, वर्ग व Z &gt; 100 का IUPAC नाम निकालना</span>
+    <ul>
+      <li><strong>आवर्त व वर्ग कैसे निकालें? (उदाहरण: क्लोरीन Z = 17):</strong>
+        <br>विन्यास = <strong>2, 8, 7</strong> → कुल कोश = 3 ⇒ <strong>आवर्त = 3</strong>। बाहरी e⁻ = 7 (2 से अधिक होने पर +10 जोड़ें) ⇒ 7 + 10 = <strong>वर्ग 17</strong>।</li>
+      <li><strong>उदाहरण 2 (मैग्नीशियम Z = 12):</strong> विन्यास = <strong>2, 8, 2</strong> → कुल कोश = 3 ⇒ <strong>आवर्त = 3</strong>, बाहरी e⁻ = 2 ⇒ <strong>वर्ग 2</strong>।</li>
+      <li><strong>Z &gt; 100 तत्वों का IUPAC नामकरण (0=nil, 1=un, 2=bi, 3=tri, 4=quad, 5=pent, 6=hex, 7=sept, 8=oct, 9=enn + ium):</strong>
+        <br>• Z = 104 → Un + nil + quad + ium = <strong>Unnilquadium (Unq)</strong> (वास्तविक नाम: रदरफोर्डियम Rf)।
+        <br>• Z = 118 → Un + un + oct + ium = <strong>Ununoctium (Uuo)</strong> (वास्तविक नाम: ऑगेनेसन Og — आवर्त सारणी का अंतिम तत्व)।</li>
+    </ul>
+  </div>
+
+  <div class="trap-box">
+    <span class="box-title t-red">8. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>आवारा तत्व (Rogue Element):</strong> <strong>हाइड्रोजन (H)</strong> — क्योंकि इसके गुण वर्ग 1 (क्षार धातु) और वर्ग 17 (हैलोजन) दोनों से मिलते हैं।</li>
+      <li><strong>जीनॉन (Xe) को 'अजनबी गैस (Stranger Gas)' क्यों कहते हैं?</strong> यह एकमात्र प्रमुख अक्रिय गैस है जो फ्लोरीन व ऑक्सीजन के साथ वास्तविक रासायनिक यौगिक (XeF₂, XeF₄, XeF₆, XeO₃) बनाती है!</li>
+      <li><strong>आधुनिक आवर्त सारणी के 118वें तत्व का नाम:</strong> <strong>ऑगेनेसन (Oganesson, Og)</strong> — यह वर्ग 18 (अक्रिय गैस) व आवर्त 7 में है।</li>
+      <li><strong>मेंडलीफ बनाम मोज़ले:</strong> मेंडलीफ की सारणी <strong>परमाणु भार</strong> पर, और आधुनिक (मोज़ले) सारणी <strong>परमाणु क्रमांक</strong> पर आधारित है—प्रश्न ध्यान से पढ़ें!</li>
+      <li><strong>कौन-सी अक्रिय गैस वायुमंडल में नहीं पाई जाती?</strong> <strong>रेडॉन (Radon, Rn)</strong> — यह रेडियोधर्मी है और भूकंप आने से पहले ज़मीन से निकलती है।</li>
+    </ul>
+  </div>
+
+  <h3>9. 360° आत्म-जाँच प्रश्नोत्तरी (20 High-Yield Quiz Questions — टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: आधुनिक आवर्त सारणी का प्रतिपादन किसने किया और इसका आधार क्या है?</summary><div class="quiz-ans"><strong>हेनरी मोज़ले (1913)</strong> — इसका आधार <strong>परमाणु क्रमांक (Atomic Number)</strong> है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: आवर्त सारणी में सर्वाधिक इलेक्ट्रॉन बंधुता (Electron Affinity) किस तत्व की होती है?</summary><div class="quiz-ans"><strong>क्लोरीन (Cl)</strong> की (अपवाद: Cl &gt; F)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: आवर्त सारणी में सर्वाधिक विद्युत ऋणात्मक (Electronegative) तत्व कौन-सा है?</summary><div class="quiz-ans"><strong>फ्लोरीन (F)</strong> — पॉलिंग स्केल पर मान <strong>4.0</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: मेंडलीफ द्वारा छोड़े गए 'एका-ऐलुमिनियम' और 'एका-सिलिकॉन' की जगह किन तत्वों की खोज हुई?</summary><div class="quiz-ans">एका-ऐलुमिनियम → <strong>गैलियम (Ga)</strong> | एका-सिलिकॉन → <strong>जर्मेनियम (Ge)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: न्यूलैंड्स का अष्टक नियम किस तत्व तक ही सही लागू हो सका?</summary><div class="quiz-ans"><strong>कैल्शियम (Ca, Z=20)</strong> तक।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली अक्रिय गैस कौन-सी है?</summary><div class="quiz-ans"><strong>आर्गन (Argon, Ar — लगभग 0.93%)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: कौन-सी अक्रिय गैस वायुमंडल में नहीं पाई जाती और रेडियोधर्मी होती है?</summary><div class="quiz-ans"><strong>रेडॉन (Radon, Rn)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: आधुनिक आवर्त सारणी में कुल कितने आवर्त (Periods) और वर्ग (Groups) हैं?</summary><div class="quiz-ans"><strong>7 आवर्त</strong> और <strong>18 वर्ग</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: किस तत्व को 'आवारा तत्व (Rogue Element)' कहा जाता है?</summary><div class="quiz-ans"><strong>हाइड्रोजन (H)</strong> को।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: आवर्त सारणी में सर्वाधिक आयनन ऊर्जा (Ionization Energy) किस तत्व की होती है?</summary><div class="quiz-ans"><strong>हीलियम (He)</strong> की (और न्यूनतम सीज़ियम Cs की)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: नाइट्रोजन (N) की प्रथम आयनन ऊर्जा ऑक्सीजन (O) से अधिक क्यों होती है?</summary><div class="quiz-ans">क्योंकि नाइट्रोजन (2p³) का p-उपकोश <strong>अर्ध-भरा (Half-filled) व अधिक स्थायी</strong> होता है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: वर्ग 16 और वर्ग 17 के तत्वों को क्रमशः किस नाम से जाना जाता है?</summary><div class="quiz-ans">वर्ग 16: <strong>चैल्कोजन (Chalcogens)</strong> | वर्ग 17: <strong>हैलोजन (Halogens)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: आधुनिक आवर्त सारणी का सबसे भारी (अधिकतम घनत्व वाला) धातु तत्व कौन-सा है?</summary><div class="quiz-ans"><strong>ऑस्मियम (Os)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: कौन-सी दो धातुएँ हथेली पर रखते ही पिघल जाती हैं?</summary><div class="quiz-ans"><strong>गैलियम (Ga)</strong> और <strong>सीज़ियम (Cs)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: लिथियम (Li) आवर्त 3 के किस तत्व के साथ विकर्ण संबंध (Diagonal Relationship) दर्शाता है?</summary><div class="quiz-ans"><strong>मैग्नीशियम (Mg)</strong> के साथ (इसी प्रकार Be–Al और B–Si)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 16: लैंथेनाइड श्रेणी में परमाणु क्रमांक कहाँ से कहाँ तक के तत्व आते हैं?</summary><div class="quiz-ans"><strong>Z = 58 (सीरियम, Ce) से Z = 71 (ल्यूटिशियम, Lu)</strong> तक (कुल 14 तत्व)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 17: भूपर्पटी (Earth's Crust) में सर्वाधिक मात्रा में पाया जाने वाला तत्व और धातु कौन-से हैं?</summary><div class="quiz-ans">तत्व: <strong>ऑक्सीजन (O)</strong> | धातु: <strong>ऐलुमिनियम (Al)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 18: सफ़ेद फॉस्फोरस को किसमें डुबोकर सुरक्षित रखा जाता है?</summary><div class="quiz-ans"><strong>ठंडे जल (Water)</strong> में (जबकि Na व K को केरोसिन में)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 19: आधुनिक आवर्त सारणी के 118वें (अंतिम) तत्व का नाम क्या है?</summary><div class="quiz-ans"><strong>ऑगेनेसन (Oganesson, Og)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 20: समइलेक्ट्रॉनिक आयनों (N³⁻, O²⁻, F⁻, Na⁺, Mg²⁺) में सबसे बड़ा आकार किसका होगा?</summary><div class="quiz-ans"><strong>N³⁻</strong> का (ऋणावेश जितना अधिक, आकार उतना ही बड़ा; धनावेश जितना अधिक, आकार उतना छोटा)।</div></details>
+</section>
+
+</body>
+</html>
