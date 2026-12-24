@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 5: रासायनिक अभिक्रियाएँ, ऑक्सीकरण-अपचयन व उत्प्रेरण — रसायन विज्ञान</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 64px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 22px; color: #38bdf8; }
+  header p { font-size: 13.5px; color: #94a3b8; margin-top: 2px; }
+
+  /* Pure CSS Tabs (Zero JavaScript) */
+  .tabs-wrapper { width: 100%; max-width: 1180px; }
+  .tab-radio { display: none; }
+  .point-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 { font-size: 17px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14.5px; color: #e2e8f0; line-height: 1.72; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .notes-section h2 { font-size: 21px; color: #facc15; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .notes-section h3 { font-size: 17.5px; color: #4ade80; margin-top: 30px; margin-bottom: 10px; border-left: 4px solid #4ade80; padding-left: 10px; }
+  .notes-section h4 { font-size: 15.2px; color: #7dd3fc; margin-top: 16px; margin-bottom: 6px; }
+  .notes-section p, .notes-section li { font-size: 14.5px; color: #e2e8f0; line-height: 1.82; margin-bottom: 8px; }
+  .notes-section ul, .notes-section ol { padding-left: 22px; margin-bottom: 10px; }
+
+  .rxn-line {
+    display: inline-block;
+    background: #0b1324;
+    border: 1px solid #334155;
+    color: #fde047;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-family: 'Consolas', 'Segoe UI', monospace;
+    font-weight: 700;
+    font-size: 13.5px;
+    margin: 2px 0;
+  }
+
+  .example-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.78; }
+  .why-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #a855f7; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.78; }
+  .trap-box { margin-top: 16px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #f87171; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.78; }
+  .calc-box { margin-top: 14px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #facc15; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.78; }
+  .box-title { font-weight: 700; display: block; margin-bottom: 6px; font-size: 15px; }
+  .t-blue { color: #38bdf8; } .t-purple { color: #c084fc; } .t-yellow { color: #facc15; } .t-red { color: #f87171; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid #334155; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #162033; }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.68;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 5: रासायनिक अभिक्रियाएँ, ऑक्सीकरण-अपचयन व उत्प्रेरण</h1>
+    <p>100% Pure HTML+CSS — सभी परीक्षा-उपयोगी अभिक्रियाएँ, ढेर सारे उदाहरण व 360° गहन नोट्स</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="rxn-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="rxn-tab" id="t2" class="tab-radio">
+  <input type="radio" name="rxn-tab" id="t3" class="tab-radio">
+  <input type="radio" name="rxn-tab" id="t4" class="tab-radio">
+  <input type="radio" name="rxn-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. अभिक्रिया के 5 प्रकार</label>
+    <label for="t2" class="tab-label">2. सक्रियता श्रेणी व विस्थापन</label>
+    <label for="t3" class="tab-label">3. ऑक्सीकरण-अपचयन (Redox)</label>
+    <label for="t4" class="tab-label">4. उत्प्रेरक व सक्रियण ऊर्जा</label>
+    <label for="t5" class="tab-label">5. संक्षारण व विकृतगंधिता</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1: 5 Types of Chemical Reactions -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">1. रासायनिक अभिक्रियाओं के 5 प्रमुख प्रकार (Types of Reactions)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">रासायनिक समीकरण संतुलित करना 'द्रव्यमान संरक्षण के नियम' (लैवोज़ियर) पर आधारित है</text>
+
+        <!-- 1. संयोजन -->
+        <rect x="45" y="80" width="320" height="145" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="205" y="108" text-anchor="middle" class="svg-label">1. संयोजन (Combination)</text>
+        <text x="205" y="136" text-anchor="middle" class="svg-note">A + B → AB (एकल उत्पाद)</text>
+        <text x="205" y="166" text-anchor="middle" class="svg-label">CaO + H₂O → Ca(OH)₂ + ऊष्मा</text>
+        <text x="205" y="196" text-anchor="middle" class="svg-sub">बिना बुझा चूना → बुझा चूना (ऊष्माक्षेपी)</text>
+
+        <!-- 2. वियोजन -->
+        <rect x="390" y="80" width="320" height="145" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="550" y="108" text-anchor="middle" class="svg-label">2. वियोजन (Decomposition)</text>
+        <text x="550" y="136" text-anchor="middle" class="svg-note">AB → A + B (ऊष्मा/विद्युत/प्रकाश से)</text>
+        <text x="550" y="166" text-anchor="middle" class="svg-label">CaCO₃ —[Δ]→ CaO + CO₂ ↑</text>
+        <text x="550" y="196" text-anchor="middle" class="svg-sub">संयोजन का ठीक उल्टा (ऊष्माशोषी)</text>
+
+        <!-- 3. विस्थापन -->
+        <rect x="735" y="80" width="320" height="145" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="895" y="108" text-anchor="middle" class="svg-label">3. विस्थापन (Displacement)</text>
+        <text x="895" y="136" text-anchor="middle" class="svg-note">A + BC → AC + B (अधिक क्रियाशील)</text>
+        <text x="895" y="166" text-anchor="middle" class="svg-label">Fe + CuSO₄ → FeSO₄ + Cu</text>
+        <text x="895" y="196" text-anchor="middle" class="svg-sub">नीला विलयन → हल्का हरा हो जाता है</text>
+
+        <!-- 4. द्वि-विस्थापन -->
+        <rect x="135" y="250" width="390" height="145" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="330" y="278" text-anchor="middle" class="svg-label">4. द्वि-विस्थापन (Double Displacement)</text>
+        <text x="330" y="306" text-anchor="middle" class="svg-note">AB + CD → AD + CB (आयनों की अदला-बदली)</text>
+        <text x="330" y="336" text-anchor="middle" class="svg-label">Na₂SO₄ + BaCl₂ → BaSO₄ ↓ + 2NaCl</text>
+        <text x="330" y="366" text-anchor="middle" class="svg-sub">BaSO₄ का सफ़ेद अघुलनशील अवक्षेप बनता है</text>
+
+        <!-- 5. अवक्षेपण -->
+        <rect x="575" y="250" width="390" height="145" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="770" y="278" text-anchor="middle" class="svg-label">5. अवक्षेपण (Precipitation)</text>
+        <text x="770" y="306" text-anchor="middle" class="svg-note">तली में जमने वाला अघुलनशील ठोस (↓)</text>
+        <text x="770" y="336" text-anchor="middle" class="svg-label">Pb(NO₃)₂ + 2KI → PbI₂ ↓ + 2KNO₃</text>
+        <text x="770" y="366" text-anchor="middle" class="svg-sub">लेड आयोडाइड (PbI₂) का चमकीला पीला अवक्षेप</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2: Reactivity Series -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="reactGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dc2626"/>
+            <stop offset="50%" stop-color="#eab308"/>
+            <stop offset="100%" stop-color="#2563eb"/>
+          </linearGradient>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">2. धातुओं की सक्रियता श्रेणी (Reactivity Series of Metals)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">ऊपर वाली अधिक क्रियाशील धातु नीचे वाली कम क्रियाशील धातु को उसके लवण से विस्थापित कर देती है</text>
+
+        <!-- सीढ़ी बार -->
+        <rect x="80" y="82" width="34" height="310" rx="10" fill="url(#reactGrad)"/>
+        <text x="65" y="102" text-anchor="end" fill="#dc2626" font-weight="800" font-size="13">सर्वाधिक</text>
+        <text x="65" y="388" text-anchor="end" fill="#2563eb" font-weight="800" font-size="13">न्यूनतम</text>
+
+        <!-- धातुओं के ब्लॉक -->
+        <rect x="135" y="82" width="440" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="355" y="110" text-anchor="middle" class="svg-label">अति क्रियाशील: K &gt; Na &gt; Ca &gt; Mg &gt; Al</text>
+        <text x="355" y="136" text-anchor="middle" class="svg-sub">• ठंडे/गर्म जल व अम्ल से तेज़ी से क्रिया कर H₂ गैस निकालती हैं</text>
+        <text x="355" y="158" text-anchor="middle" class="svg-note">K व Na को केरोसिन (मिट्टी के तेल) में डुबोकर रखते हैं</text>
+
+        <rect x="135" y="188" width="440" height="92" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="355" y="216" text-anchor="middle" class="svg-label">मध्यम क्रियाशील: Zn &gt; Fe &gt; Pb &gt; [Hydrogen (H)]</text>
+        <text x="355" y="242" text-anchor="middle" class="svg-sub">• तनु अम्ल (HCl/H₂SO₄) से हाइड्रोजन (H₂) विस्थापित करती हैं</text>
+        <text x="355" y="264" text-anchor="middle" class="svg-note">हाइड्रोजन से ऊपर की सभी धातुएँ अम्ल से H₂ निकालती हैं</text>
+
+        <rect x="135" y="294" width="440" height="98" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="355" y="322" text-anchor="middle" class="svg-label">कम क्रियाशील (उत्कृष्ट): Cu &gt; Hg &gt; Ag &gt; Au &gt; Pt</text>
+        <text x="355" y="348" text-anchor="middle" class="svg-sub">• हाइड्रोजन से नीचे → तनु अम्ल से H₂ विस्थापित नहीं कर सकतीं!</text>
+        <text x="355" y="372" text-anchor="middle" class="svg-note">सोना (Au) व प्लैटिनम (Pt) मुक्त अवस्था में पाए जाते हैं</text>
+
+        <!-- दायाँ: विस्थापन टेस्ट बॉक्स -->
+        <rect x="605" y="82" width="450" height="310" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="830" y="112" text-anchor="middle" class="svg-label">परीक्षा का सबसे प्रसिद्ध प्रयोग (Fe + CuSO₄)</text>
+        <rect x="630" y="132" width="400" height="72" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+        <text x="830" y="160" text-anchor="middle" class="svg-label">Fe + CuSO₄ (नीला) → FeSO₄ (हरा) + Cu ↓</text>
+        <text x="830" y="186" text-anchor="middle" class="svg-sub">लोहे की कील पर ताँबे की लाल-भूरी परत जम जाती है</text>
+
+        <rect x="630" y="220" width="400" height="72" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="830" y="248" text-anchor="middle" class="svg-label">Cu + FeSO₄ → कोई अभिक्रिया नहीं! (No Reaction)</text>
+        <text x="830" y="274" text-anchor="middle" class="svg-sub">क्योंकि ताँबा (Cu), लोहे (Fe) से कम क्रियाशील है</text>
+
+        <text x="830" y="330" text-anchor="middle" class="svg-note">याद रखने की ट्रिक: "कदार नाथ का माली आलू ज़रा फीके पकाता है</text>
+        <text x="830" y="352" text-anchor="middle" class="svg-note">क्योंकि हाई कोर्ट है आपका (K Na Ca Mg Al Zn Fe Pb H Cu Hg Ag Au)"</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3: Redox (Oxidation & Reduction) -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">3. ऑक्सीकरण-अपचयन (Redox Reaction) — OIL RIG ट्रिक</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">ऑक्सीकरण व अपचयन हमेशा एक साथ होते हैं; इन्हें मिलाकर 'रेडॉक्स अभिक्रिया' कहते हैं</text>
+
+        <!-- ऑक्सीकरण -->
+        <rect x="45" y="82" width="485" height="205" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="287" y="112" text-anchor="middle" class="svg-label">ऑक्सीकरण / उपचयन (Oxidation — OIL)</text>
+        <text x="287" y="138" text-anchor="middle" class="svg-note">OIL = Oxidation Is Loss (इलेक्ट्रॉन का त्याग)</text>
+        <text x="287" y="168" text-anchor="middle" class="svg-sub">1. ऑक्सीजन (O₂) का जुड़ना (जैसे: 2Cu + O₂ → 2CuO)</text>
+        <text x="287" y="194" text-anchor="middle" class="svg-sub">2. हाइड्रोजन (H₂) का हटना</text>
+        <text x="287" y="220" text-anchor="middle" class="svg-sub">3. इलेक्ट्रॉन (e⁻) का त्याग: Na → Na⁺ + e⁻</text>
+        <text x="287" y="246" text-anchor="middle" class="svg-label">4. ऑक्सीकरण संख्या (Oxidation Number) का बढ़ना ↑</text>
+
+        <!-- अपचयन -->
+        <rect x="570" y="82" width="485" height="205" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="812" y="112" text-anchor="middle" class="svg-label">अपचयन (Reduction — RIG)</text>
+        <text x="812" y="138" text-anchor="middle" class="svg-note">RIG = Reduction Is Gain (इलेक्ट्रॉन का ग्रहण)</text>
+        <text x="812" y="168" text-anchor="middle" class="svg-sub">1. हाइड्रोजन (H₂) का जुड़ना</text>
+        <text x="812" y="194" text-anchor="middle" class="svg-sub">2. ऑक्सीजन (O₂) का हटना (जैसे: CuO + H₂ → Cu + H₂O)</text>
+        <text x="812" y="220" text-anchor="middle" class="svg-sub">3. इलेक्ट्रॉन (e⁻) का ग्रहण: Cl + e⁻ → Cl⁻</text>
+        <text x="812" y="246" text-anchor="middle" class="svg-label">4. ऑक्सीकरण संख्या (Oxidation Number) का घटना ↓</text>
+
+        <!-- उलझाने वाला बॉक्स: ऑक्सीकारक बनाम अपचायक -->
+        <rect x="45" y="308" width="1010" height="92" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="550" y="336" text-anchor="middle" class="svg-label">सबसे बड़ा परीक्षा ट्रैप: ऑक्सीकारक (Oxidizing Agent) बनाम अपचायक (Reducing Agent)</text>
+        <text x="550" y="362" text-anchor="middle" class="svg-sub">• जिसका स्वयं अपचयन (Reduction) होता है, वह दूसरों का ऑक्सीकरण करता है → ऑक्सीकारक (जैसे: KMnO₄, K₂Cr₂O₇, O₃, H₂O₂, Cl₂)</text>
+        <text x="550" y="386" text-anchor="middle" class="svg-note">• जिसका स्वयं ऑक्सीकरण (Oxidation) होता है, वह दूसरों का अपचयन करता है → अपचायक (जैसे: H₂, C, CO, SO₂, H₂S, सभी धातुएँ)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4: Catalyst & Activation Energy -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">4. उत्प्रेरक (Catalyst) की कार्यप्रणाली व सक्रियण ऊर्जा ग्राफ</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">धनात्मक उत्प्रेरक सक्रियण ऊर्जा (Activation Energy) को कम करके अभिक्रिया की गति बढ़ा देता है</text>
+
+        <!-- ग्राफ अक्ष -->
+        <line x1="110" y1="350" x2="540" y2="350" stroke="#334155" stroke-width="3"/>
+        <line x1="110" y1="350" x2="110" y2="95" stroke="#334155" stroke-width="3"/>
+        <text x="325" y="380" text-anchor="middle" class="svg-label">अभिक्रिया की प्रगति (Reaction Progress) →</text>
+        <text x="72" y="220" text-anchor="middle" transform="rotate(-90 72 220)" class="svg-label">ऊर्जा (Energy) →</text>
+
+        <!-- बिना उत्प्रेरक वक्र (ऊँचा पहाड़) -->
+        <path d="M125,250 Q275,70 430,305 L515,305" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7 5"/>
+        <text x="275" y="112" text-anchor="middle" fill="#dc2626" font-weight="700" font-size="13">बिना उत्प्रेरक (उच्च सक्रियण ऊर्जा Ea)</text>
+
+        <!-- उत्प्रेरक के साथ वक्र (नीचा पहाड़) -->
+        <path d="M125,250 Q275,165 430,305 L515,305" fill="none" stroke="#16a34a" stroke-width="4"/>
+        <text x="295" y="218" text-anchor="middle" fill="#15803d" font-weight="700" font-size="13">उत्प्रेरक के साथ (कम Ea → तेज़ गति)</text>
+
+        <text x="155" y="242" class="svg-note">अभिकारक</text>
+        <text x="475" y="295" class="svg-note">उत्पाद</text>
+
+        <!-- दायाँ: उत्प्रेरक के नियम -->
+        <rect x="580" y="85" width="475" height="305" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="817" y="115" text-anchor="middle" class="svg-label">उत्प्रेरक (Catalyst — खोज: बर्ज़ीलियस, 1835)</text>
+        <text x="817" y="148" text-anchor="middle" class="svg-sub">• अभिक्रिया के अंत में द्रव्यमान व रासायनिक रूप से अपरिवर्तित रहता है</text>
+        <text x="817" y="176" text-anchor="middle" class="svg-sub">• यह नई अभिक्रिया शुरू नहीं करता, केवल गति बदलता है</text>
+        <text x="817" y="204" text-anchor="middle" class="svg-sub">• धनात्मक उत्प्रेरक: गति बढ़ाए (जैसे हैबर विधि में Fe)</text>
+        <text x="817" y="232" text-anchor="middle" class="svg-sub">• ऋणात्मक उत्प्रेरक: गति घटाए (H₂O₂ के विघटन में ग्लिसरॉल)</text>
+        <rect x="605" y="255" width="425" height="54" rx="8" fill="#dbeafe"/>
+        <text x="817" y="280" text-anchor="middle" class="svg-label">उत्प्रेरक वर्धक (Promoter): उत्प्रेरक की शक्ति बढ़ाए (Fe के साथ Mo)</text>
+        <text x="817" y="300" text-anchor="middle" class="svg-note">उत्प्रेरक विष (Poison): उत्प्रेरक को निष्क्रिय करे (CO, As₂O₃)</text>
+        <text x="817" y="346" text-anchor="middle" class="svg-label">जैव-उत्प्रेरक (Biocatalysts) = एंजाइम (प्रोटीन से बने)</text>
+        <text x="817" y="370" text-anchor="middle" class="svg-sub">ग्लूकोज़ → एथेनॉल (ज़ाइमेज़ एंजाइम द्वारा)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5: Corrosion & Rancidity -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 430" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">5. दैनिक जीवन में ऑक्सीकरण के प्रभाव: संक्षारण व विकृतगंधिता</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">धातुओं का धीरे-धीरे नष्ट होना संक्षारण है; तेलीय भोजन का बदबूदार होना विकृतगंधिता है</text>
+
+        <!-- संक्षारण के 3 रंग -->
+        <rect x="45" y="82" width="540" height="315" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="315" y="112" text-anchor="middle" class="svg-label">संक्षारण (Corrosion) — तीनों धातुओं के रंग याद रखें!</text>
+
+        <rect x="70" y="132" width="490" height="66" rx="10" fill="#fee2e2" stroke="#b91c1c"/>
+        <text x="315" y="158" text-anchor="middle" class="svg-label">1. लोहे पर जंग (लाल-भूरा): Fe₂O₃·xH₂O (जलयोजित फेरिक ऑक्साइड)</text>
+        <text x="315" y="182" text-anchor="middle" class="svg-sub">जंग लगने पर लोहे का भार बढ़ जाता है! (बचाव: यशदलेपन / Zn की परत)</text>
+
+        <rect x="70" y="212" width="490" height="66" rx="10" fill="#dcfce7" stroke="#15803d"/>
+        <text x="315" y="238" text-anchor="middle" class="svg-label">2. ताँबे पर हरी परत (Green): CuCO₃·Cu(OH)₂ (क्षारीय कॉपर कार्बोनेट)</text>
+        <text x="315" y="262" text-anchor="middle" class="svg-sub">नम वायु की CO₂ व नमी से क्रिया के कारण बनती है</text>
+
+        <rect x="70" y="292" width="490" height="66" rx="10" fill="#f1f5f9" stroke="#334155"/>
+        <text x="315" y="318" text-anchor="middle" class="svg-label">3. चाँदी का काला पड़ना (Black): Ag₂S (सिल्वर सल्फाइड)</text>
+        <text x="315" y="342" text-anchor="middle" class="svg-sub">वायु में मौजूद हाइड्रोजन सल्फाइड (H₂S) से क्रिया के कारण</text>
+
+        <!-- विकृतगंधिता -->
+        <rect x="615" y="82" width="440" height="315" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="835" y="112" text-anchor="middle" class="svg-label">विकृतगंधिता (Rancidity)</text>
+        <text x="835" y="142" text-anchor="middle" class="svg-note">वसा व तेल युक्त खाद्य पदार्थों का ऑक्सीकरण</text>
+        <text x="835" y="176" text-anchor="middle" class="svg-sub">• स्वाद व गंध खराब हो जाती है</text>
+        <rect x="640" y="198" width="390" height="72" rx="10" fill="#fef9c3" stroke="#a16207"/>
+        <text x="835" y="226" text-anchor="middle" class="svg-label">चिप्स की थैली में कौन-सी गैस भरी जाती है?</text>
+        <text x="835" y="252" text-anchor="middle" class="svg-note">नाइट्रोजन (N₂) — क्योंकि यह कम क्रियाशील (अक्रिय) है</text>
+        <text x="835" y="308" text-anchor="middle" class="svg-sub">• बचाव: वायुरोधी डिब्बे, फ्रिज में रखना</text>
+        <text x="835" y="334" text-anchor="middle" class="svg-sub">• प्रतिऑक्सीकारक (Antioxidants): BHA व BHT</text>
+        <text x="835" y="362" text-anchor="middle" class="svg-note">(Butylated Hydroxy Anisole / Toluene)</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. रासायनिक अभिक्रियाओं के 5 प्रमुख प्रकार</h2>
+      <div class="sub-tag">संयोजन, वियोजन, विस्थापन, द्वि-विस्थापन व अवक्षेपण</div>
+      <p>जब भी कोई रासायनिक परिवर्तन होता है, तो अवस्था, रंग या तापमान में परिवर्तन अथवा गैस का उत्सर्जन या अवक्षेप (Precipitate) का निर्माण होता है।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. सक्रियता श्रेणी (Reactivity Series) व विस्थापन</h2>
+      <div class="sub-tag">K, Na सबसे ऊपर (अति क्रियाशील) | Au, Pt सबसे नीचे (अक्रिय)</div>
+      <p>सक्रियता श्रेणी से सीधे पता चल जाता है कि कौन-सी अभिक्रिया संभव है और कौन-सी नहीं (जैसे Fe, Cu को हटा सकता है, पर Cu, Fe को नहीं)।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. ऑक्सीकरण-अपचयन (Redox) व OIL RIG</h2>
+      <div class="sub-tag">इलेक्ट्रॉन का त्याग = ऑक्सीकरण | इलेक्ट्रॉन का ग्रहण = अपचयन</div>
+      <p>दहन (Combustion), श्वसन (Respiration), प्रकाश संश्लेषण और जंग लगना — ये सभी रेडॉक्स अभिक्रियाओं के उदाहरण हैं।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. उत्प्रेरक (Catalyst) व सक्रियण ऊर्जा</h2>
+      <div class="sub-tag">उत्प्रेरक रासायनिक साम्य की स्थिति नहीं बदलता, केवल साम्य जल्दी लाता है</div>
+      <p>औद्योगिक रसायन में हैबर विधि (Fe), संपर्क विधि (V₂O₅) और वनस्पति घी (Ni) के उत्प्रेरक हर परीक्षा में पूछे जाते हैं।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. संक्षारण (Corrosion) व विकृतगंधिता (Rancidity)</h2>
+      <div class="sub-tag">लोहा (लाल-भूरा) | ताँबा (हरा) | चाँदी (काला) | चिप्स में N₂ गैस</div>
+      <p>लोहे को जंग से बचाने के लिए उस पर जस्ते (Zinc) की परत चढ़ाई जाती है, जिसे <strong>यशदलेपन (Galvanization)</strong> कहते हैं।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° EXTRA-DEEP NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 5: रासायनिक अभिक्रियाएँ, रेडॉक्स व उत्प्रेरण — 360° संपूर्ण परीक्षा नोट्स</h2>
+
+  <h3>1. भौतिक परिवर्तन बनाम रासायनिक परिवर्तन (Physical vs Chemical Change)</h3>
+  <table>
+    <thead>
+      <tr><th>आधार</th><th>भौतिक परिवर्तन (Physical Change)</th><th>रासायनिक परिवर्तन (Chemical Change)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>नया पदार्थ</strong></td><td>कोई नया पदार्थ <strong>नहीं</strong> बनता (केवल अवस्था/आकार बदलता है)।</td><td>नए गुणों वाला <strong>नया पदार्थ</strong> बनता है।</td></tr>
+      <tr><td><strong>प्रकृति</strong></td><td>प्रायः <strong>उत्क्रमणीय (Reversible)</strong> और अस्थायी।</td><td>प्रायः <strong>अनुत्क्रमणीय (Irreversible)</strong> और स्थायी।</td></tr>
+      <tr><td><strong>परीक्षा के उदाहरण</strong></td><td>बर्फ का पिघलना, पानी का उबलना/जमना, चीनी/नमक का घुलना, बल्ब का जलना, कागज़ फाड़ना, <strong>मोम का पिघलना</strong>, <strong>कपूर का ऊर्ध्वपातन</strong>।</td><td>दूध से दही बनना, लोहे पर जंग लगना, भोजन का पचना, श्वसन, कोयला/कागज़ जलना, फल का पकना, <strong>मोमबत्ती का जलना</strong>, पटाखे फूटना।</td></tr>
+    </tbody>
+  </table>
+  <div class="trap-box">
+    <span class="box-title t-red">सबसे प्रसिद्ध ट्रैप: मोमबत्ती का जलना (Burning of Candle)</span>
+    <strong>मोमबत्ती के जलने</strong> में <strong>भौतिक और रासायनिक दोनों परिवर्तन</strong> एक साथ होते हैं! मोम का पिघलना = <em>भौतिक परिवर्तन</em>, जबकि धागे व मोम की वाष्प का जलकर CO₂ व ऊष्मा देना = <em>रासायनिक परिवर्तन</em>।
+  </div>
+
+  <h3>2. सभी 5 प्रकार की अभिक्रियाएँ — परीक्षा में बार-बार आने वाली सभी अभिक्रियाएँ</h3>
+
+  <h4>(A) संयोजन अभिक्रिया (Combination Reaction: A + B → AB)</h4>
+  <p>जब दो या अधिक अभिकारक मिलकर <strong>केवल एक ही उत्पाद</strong> बनाते हैं। अधिकांश संयोजन अभिक्रियाएँ <strong>ऊष्माक्षेपी</strong> होती हैं।</p>
+  <div class="example-box">
+    <span class="box-title t-blue">Most Important Exam Reactions (संयोजन):</span>
+    <ul>
+      <li><strong>दीवारों पर सफेदी (Whitewashing — 2 चरण, हर एग्जाम में आता है!):</strong>
+        <br>चरण 1: <span class="rxn-line">CaO (बिना बुझा चूना) + H₂O → Ca(OH)₂ (बुझा चूना) + ऊष्मा</span> (तीव्र ऊष्माक्षेपी)
+        <br>चरण 2 (2–3 दिन बाद चमक क्यों आती है?): <span class="rxn-line">Ca(OH)₂ + CO₂ (वायु से) → CaCO₃ (संगमरमर जैसी चमकदार परत) + H₂O</span></li>
+      <li><strong>कोयले का दहन:</strong> <span class="rxn-line">C(s) + O₂(g) → CO₂(g)</span></li>
+      <li><strong>जल का निर्माण:</strong> <span class="rxn-line">2H₂(g) + O₂(g) → 2H₂O(l)</span></li>
+      <li><strong>अमोनिया निर्माण (हैबर विधि):</strong> <span class="rxn-line">N₂ + 3H₂ ⇌ 2NH₃</span></li>
+      <li><strong>मैग्नीशियम रिबन का जलना (चमकदार सफ़ेद लौ):</strong> <span class="rxn-line">2Mg + O₂ → 2MgO (सफ़ेद राख)</span></li>
+    </ul>
+  </div>
+
+  <h4>(B) वियोजन / अपघटन अभिक्रिया (Decomposition Reaction: AB → A + B)</h4>
+  <p>एकल अभिकारक टूटकर दो या अधिक छोटे उत्पाद बनाता है। यह तीन प्रकार से होती है (तीनों ही <strong>ऊष्माशोषी</strong> हैं):</p>
+  <div class="example-box">
+    <span class="box-title t-blue">1. ऊष्मीय वियोजन (Thermal Decomposition — गर्म करने पर):</span>
+    <ul>
+      <li><strong>चूना पत्थर (सीमेंट उद्योग की मुख्य अभिक्रिया):</strong> <span class="rxn-line">CaCO₃ —[ऊष्मा]→ CaO + CO₂ ↑</span></li>
+      <li><strong>फेरस सल्फेट का वियोजन (SSC/NCERT फेवरेट!):</strong>
+        <br><span class="rxn-line">2FeSO₄ (हरा) —[ऊष्मा]→ Fe₂O₃ (लाल-भूरा) + SO₂ ↑ + SO₃ ↑</span>
+        <br><em>पहचान:</em> जलते हुए गंधक (Burning Sulphur) जैसी तीखी गंध आती है।</li>
+      <li><strong>लेड नाइट्रेट का वियोजन (भूरी गैस वाला प्रश्न!):</strong>
+        <br><span class="rxn-line">2Pb(NO₃)₂ (सफ़ेद) —[ऊष्मा]→ 2PbO (पीला) + 4NO₂ ↑ (भूरा धुआँ) + O₂ ↑</span>
+        <br><em>परीक्षा प्रश्न:</em> किस गैस का भूरा धुआँ निकलता है? उत्तर: <strong>नाइट्रोजन डाइऑक्साइड (NO₂)</strong>।</li>
+    </ul>
+    <span class="box-title t-blue">2. विद्युत वियोजन (Electrolytic Decomposition — बिजली से):</span>
+    <ul>
+      <li><strong>जल का विद्युत अपघटन:</strong> <span class="rxn-line">2H₂O —[विद्युत]→ 2H₂ (कैथोड पर) + O₂ (एनोड पर)</span>
+        <br><em>ट्रैप प्रश्न:</em> एक इलेक्ट्रोड पर गैस दूसरे से दोगुनी क्यों है? क्योंकि जल (H₂O) में H और O का आयतन अनुपात <strong>2 : 1</strong> होता है (कैथोड पर H₂ दोगुनी मात्रा में)।</li>
+    </ul>
+    <span class="box-title t-blue">3. प्रकाशीय वियोजन (Photolytic Decomposition — सूर्य के प्रकाश में):</span>
+    <ul>
+      <li><strong>सिल्वर क्लोराइड:</strong> <span class="rxn-line">2AgCl (सफ़ेद) —[सूर्य प्रकाश]→ 2Ag (धूसर/Grey) + Cl₂ ↑</span></li>
+      <li><strong>सिल्वर ब्रोमाइड:</strong> <span class="rxn-line">2AgBr —[सूर्य प्रकाश]→ 2Ag + Br₂ ↑</span>
+        <br><em>अति-महत्वपूर्ण:</em> इन दोनों का उपयोग <strong>श्वेत-श्याम (Black &amp; White) फ़ोटोग्राफ़ी</strong> में होता है।</li>
+    </ul>
+  </div>
+
+  <h4>(C) विस्थापन अभिक्रिया (Displacement Reaction: A + BC → AC + B)</h4>
+  <ul>
+    <li><strong>लोहा + कॉपर सल्फेट:</strong> <span class="rxn-line">Fe + CuSO₄ (नीला) → FeSO₄ (हल्का हरा) + Cu ↓ (भूरा)</span></li>
+    <li><strong>जिंक + कॉपर सल्फेट:</strong> <span class="rxn-line">Zn + CuSO₄ (नीला) → ZnSO₄ (रंगहीन) + Cu ↓</span></li>
+    <li><strong>लेड + कॉपर क्लोराइड:</strong> <span class="rxn-line">Pb + CuCl₂ → PbCl₂ + Cu</span></li>
+    <li><strong>थर्मिट अभिक्रिया (रेल की पटरी जोड़ने में!):</strong> <span class="rxn-line">Fe₂O₃ + 2Al → 2Fe (गलित) + Al₂O₃ + अत्यधिक ऊष्मा</span></li>
+  </ul>
+
+  <h4>(D) द्वि-विस्थापन व अवक्षेपण अभिक्रिया (Double Displacement &amp; Precipitation)</h4>
+  <ul>
+    <li><strong>सफ़ेद अवक्षेप (BaSO₄):</strong> <span class="rxn-line">Na₂SO₄ + BaCl₂ → BaSO₄ ↓ (सफ़ेद अवक्षेप) + 2NaCl</span></li>
+    <li><strong>चमकीला पीला अवक्षेप (PbI₂):</strong> <span class="rxn-line">Pb(NO₃)₂ + 2KI → PbI₂ ↓ (पीला अवक्षेप) + 2KNO₃</span></li>
+    <li><strong>दही जैसा सफ़ेद अवक्षेप (AgCl):</strong> <span class="rxn-line">AgNO₃ + NaCl → AgCl ↓ (सफ़ेद) + NaNO₃</span></li>
+  </ul>
+
+  <h3>3. ऊष्माक्षेपी (Exothermic) बनाम ऊष्माशोषी (Endothermic) अभिक्रियाएँ</h3>
+  <table>
+    <thead>
+      <tr><th>प्रकार</th><th>परिभाषा</th><th>परीक्षा में पूछे जाने वाले उदाहरण</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ऊष्माक्षेपी (Exothermic)</strong></td>
+        <td>अभिक्रिया में <strong>ऊष्मा बाहर निकलती है</strong> (ताप बढ़ता है, ΔH = −ve)।</td>
+        <td><strong>श्वसन (Respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ऊर्जा)</strong>, प्राकृतिक गैस (CH₄) का दहन, साग-सब्जियों का सड़कर कम्पोस्ट बनना, चूने में पानी मिलाना, अम्ल-क्षार उदासीनीकरण, थर्मिट अभिक्रिया।</td>
+      </tr>
+      <tr>
+        <td><strong>ऊष्माशोषी (Endothermic)</strong></td>
+        <td>अभिक्रिया के लिए <strong>ऊष्मा अवशोषित होती है</strong> (ताप घटता है, ΔH = +ve)।</td>
+        <td><strong>प्रकाश संश्लेषण (Photosynthesis)</strong>, सभी वियोजन अभिक्रियाएँ (CaCO₃, AgCl), पानी में ग्लूकोज़ या NH₄Cl (नौसादर) घुलना, बर्फ का पिघलना।</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4. ऑक्सीकरण-अपचयन (Redox) व ऑक्सीकरण संख्या की गणनाएँ</h3>
+  <p>उदाहरण देखें: <span class="rxn-line">CuO + H₂ —[Δ]→ Cu + H₂O</span></p>
+  <ul>
+    <li>यहाँ <strong>H₂</strong> में ऑक्सीजन जुड़ी → H₂ का <strong>ऑक्सीकरण</strong> हुआ → अतः H₂ <strong>अपचायक (Reducing Agent)</strong> है।</li>
+    <li><strong>CuO</strong> से ऑक्सीजन हटी → CuO का <strong>अपचयन</strong> हुआ → अतः CuO <strong>ऑक्सीकारक (Oxidizing Agent)</strong> है।</li>
+  </ul>
+  <p>एक और परीक्षा उदाहरण: <span class="rxn-line">MnO₂ + 4HCl → MnCl₂ + 2H₂O + Cl₂</span> — यहाँ <strong>MnO₂</strong> का अपचयन (ऑक्सीकारक) और <strong>HCl</strong> का ऑक्सीकरण (अपचायक) हुआ।</p>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">ऑक्सीकरण संख्या (Oxidation Number) निकालने के नियम व हल उदाहरण:</span>
+    <ul>
+      <li><strong>मूल नियम:</strong> मुक्त तत्व (O₂, Fe, Cl₂) = <strong>0</strong> | क्षार धातु (Na, K) = <strong>+1</strong> | हाइड्रोजन = <strong>+1</strong> (धातु हाइड्राइड NaH में −1) | ऑक्सीजन = <strong>−2</strong> (परॉक्साइड H₂O₂ में −1, और OF₂ में <strong>+2</strong>!)।</li>
+      <li><strong>उदाहरण 1 — KMnO₄ में Mn की ऑक्सीकरण संख्या:</strong> (+1) + x + 4(−2) = 0 → 1 + x − 8 = 0 → x = <strong>+7</strong>।</li>
+      <li><strong>उदाहरण 2 — K₂Cr₂O₇ में Cr की ऑक्सीकरण संख्या:</strong> 2(+1) + 2x + 7(−2) = 0 → 2x = +12 → x = <strong>+6</strong>।</li>
+      <li><strong>उदाहरण 3 — H₂SO₄ में S की ऑक्सीकरण संख्या:</strong> 2(+1) + x + 4(−2) = 0 → x = <strong>+6</strong>।</li>
+      <li><strong>उदाहरण 4 — OF₂ में ऑक्सीजन (O) की ऑक्सीकरण संख्या (ट्रैप!):</strong> फ्लोरीन हमेशा −1 होता है → x + 2(−1) = 0 → x = <strong>+2</strong>।</li>
+    </ul>
+  </div>
+
+  <h3>5. उत्प्रेरण (Catalysis) — सभी प्रमुख औद्योगिक अभिक्रियाएँ व उत्प्रेरक</h3>
+  <table>
+    <thead>
+      <tr><th>औद्योगिक विधि / अभिक्रिया</th><th>मुख्य उत्पाद</th><th>उत्प्रेरक (Catalyst)</th><th>वर्धक / विशेष तथ्य</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>हैबर विधि (Haber Process)</strong></td><td>अमोनिया (NH₃)</td><td><strong>लोहा चूर्ण (Fe)</strong></td><td><strong>मोलिब्डेनम (Mo)</strong> उत्प्रेरक वर्धक है।</td></tr>
+      <tr><td><strong>संपर्क विधि (Contact Process)</strong></td><td>सल्फ्यूरिक अम्ल (H₂SO₄)</td><td><strong>वैनेडियम पेंटॉक्साइड (V₂O₅)</strong> या Pt</td><td>SO₂ से SO₃ बनाने में प्रयुक्त।</td></tr>
+      <tr><td><strong>ओस्टवाल्ड विधि (Ostwald Process)</strong></td><td>नाइट्रिक अम्ल (HNO₃)</td><td><strong>प्लैटिनम (Pt)</strong> की जाली</td><td>अमोनिया के ऑक्सीकरण से HNO₃।</td></tr>
+      <tr><td><strong>हाइड्रोजनीकरण (Hydrogenation)</strong></td><td>वनस्पति तेल → वनस्पति घी</td><td><strong>निकेल (Ni)</strong> या पैलेडियम (Pd)</td><td>असंतृप्त वसा से संतृप्त वसा बनती है।</td></tr>
+      <tr><td><strong>डिकन विधि (Deacon's Process)</strong></td><td>क्लोरीन गैस (Cl₂)</td><td><strong>क्यूप्रिक क्लोराइड (CuCl₂)</strong></td><td>HCl के ऑक्सीकरण से Cl₂।</td></tr>
+      <tr><td><strong>किण्वन (Fermentation)</strong></td><td>ग्लूकोज़ → एथेनॉल</td><td><strong>ज़ाइमेज़ (Zymase) एंजाइम</strong></td><td>यीस्ट (खमीर) से प्राप्त जैव-उत्प्रेरक।</td></tr>
+      <tr><td><strong>KClO₃ से ऑक्सीजन बनाना</strong></td><td>ऑक्सीजन (O₂)</td><td><strong>मैंगनीज़ डाइऑक्साइड (MnO₂)</strong></td><td>विघटन की दर बहुत तेज़ हो जाती है।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (High-Yield Exam Traps):</span>
+    <ul>
+      <li><strong>जंग लगने पर लोहे का वजन:</strong> जंग (Fe₂O₃·xH₂O) लगने पर लोहे का भार <strong>बढ़ जाता है</strong> (क्योंकि ऑक्सीजन व नमी जुड़ जाती है)।</li>
+      <li><strong>श्वसन ऊष्माक्षेपी क्यों है?</strong> क्योंकि कोशिकाओं में ग्लूकोज़ के ऑक्सीकरण से <strong>ऊर्जा (ATP)</strong> मुक्त होती है।</li>
+      <li><strong>H₂O₂ (हाइड्रोजन परॉक्साइड) व SO₂:</strong> ये दोनों <strong>ऑक्सीकारक और अपचायक दोनों</strong> की तरह कार्य कर सकते हैं।</li>
+      <li><strong>असमानुपातन अभिक्रिया (Disproportionation):</strong> ऐसी रेडॉक्स अभिक्रिया जिसमें <strong>एक ही तत्व का ऑक्सीकरण और अपचयन दोनों</strong> हो—जैसे: <span class="rxn-line">2H₂O₂ → 2H₂O + O₂</span> (ऑक्सीजन −1 से −2 और 0 दोनों में बदलता है)।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (15 High-Yield Quiz Questions — टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: श्वेत-श्याम (Black &amp; White) फ़ोटोग्राफ़ी में किस यौगिक का उपयोग होता है?</summary><div class="quiz-ans"><strong>सिल्वर ब्रोमाइड (AgBr)</strong> और <strong>सिल्वर क्लोराइड (AgCl)</strong> का (प्रकाशीय वियोजन)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: लोहे की कील को नीले कॉपर सल्फेट (CuSO₄) विलयन में डुबोने पर विलयन का रंग कैसा हो जाता है?</summary><div class="quiz-ans"><strong>हल्का हरा (Light Green)</strong> — क्योंकि फेरस सल्फेट (FeSO₄) बन जाता है (विस्थापन अभिक्रिया)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: लेड नाइट्रेट Pb(NO₃)₂ को गर्म करने पर किस गैस का भूरा धुआँ निकलता है?</summary><div class="quiz-ans"><strong>नाइट्रोजन डाइऑक्साइड (NO₂)</strong> गैस का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: वनस्पति तेल से वनस्पति घी बनाने (हाइड्रोजनीकरण) में किस उत्प्रेरक का उपयोग होता है?</summary><div class="quiz-ans"><strong>निकेल (Ni)</strong> या पैलेडियम (Pd) का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: हैबर विधि द्वारा अमोनिया (NH₃) बनाने में उत्प्रेरक और उत्प्रेरक वर्धक कौन होते हैं?</summary><div class="quiz-ans">उत्प्रेरक: <strong>लोहा चूर्ण (Fe)</strong> | उत्प्रेरक वर्धक: <strong>मोलिब्डेनम (Mo)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: चिप्स के पैकेट में विकृतगंधिता (Rancidity) रोकने के लिए कौन-सी गैस भरी जाती है?</summary><div class="quiz-ans"><strong>नाइट्रोजन (N₂)</strong> गैस।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: जंग लगने पर लोहे के भार पर क्या प्रभाव पड़ता है?</summary><div class="quiz-ans">लोहे का भार <strong>बढ़ जाता है</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: चाँदी के आभूषण कुछ समय बाद हवा में किस यौगिक के बनने से काले पड़ जाते हैं?</summary><div class="quiz-ans"><strong>सिल्वर सल्फाइड (Ag₂S)</strong> के बनने से।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: KMnO₄ में मैंगनीज़ (Mn) की ऑक्सीकरण संख्या कितनी होती है?</summary><div class="quiz-ans"><strong>+7</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: रेल की टूटी पटरियों को जोड़ने वाली 'थर्मिट अभिक्रिया' में किस धातु का उपयोग होता है?</summary><div class="quiz-ans"><strong>ऐलुमिनियम (Al)</strong> का (Fe₂O₃ + 2Al → 2Fe + Al₂O₃ + ऊष्मा)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 11: जल के विद्युत अपघटन में कैथोड और एनोड पर क्रमशः कौन-सी गैसें मुक्त होती हैं?</summary><div class="quiz-ans">कैथोड पर <strong>हाइड्रोजन (H₂ — दोगुनी मात्रा)</strong> और एनोड पर <strong>ऑक्सीजन (O₂)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 12: श्वसन (Respiration) किस प्रकार की अभिक्रिया है?</summary><div class="quiz-ans"><strong>ऊष्माक्षेपी (Exothermic)</strong> और <strong>ऑक्सीकरण (Redox)</strong> अभिक्रिया।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 13: Na₂SO₄ और BaCl₂ की अभिक्रिया में किसका सफ़ेद अवक्षेप बनता है?</summary><div class="quiz-ans"><strong>बेरियम सल्फेट (BaSO₄)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 14: संपर्क विधि से H₂SO₄ बनाने में किस उत्प्रेरक का उपयोग किया जाता है?</summary><div class="quiz-ans"><strong>वैनेडियम पेंटॉक्साइड (V₂O₅)</strong> का।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 15: मोमबत्ती का जलना किस प्रकार का परिवर्तन है?</summary><div class="quiz-ans"><strong>भौतिक व रासायनिक दोनों परिवर्तन</strong> (मोम पिघलना = भौतिक, मोम/धागा जलना = रासायनिक)।</div></details>
+</section>
+
+</body>
+</html>
