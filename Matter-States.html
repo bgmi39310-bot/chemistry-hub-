@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>अध्याय 1: पदार्थ की अवस्थाएँ व गुण (States of Matter) — रसायन विज्ञान</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 64px;
+  }
+  header {
+    width: 100%;
+    max-width: 1180px;
+    margin-bottom: 14px;
+  }
+  header h1 { font-size: 22px; color: #38bdf8; }
+  header p { font-size: 13.5px; color: #94a3b8; margin-top: 2px; }
+
+  /* Pure CSS Tabs (No JavaScript Needed) */
+  .tabs-wrapper {
+    width: 100%;
+    max-width: 1180px;
+  }
+  .tab-radio { display: none; }
+  .point-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-label {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  #t1:checked ~ .point-tabs label[for="t1"],
+  #t2:checked ~ .point-tabs label[for="t2"],
+  #t3:checked ~ .point-tabs label[for="t3"],
+  #t4:checked ~ .point-tabs label[for="t4"],
+  #t5:checked ~ .point-tabs label[for="t5"] {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  }
+
+  .diagram-card {
+    width: 100%;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    overflow-x: auto;
+  }
+  .diagram-view, .info-view { display: none; }
+
+  #t1:checked ~ .diagram-card #view-p1,
+  #t2:checked ~ .diagram-card #view-p2,
+  #t3:checked ~ .diagram-card #view-p3,
+  #t4:checked ~ .diagram-card #view-p4,
+  #t5:checked ~ .diagram-card #view-p5 { display: block; }
+
+  #t1:checked ~ .info-panel #info-p1,
+  #t2:checked ~ .info-panel #info-p2,
+  #t3:checked ~ .info-panel #info-p3,
+  #t4:checked ~ .info-panel #info-p4,
+  #t5:checked ~ .info-panel #info-p5 { display: block; }
+
+  svg {
+    width: 100%;
+    height: auto;
+    min-width: 820px;
+    display: block;
+    background: #f8fafc;
+    border-radius: 12px;
+  }
+  .svg-title { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 18px; font-weight: 800; fill: #0f172a; }
+  .svg-sub { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 12.5px; font-weight: 600; fill: #475569; }
+  .svg-label { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+  .svg-note { font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif; font-size: 11.5px; font-weight: 600; fill: #0369a1; }
+
+  .info-panel {
+    width: 100%;
+    margin-top: 14px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .info-panel h2 { font-size: 17px; color: #38bdf8; margin-bottom: 4px; }
+  .info-panel .sub-tag { font-size: 13px; color: #facc15; font-weight: 600; margin-bottom: 6px; }
+  .info-panel p { font-size: 14.5px; color: #e2e8f0; line-height: 1.72; }
+
+  .notes-section {
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px 26px;
+  }
+  .notes-section h2 { font-size: 21px; color: #facc15; margin-bottom: 14px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .notes-section h3 { font-size: 17.5px; color: #4ade80; margin-top: 26px; margin-bottom: 10px; border-left: 4px solid #4ade80; padding-left: 10px; }
+  .notes-section p, .notes-section li { font-size: 14.5px; color: #e2e8f0; line-height: 1.8; margin-bottom: 8px; }
+  .notes-section ul { padding-left: 22px; margin-bottom: 10px; }
+
+  .example-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.75; }
+  .why-box { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #a855f7; border-radius: 10px; padding: 14px 16px; margin: 12px 0; font-size: 14px; line-height: 1.75; }
+  .trap-box { margin-top: 16px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #f87171; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.75; }
+  .calc-box { margin-top: 14px; background: #0f172a; border: 1px solid #334155; border-left: 4px solid #facc15; border-radius: 10px; padding: 15px 17px; font-size: 14px; line-height: 1.75; }
+  .box-title { font-weight: 700; display: block; margin-bottom: 6px; font-size: 15px; }
+  .t-blue { color: #38bdf8; } .t-purple { color: #c084fc; } .t-yellow { color: #facc15; } .t-red { color: #f87171; }
+
+  .frac { display: inline-block; vertical-align: middle; text-align: center; font-size: 0.9em; margin: 0 2px; }
+  .frac > span { display: block; padding: 0 3px; }
+  .frac .bottom { border-top: 1px solid #e2e8f0; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 13.5px; background: #0f172a; border-radius: 10px; overflow: hidden; }
+  th, td { border: 1px solid #334155; padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.65; }
+  th { background: #0369a1; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #162033; }
+
+  /* Pure HTML Quiz (<details>) */
+  details.quiz-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  details.quiz-item summary {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 14.2px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  details.quiz-item summary::after {
+    content: "उत्तर देखें ▼";
+    background: #0284c7;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  details.quiz-item[open] summary::after {
+    content: "उत्तर छिपाएँ ▲";
+    background: #15803d;
+  }
+  .quiz-ans {
+    color: #4ade80;
+    font-size: 13.8px;
+    line-height: 1.68;
+    padding-top: 9px;
+    border-top: 1px dashed #334155;
+    margin-top: 9px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>अध्याय 1: पदार्थ की अवस्थाएँ व गुण (States of Matter)</h1>
+    <p>100% Pure HTML+CSS (बिना JS के हर ब्राउज़र में चलेगा) — ऊपर किसी भी टैब पर टैप करें</p>
+  </div>
+</header>
+
+<div class="tabs-wrapper">
+  <input type="radio" name="matter-tab" id="t1" class="tab-radio" checked>
+  <input type="radio" name="matter-tab" id="t2" class="tab-radio">
+  <input type="radio" name="matter-tab" id="t3" class="tab-radio">
+  <input type="radio" name="matter-tab" id="t4" class="tab-radio">
+  <input type="radio" name="matter-tab" id="t5" class="tab-radio">
+
+  <div class="point-tabs">
+    <label for="t1" class="tab-label">1. कण व्यवस्था (ठोस-द्रव-गैस)</label>
+    <label for="t2" class="tab-label">2. अवस्था परिवर्तन व ऊर्ध्वपातन</label>
+    <label for="t3" class="tab-label">3. वाष्पन बनाम क्वथन व शीतलन</label>
+    <label for="t4" class="tab-label">4. विसरण, पृष्ठ तनाव व केशिकत्व</label>
+    <label for="t5" class="tab-label">5. प्लाज़्मा व बोस-आइंस्टाइन संघनन</label>
+  </div>
+
+  <div class="diagram-card">
+    <!-- VIEW 1 (All Particles Hardcoded in SVG!) -->
+    <div id="view-p1" class="diagram-view">
+      <svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gHeat" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2563eb"/><stop offset="50%" stop-color="#16a34a"/><stop offset="100%" stop-color="#eab308"/>
+          </linearGradient>
+          <radialGradient id="sBall" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient>
+          <radialGradient id="lBall" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></radialGradient>
+          <radialGradient id="gBall" cx="35%" cy="35%" r="65%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">1. ठोस, द्रव और गैस में कणों की व्यवस्था</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">आकर्षण बल: ठोस &gt; द्रव &gt; गैस  |  गतिज ऊर्जा: गैस &gt; द्रव &gt; ठोस</text>
+
+        <!-- ठोस -->
+        <rect x="45" y="75" width="310" height="275" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="200" y="102" text-anchor="middle" class="svg-label">ठोस (Solid)</text>
+        <text x="200" y="120" text-anchor="middle" class="svg-note">निश्चित आकार व आयतन</text>
+        <rect x="92" y="138" width="216" height="172" rx="8" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+        <!-- ठोस के कण (5x6 ग्रिड) -->
+        <g fill="url(#sBall)" stroke="#1e3a8a" stroke-width="1.5">
+          <circle cx="120" cy="160" r="13"/><circle cx="152" cy="160" r="13"/><circle cx="184" cy="160" r="13"/><circle cx="216" cy="160" r="13"/><circle cx="248" cy="160" r="13"/><circle cx="280" cy="160" r="13"/>
+          <circle cx="120" cy="192" r="13"/><circle cx="152" cy="192" r="13"/><circle cx="184" cy="192" r="13"/><circle cx="216" cy="192" r="13"/><circle cx="248" cy="192" r="13"/><circle cx="280" cy="192" r="13"/>
+          <circle cx="120" cy="224" r="13"/><circle cx="152" cy="224" r="13"/><circle cx="184" cy="224" r="13"/><circle cx="216" cy="224" r="13"/><circle cx="248" cy="224" r="13"/><circle cx="280" cy="224" r="13"/>
+          <circle cx="120" cy="256" r="13"/><circle cx="152" cy="256" r="13"/><circle cx="184" cy="256" r="13"/><circle cx="216" cy="256" r="13"/><circle cx="248" cy="256" r="13"/><circle cx="280" cy="256" r="13"/>
+          <circle cx="120" cy="288" r="13"/><circle cx="152" cy="288" r="13"/><circle cx="184" cy="288" r="13"/><circle cx="216" cy="288" r="13"/><circle cx="248" cy="288" r="13"/><circle cx="280" cy="288" r="13"/>
+        </g>
+        <text x="200" y="335" text-anchor="middle" class="svg-sub">कण आपस में सटे रहते हैं, केवल कंपन करते हैं</text>
+
+        <!-- द्रव -->
+        <rect x="395" y="75" width="310" height="275" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="550" y="102" text-anchor="middle" class="svg-label">द्रव (Liquid)</text>
+        <text x="550" y="120" text-anchor="middle" class="svg-note">आयतन निश्चित, आकार बर्तन जैसा</text>
+        <path d="M448,138 L448,302 Q448,312 458,312 L642,312 Q652,312 652,302 L652,138" fill="#dcfce7" stroke="#166534" stroke-width="2.5"/>
+        <!-- द्रव के कण -->
+        <g fill="url(#lBall)" stroke="#14532d" stroke-width="1.5">
+          <circle cx="476" cy="222" r="12.5"/><circle cx="512" cy="216" r="12.5"/><circle cx="548" cy="225" r="12.5"/><circle cx="586" cy="218" r="12.5"/><circle cx="622" cy="226" r="12.5"/>
+          <circle cx="484" cy="256" r="12.5"/><circle cx="520" cy="252" r="12.5"/><circle cx="556" cy="260" r="12.5"/><circle cx="594" cy="253" r="12.5"/><circle cx="630" cy="260" r="12.5"/>
+          <circle cx="478" cy="288" r="12.5"/><circle cx="514" cy="292" r="12.5"/><circle cx="552" cy="288" r="12.5"/><circle cx="590" cy="293" r="12.5"/><circle cx="626" cy="288" r="12.5"/>
+        </g>
+        <text x="550" y="335" text-anchor="middle" class="svg-sub">कण एक-दूसरे पर फिसल सकते हैं (बहने का गुण)</text>
+
+        <!-- गैस -->
+        <rect x="745" y="75" width="310" height="275" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="900" y="102" text-anchor="middle" class="svg-label">गैस (Gas)</text>
+        <text x="900" y="120" text-anchor="middle" class="svg-note">आकार व आयतन दोनों अनिश्चित</text>
+        <rect x="795" y="138" width="210" height="172" rx="10" fill="#fef9c3" stroke="#854d0e" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <!-- गैस के कण व गति रेखाएँ -->
+        <g stroke="#b45309" stroke-width="2.2">
+          <line x1="830" y1="175" x2="848" y2="163"/><line x1="930" y1="168" x2="914" y2="182"/><line x1="972" y1="208" x2="954" y2="198"/>
+          <line x1="848" y1="248" x2="864" y2="260"/><line x1="925" y1="245" x2="939" y2="229"/><line x1="978" y1="280" x2="962" y2="266"/>
+          <line x1="835" y1="288" x2="853" y2="278"/>
+        </g>
+        <g fill="url(#gBall)" stroke="#854d0e" stroke-width="1.5">
+          <circle cx="830" cy="175" r="11"/><circle cx="930" cy="168" r="11"/><circle cx="972" cy="208" r="11"/>
+          <circle cx="848" cy="248" r="11"/><circle cx="925" cy="245" r="11"/><circle cx="978" cy="280" r="11"/><circle cx="835" cy="288" r="11"/>
+        </g>
+        <text x="900" y="335" text-anchor="middle" class="svg-sub">कण दूर-दूर व तीव्र अनियमित गति में</text>
+
+        <rect x="45" y="368" width="1010" height="14" rx="7" fill="url(#gHeat)"/>
+        <text x="45" y="402" class="svg-label">← अधिक आकर्षण बल, कम गतिज ऊर्जा</text>
+        <text x="1055" y="402" text-anchor="end" class="svg-label">कम आकर्षण बल, अधिक गतिज ऊर्जा →</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 2 -->
+    <div id="view-p2" class="diagram-view">
+      <svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/></marker>
+          <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0284c7"/></marker>
+          <marker id="arrPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9333ea"/></marker>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">2. अवस्था परिवर्तन चक्र व ऊर्ध्वपातन (Phase Changes)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">अवस्था बदलते समय दिया गया ताप स्थिर रहता है (गुप्त ऊष्मा / Latent Heat)</text>
+
+        <rect x="55" y="105" width="215" height="92" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+        <text x="162" y="144" text-anchor="middle" class="svg-label">ठोस (Solid)</text>
+        <text x="162" y="168" text-anchor="middle" class="svg-note">उदाहरण: बर्फ (0°C)</text>
+
+        <rect x="442" y="105" width="215" height="92" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+        <text x="550" y="144" text-anchor="middle" class="svg-label">द्रव (Liquid)</text>
+        <text x="550" y="168" text-anchor="middle" class="svg-note">उदाहरण: जल (0°C–100°C)</text>
+
+        <rect x="830" y="105" width="215" height="92" rx="14" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="937" y="144" text-anchor="middle" class="svg-label">गैस / वाष्प (Gas)</text>
+        <text x="937" y="168" text-anchor="middle" class="svg-note">उदाहरण: भाप (100°C+)</text>
+
+        <line x1="275" y1="130" x2="432" y2="130" stroke="#ea580c" stroke-width="3.5" marker-end="url(#arrOrange)"/>
+        <text x="355" y="118" text-anchor="middle" class="svg-label">गलन (Melting)</text>
+        <line x1="662" y1="130" x2="820" y2="130" stroke="#ea580c" stroke-width="3.5" marker-end="url(#arrOrange)"/>
+        <text x="742" y="118" text-anchor="middle" class="svg-label">वाष्पन / क्वथन</text>
+
+        <line x1="435" y1="172" x2="278" y2="172" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+        <text x="355" y="196" text-anchor="middle" class="svg-label">हिमीकरण (Freezing)</text>
+        <line x1="823" y1="172" x2="665" y2="172" stroke="#0284c7" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+        <text x="742" y="196" text-anchor="middle" class="svg-label">संघनन (Condensation)</text>
+
+        <path d="M162,202 Q550,315 930,202" fill="none" stroke="#9333ea" stroke-width="3.5" stroke-dasharray="8 5" marker-end="url(#arrPurple)"/>
+        <text x="550" y="264" text-anchor="middle" class="svg-label">ऊर्ध्वपातन (Sublimation): ठोस → सीधा गैस</text>
+        <text x="550" y="286" text-anchor="middle" class="svg-note">कपूर, नैफ्थलीन, अमोनियम क्लोराइड (NH₄Cl), शुष्क बर्फ (ठोस CO₂)</text>
+
+        <rect x="55" y="325" width="990" height="72" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+        <text x="550" y="354" text-anchor="middle" class="svg-label">गुप्त ऊष्मा (Latent Heat): गलन की गुप्त ऊष्मा = 80 cal/g | वाष्पन की गुप्त ऊष्मा = 540 cal/g</text>
+        <text x="550" y="378" text-anchor="middle" class="svg-sub">इसीलिए 100°C की भाप 100°C के उबलते पानी से अधिक जलन पैदा करती है।</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 3 -->
+    <div id="view-p3" class="diagram-view">
+      <svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">3. वाष्पन (Evaporation) बनाम क्वथन (Boiling) व शीतलन प्रभाव</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">वाष्पन किसी भी ताप पर सतह से होता है; क्वथन निश्चित ताप पर पूरे द्रव में होता है</text>
+
+        <rect x="50" y="76" width="480" height="318" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="290" y="106" text-anchor="middle" class="svg-label">वाष्पन व शीतलन (Cooling)</text>
+        <path d="M165,168 L165,305 Q165,318 178,318 L402,318 Q415,318 415,305 L415,168" fill="none" stroke="#334155" stroke-width="3"/>
+        <rect x="167" y="218" width="246" height="98" fill="#7dd3fc" opacity="0.65"/>
+        <circle cx="220" cy="182" r="6" fill="#0284c7"/><path d="M220,172 L220,138" stroke="#0284c7" stroke-width="2.5"/>
+        <circle cx="290" cy="170" r="6" fill="#0284c7"/><path d="M290,160 L290,126" stroke="#0284c7" stroke-width="2.5"/>
+        <circle cx="360" cy="185" r="6" fill="#0284c7"/><path d="M360,175 L360,141" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="290" y="260" text-anchor="middle" class="svg-note">सतह से उच्च ऊर्जा वाले कण वाष्प बनते हैं</text>
+        <text x="290" y="282" text-anchor="middle" class="svg-sub">बचा द्रव ठंडा हो जाता है (Cooling Effect)</text>
+        <text x="290" y="352" text-anchor="middle" class="svg-label">मिट्टी का घड़ा, पसीना सूखना, एसीटोन से ठंडक</text>
+        <text x="290" y="374" text-anchor="middle" class="svg-sub">ताप ↑ | सतह क्षेत्रफल ↑ | वायु गति ↑ | आर्द्रता ↓</text>
+
+        <rect x="570" y="76" width="480" height="318" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+        <text x="810" y="106" text-anchor="middle" class="svg-label">क्वथन / उबलना (Boiling)</text>
+        <path d="M685,168 L685,305 Q685,318 698,318 L922,318 Q935,318 935,305 L935,168" fill="none" stroke="#334155" stroke-width="3"/>
+        <rect x="687" y="205" width="246" height="111" fill="#fed7aa" opacity="0.7"/>
+        <circle cx="745" cy="292" r="5" fill="#ea580c" opacity="0.8"/>
+        <circle cx="810" cy="260" r="8" fill="#ea580c" opacity="0.8"/>
+        <circle cx="870" cy="228" r="11" fill="#ea580c" opacity="0.8"/>
+        <path d="M740,336 Q810,318 880,336" fill="none" stroke="#dc2626" stroke-width="5"/>
+        <text x="810" y="358" text-anchor="middle" class="svg-label">सामान्य दाब पर जल का क्वथनांक: 100°C (373.15 K)</text>
+        <text x="810" y="378" text-anchor="middle" class="svg-sub">दाब ↑ → क्वथनांक ↑ (प्रेशर कुकर में खाना जल्दी पकता है)</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 4 -->
+    <div id="view-p4" class="diagram-view">
+      <svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+        <text x="550" y="34" text-anchor="middle" class="svg-title">4. विसरण (Diffusion), पृष्ठ तनाव (Surface Tension) व केशिकत्व</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">दैनिक जीवन में दिखने वाले द्रव व गैस के तीन प्रमुख भौतिक गुण</text>
+
+        <rect x="45" y="76" width="320" height="318" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="205" y="106" text-anchor="middle" class="svg-label">विसरण (Diffusion)</text>
+        <text x="205" y="126" text-anchor="middle" class="svg-note">उच्च → निम्न सांद्रता की ओर</text>
+        <circle cx="128" cy="212" r="36" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+        <text x="128" y="216" text-anchor="middle" class="svg-label">अधिक</text>
+        <path d="M172,212 L242,212" stroke="#15803d" stroke-width="3.5"/>
+        <circle cx="282" cy="212" r="24" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+        <text x="282" y="216" text-anchor="middle" class="svg-sub">कम</text>
+        <text x="205" y="286" text-anchor="middle" class="svg-sub">• गैस में सबसे तेज़ (अगरबत्ती की गंध)</text>
+        <text x="205" y="310" text-anchor="middle" class="svg-sub">• द्रव में मध्यम (जल में स्याही)</text>
+        <text x="205" y="334" text-anchor="middle" class="svg-sub">• ठोस में सबसे धीमा</text>
+        <text x="205" y="366" text-anchor="middle" class="svg-note">ताप बढ़ाने पर विसरण दर बढ़ती है</text>
+
+        <rect x="390" y="76" width="320" height="318" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>
+        <text x="550" y="106" text-anchor="middle" class="svg-label">पृष्ठ तनाव (Surface Tension)</text>
+        <text x="550" y="126" text-anchor="middle" class="svg-note">सतह का न्यूनतम क्षेत्रफल घेरने का गुण</text>
+        <circle cx="550" cy="208" r="44" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+        <text x="550" y="204" text-anchor="middle" class="svg-label">वर्षा की बूँद</text>
+        <text x="550" y="222" text-anchor="middle" class="svg-sub">गोल आकार</text>
+        <text x="550" y="292" text-anchor="middle" class="svg-sub">• पतली सुई का पानी पर तैरना</text>
+        <text x="550" y="316" text-anchor="middle" class="svg-sub">• साबुन मिलाने पर पृष्ठ तनाव ↓</text>
+        <text x="550" y="340" text-anchor="middle" class="svg-sub">• ताप बढ़ाने पर पृष्ठ तनाव ↓</text>
+        <text x="550" y="366" text-anchor="middle" class="svg-note">ससंजक बल के कारण उत्पन्न होता है</text>
+
+        <rect x="735" y="76" width="320" height="318" rx="14" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>
+        <text x="895" y="106" text-anchor="middle" class="svg-label">केशिकत्व (Capillarity)</text>
+        <text x="895" y="126" text-anchor="middle" class="svg-note">पतली नली में द्रव का चढ़ना/उतरना</text>
+        <rect x="883" y="148" width="24" height="122" fill="#fef9c3" stroke="#334155" stroke-width="2"/>
+        <rect x="885" y="176" width="20" height="94" fill="#38bdf8"/>
+        <rect x="820" y="268" width="150" height="44" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+        <text x="895" y="342" text-anchor="middle" class="svg-sub">• दीपक की बत्ती में तेल चढ़ना</text>
+        <text x="895" y="366" text-anchor="middle" class="svg-sub">• तौलिए से पानी सोखना</text>
+      </svg>
+    </div>
+
+    <!-- VIEW 5 -->
+    <div id="view-p5" class="diagram-view">
+      <svg viewBox="0 0 1100 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="plasmaGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f0abfc"/><stop offset="60%" stop-color="#a855f7"/><stop offset="100%" stop-color="#3b0764"/></radialGradient>
+          <radialGradient id="becGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="55%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient>
+        </defs>
+        <text x="550" y="34" text-anchor="middle" class="svg-title">5. पदार्थ की चौथी व पाँचवीं अवस्था (Plasma &amp; BEC)</text>
+        <text x="550" y="54" text-anchor="middle" class="svg-sub">अत्यंत उच्च ऊर्जा पर प्लाज़्मा और परम शून्य (0 K / −273.15°C) के करीब BEC बनता है</text>
+
+        <rect x="65" y="84" width="450" height="302" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+        <text x="290" y="114" text-anchor="middle" class="svg-label">पाँचवीं अवस्था: बोस-आइंस्टाइन संघनन (BEC)</text>
+        <text x="290" y="134" text-anchor="middle" class="svg-note">परम शून्य (≈ 0 K) के अत्यंत करीब ठंडा करने पर</text>
+        <circle cx="290" cy="218" r="56" fill="url(#becGrad)" stroke="#1e40af" stroke-width="3"/>
+        <text x="290" y="222" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">Super-atom</text>
+        <text x="290" y="302" text-anchor="middle" class="svg-sub">• सभी परमाणु एक साथ 'सुपर-एटम' की तरह व्यवहार करते हैं</text>
+        <text x="290" y="326" text-anchor="middle" class="svg-sub">• सत्येंद्र नाथ बोस व अल्बर्ट आइंस्टाइन द्वारा भविष्यवाणी</text>
+        <text x="290" y="350" text-anchor="middle" class="svg-sub">• 1995 में कॉर्नेल, केटरले व वीमैन ने प्रयोगशाला में बनाया</text>
+
+        <rect x="585" y="84" width="450" height="302" rx="14" fill="#faf5ff" stroke="#9333ea" stroke-width="2.5"/>
+        <text x="810" y="114" text-anchor="middle" class="svg-label">चौथी अवस्था: प्लाज़्मा (Plasma)</text>
+        <text x="810" y="134" text-anchor="middle" class="svg-note">अत्यधिक ऊर्जावान व आयनित गैस (e⁻ + Ions)</text>
+        <circle cx="810" cy="218" r="56" fill="url(#plasmaGrad)" stroke="#6b21a8" stroke-width="3"/>
+        <text x="810" y="222" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">e⁻ + Ions</text>
+        <text x="810" y="302" text-anchor="middle" class="svg-sub">• सूर्य और तारों की चमक का कारण प्लाज़्मा है</text>
+        <text x="810" y="326" text-anchor="middle" class="svg-sub">• फ्लोरोसेंट ट्यूब, नियॉन बल्ब और बिजली कड़कना</text>
+        <text x="810" y="350" text-anchor="middle" class="svg-sub">• विद्युत का सुचालक व चुंबकीय क्षेत्र से प्रभावित</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Pure CSS Info Panel -->
+  <div class="info-panel">
+    <div id="info-p1" class="info-view">
+      <h2>1. कण व्यवस्था (ठोस, द्रव व गैस)</h2>
+      <div class="sub-tag">अंतर-आण्विक बल और गतिज ऊर्जा</div>
+      <p>ठोस में कणों के बीच आकर्षण सबसे अधिक और गतिज ऊर्जा सबसे कम होती है; द्रव में कण एक-दूसरे पर फिसलते हैं; गैस में कण दूर-दूर और तेज़ गति में होते हैं।</p>
+    </div>
+    <div id="info-p2" class="info-view">
+      <h2>2. अवस्था परिवर्तन व ऊर्ध्वपातन</h2>
+      <div class="sub-tag">गलन, वाष्पन, संघनन, हिमीकरण और गुप्त ऊष्मा</div>
+      <p>ताप या दाब बदलने पर अवस्था बदलती है। गुप्त ऊष्मा के कारण अवस्था बदलते समय तापमान स्थिर रहता है।</p>
+    </div>
+    <div id="info-p3" class="info-view">
+      <h2>3. वाष्पन बनाम क्वथन व शीतलन</h2>
+      <div class="sub-tag">सतही वाष्पन से ठंडक और दाब से क्वथनांक</div>
+      <p>वाष्पन किसी भी ताप पर सतह से होता है और ठंडक देता है; क्वथन निश्चित ताप पर पूरे द्रव में होता है।</p>
+    </div>
+    <div id="info-p4" class="info-view">
+      <h2>4. विसरण, पृष्ठ तनाव व केशिकत्व</h2>
+      <div class="sub-tag">कणों का फैलना, सतह का खिंचाव व पतली नली में गति</div>
+      <p>उच्च से निम्न सांद्रता की ओर फैलना विसरण है; द्रव की सतह का न्यूनतम क्षेत्रफल घेरना पृष्ठ तनाव है।</p>
+    </div>
+    <div id="info-p5" class="info-view">
+      <h2>5. प्लाज़्मा व बोस-आइंस्टाइन संघनन</h2>
+      <div class="sub-tag">चौथी (आयनित गैस) और पाँचवीं (निम्न ताप) अवस्था</div>
+      <p>सूर्य-तारों व ट्यूबलाइट में प्लाज़्मा होता है, जबकि परम शून्य के अत्यंत करीब BEC बनता है।</p>
+    </div>
+  </div>
+</div>
+
+<!-- 360° DEEP DIVE NOTES -->
+<section class="notes-section">
+  <h2>अध्याय 1: पदार्थ की अवस्थाएँ व गुण — 360° विस्तृत परीक्षा नोट्स</h2>
+
+  <h3>1. पदार्थ (Matter) क्या है और कणों के 3 मूल नियम</h3>
+  <p>ब्रह्मांड की कोई भी वस्तु जिसका <strong>द्रव्यमान (Mass)</strong> हो और जो <strong>स्थान घेरती हो (Volume)</strong>, <strong>पदार्थ (Matter)</strong> कहलाती है। ध्यान रहे—<em>विचार, प्रेम, घृणा, प्रकाश (Light), ध्वनि (Sound) और छाया (Shadow)</em> पदार्थ नहीं हैं क्योंकि इनका द्रव्यमान और आयतन नहीं होता।</p>
+  <ul>
+    <li><strong>नियम 1 — कणों के बीच रिक्त स्थान (Intermolecular Space):</strong> ठोस में सबसे कम, द्रव में मध्यम और गैस में सबसे अधिक।</li>
+    <li><strong>नियम 2 — कण निरंतर गतिशील होते हैं (Kinetic Energy):</strong> तापमान बढ़ाने पर कणों की गतिज ऊर्जा और विसरण (Diffusion) की गति बढ़ जाती है।</li>
+    <li><strong>नियम 3 — कण एक-दूसरे को आकर्षित करते हैं (Intermolecular Force):</strong> यही बल पदार्थ को बाँधे रखता है।</li>
+  </ul>
+  <div class="example-box">
+    <span class="box-title t-blue">दैनिक जीवन के उदाहरण (Concept Clear Examples):</span>
+    <ul>
+      <li><strong>पानी में नमक/शक्कर घोलना:</strong> 100 mL पानी में 1 चम्मच नमक घोलने पर जल का स्तर नहीं बढ़ता, क्योंकि नमक के कण जल के कणों के बीच के खाली स्थानों में फिट हो जाते हैं।</li>
+      <li><strong>गरम खाने की खुशबू दूर तक जाना:</strong> ठंडे खाने की तुलना में गरम खाने के कणों की गतिज ऊर्जा अधिक होती है, इसलिए वे हवा में तेज़ी से विसरित होकर दूर तक पहुँच जाते हैं।</li>
+      <li><strong>ब्राउनी गति (Brownian Motion):</strong> किसी द्रव या गैस में निलंबित सूक्ष्म कणों की टेढ़ी-मेढ़ी अनियमित गति।</li>
+    </ul>
+  </div>
+
+  <h3>2. ठोस, द्रव व गैस — 360° तुलना तालिका व अपवाद</h3>
+  <table>
+    <thead>
+      <tr><th>गुणधर्म</th><th>ठोस (Solid)</th><th>द्रव (Liquid)</th><th>गैस (Gas)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>आकार व आयतन</strong></td><td>निश्चित आकार व निश्चित आयतन।</td><td>आकार अनिश्चित, आयतन निश्चित।</td><td>आकार व आयतन दोनों अनिश्चित।</td></tr>
+      <tr><td><strong>आकर्षण बल</strong></td><td>सर्वाधिक।</td><td>मध्यम।</td><td>नगण्य / सबसे कम।</td></tr>
+      <tr><td><strong>संपीड्यता</strong></td><td>नगण्य।</td><td>अत्यंत कम।</td><td>सर्वाधिक (LPG/CNG सिलेंडर)।</td></tr>
+      <tr><td><strong>उदाहरण</strong></td><td>लोहा, हीरा, बर्फ, नमक, स्पंज, रबर बैंड।</td><td>जल, पारा (Hg — द्रव धातु), ब्रोमीन (Br — द्रव अधातु)।</td><td>O<sub>2</sub>, N<sub>2</sub>, CO<sub>2</sub>, LPG, CNG।</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. अवस्था परिवर्तन, गुप्त ऊष्मा व ऊर्ध्वपातन</h3>
+  <div class="why-box">
+    <span class="box-title t-purple">क्यों और कैसे? (Deep Conceptual Clarity):</span>
+    <ul>
+      <li><strong>बर्फ पिघलते समय ताप 0°C पर क्यों रुक जाता है?</strong> दी गई ऊष्मा आकर्षण बल तोड़ने में खर्च होती है—इसे <strong>गलन की गुप्त ऊष्मा (80 cal/g)</strong> कहते हैं।</li>
+      <li><strong>100°C की भाप, 100°C के पानी से ज़्यादा क्यों जलाती है?</strong> भाप में <strong>वाष्पन की गुप्त ऊष्मा (540 cal/g)</strong> अतिरिक्त होती है।</li>
+      <li><strong>पहाड़ों पर खाना देर से और प्रेशर कुकर में जल्दी क्यों?</strong> पहाड़ों पर कम दाब से क्वथनांक घटता है; प्रेशर कुकर में अधिक दाब से क्वथनांक 100°C से ऊपर चला जाता है।</li>
+    </ul>
+  </div>
+  <p><strong>ऊर्ध्वपातन (Sublimation):</strong> ठोस → सीधा गैस। उदाहरण: <strong>कपूर, नैफ्थलीन, अमोनियम क्लोराइड (NH<sub>4</sub>Cl), आयोडीन और शुष्क बर्फ (ठोस CO<sub>2</sub>)</strong>।</p>
+
+  <h3>4. वाष्पन बनाम क्वथन, पृष्ठ तनाव, केशिकत्व व श्यानता</h3>
+  <table>
+    <thead>
+      <tr><th>गुणधर्म</th><th>मुख्य नियम</th><th>परीक्षा उदाहरण</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>वाष्पन (Evaporation)</strong></td><td>किसी भी ताप पर सतह से; <strong>शीतलन</strong> देता है।</td><td>मिट्टी का घड़ा, पसीना सूखना, एसीटोन से ठंडक।</td></tr>
+      <tr><td><strong>पृष्ठ तनाव</strong></td><td>न्यूनतम क्षेत्रफल घेरना; ताप ↑ या साबुन से ↓।</td><td>वर्षा की बूँद गोल होना; मिट्टी के तेल से मच्छर लार्वा डूबना।</td></tr>
+      <tr><td><strong>केशिकत्व</strong></td><td>पतली नली में द्रव का चढ़ना/उतरना।</td><td>दीपक की बत्ती में तेल चढ़ना; तौलिए से पानी सोखना।</td></tr>
+      <tr><td><strong>श्यानता (Viscosity)</strong></td><td>परतों का आंतरिक घर्षण।</td><td>ताप ↑ पर <strong>द्रव की श्यानता ↓</strong>, लेकिन <strong>गैस की श्यानता ↑</strong>।</td></tr>
+    </tbody>
+  </table>
+
+  <div class="calc-box">
+    <span class="box-title t-yellow">5. उलझाने वाली गणनाएँ व सूत्र (Confusing Computations):</span>
+    <ul>
+      <li><strong>सेल्सियस ↔ केल्विन:</strong> T(K) = t(°C) + 273.15। जैसे: 300 K = 300 − 273 = <strong>27°C</strong>।</li>
+      <li><strong>सेल्सियस ↔ फ़ारेनहाइट:</strong> °F = <span class="frac"><span>9</span><span class="bottom">5</span></span>(°C) + 32। विशेष मान: <strong>−40°C = −40°F</strong>; मानव शरीर = 37°C = <strong>98.6°F</strong>।</li>
+      <li><strong>तापमान अंतर (ΔT):</strong> 15°C से 40°C होने पर वृद्धि = 25°C = <strong>25 K</strong> (अंतर में 273 नहीं जोड़ते)।</li>
+      <li><strong>जल का घनत्व (ρ = <span class="frac"><span>m</span><span class="bottom">V</span></span>):</strong> <strong>4°C</strong> पर अधिकतम होता है।</li>
+    </ul>
+  </div>
+
+  <div class="trap-box">
+    <span class="box-title t-red">6. परीक्षा में फँसाने वाले बिंदु (Exam Traps):</span>
+    <ul>
+      <li><strong>स्पंज व रबर बैंड:</strong> दोनों <strong>ठोस</strong> हैं।</li>
+      <li><strong>शुष्क बर्फ (Dry Ice):</strong> यह <strong>ठोस CO<sub>2</sub></strong> है।</li>
+      <li><strong>परम शून्य (Absolute Zero):</strong> <strong>0 K (−273.15°C)</strong>; केल्विन पैमाना कभी ऋणात्मक नहीं होता।</li>
+    </ul>
+  </div>
+
+  <h3>7. 360° आत्म-जाँच प्रश्नोत्तरी (किसी भी प्रश्न पर टैप करें)</h3>
+  <details class="quiz-item"><summary>प्रश्न 1: 300 K तापमान सेल्सियस में कितना होगा?</summary><div class="quiz-ans">300 − 273 = <strong>27°C</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 2: ताप 15°C से बढ़कर 40°C होने पर केल्विन पैमाने पर कितनी वृद्धि हुई?</summary><div class="quiz-ans"><strong>25 K</strong> (अंतर में 273 नहीं जोड़ते)।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 3: 100°C की भाप, 100°C के पानी से अधिक क्यों जलाती है?</summary><div class="quiz-ans">क्योंकि भाप में <strong>वाष्पन की गुप्त ऊष्मा (540 cal/g)</strong> अतिरिक्त होती है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 4: किस तापमान पर सेल्सियस और फ़ारेनहाइट बराबर होते हैं?</summary><div class="quiz-ans"><strong>−40°C = −40°F</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 5: पानी पर मिट्टी का तेल डालने से मच्छर के लार्वा क्यों मर जाते हैं?</summary><div class="quiz-ans">तेल पानी का <strong>पृष्ठ तनाव कम</strong> कर देता है, जिससे लार्वा डूब जाते हैं।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 6: जल का घनत्व किस तापमान पर अधिकतम होता है?</summary><div class="quiz-ans"><strong>4°C (277 K)</strong> पर।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 7: 'शुष्क बर्फ' रासायनिक रूप से क्या है?</summary><div class="quiz-ans"><strong>ठोस कार्बन डाइऑक्साइड (CO<sub>2</sub>)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 8: ताप बढ़ाने पर द्रव व गैस की श्यानता पर क्या असर होता है?</summary><div class="quiz-ans">द्रव की श्यानता <strong>घटती</strong> है, गैस की <strong>बढ़ती</strong> है।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 9: कमरे के ताप पर एकमात्र द्रव धातु व द्रव अधातु कौन-सी हैं?</summary><div class="quiz-ans">द्रव धातु: <strong>पारा (Hg)</strong> | द्रव अधातु: <strong>ब्रोमीन (Br)</strong>।</div></details>
+  <details class="quiz-item"><summary>प्रश्न 10: किस पैमाने पर तापमान कभी ऋणात्मक नहीं हो सकता?</summary><div class="quiz-ans"><strong>केल्विन पैमाना (Kelvin Scale)</strong>।</div></details>
+</section>
+
+</body>
+</html>
